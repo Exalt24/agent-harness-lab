@@ -14,19 +14,23 @@ The hand-off is a file inbox, [`hermes/tools/alerts.py`](../hermes/tools/alerts.
 
 [`hermes/live/run_handoff.py`](../hermes/live/run_handoff.py) seeds `#client-issues` with seven made-up messages (two problems nobody resolved, two resolved, one thanks), runs the three agents one after the other with `hermes -z` (one real agent turn each), and checks the result against what the data says must happen.
 
-HANDOFF_RESULT
+Five runs are saved as [`docs/test-runs/hermes-handoff-run-1.txt`](test-runs/hermes-handoff-run-1.txt) to `-5.txt`. The agents ran on `qwen3.5:9b` served by Ollama on the same machine, with the 65,536 token window Hermes needs. Each turn took 7 to 14 seconds. Each file shows the seeded messages, every agent's answer, what landed in `#finance` and `#follow-up`, the hand-off log and seven checks.
+
+**Result: four of the five runs passed all seven checks. Run 2 failed three:** Customer Issues found one of the two open problems and the Finance agent sent no alerts. A 9 billion parameter model slips about one run in five on this task, and the earlier runs on the way here slipped more often. Each slip that was the same kind of mistake got a fix in code, not in the prompt: a mention typed as `@U0MAYA` or `<U0MAYA>` is turned into `<@U0MAYA>` by `slack_cli.py`; a channel name where an id belongs is refused; an alert whose text the shell cut to a few characters, and a repeat of an alert still unread, are refused by `alerts.py`; the owner of each alert is printed by `alerts.py read` instead of being looked up by the agent; and the cost summary is posted by `cost_summary.py --post`, so a model cannot post only some of its lines.
 
 ## Competitor Watch: content ideas into a Google Sheet
 
 [`competitor-watch`](../hermes/skills/competitor-watch/SKILL.md) reads [`hermes/fixtures/competitor_posts.json`](../hermes/fixtures/competitor_posts.json), four made-up posts by two made-up competitors, writes one row per post (competitor, platform, the post cut to 12 words, our idea, format) and reads the sheet back. It never opens a competitor's account. The rows go through [`hermes/tools/sheets_cli.py`](../hermes/tools/sheets_cli.py), which calls a Sheets command line tool named by `GSHEETS_CMD`.
 
-SHEETS_RESULT
+[`docs/test-runs/competitor-watch-sheet.txt`](test-runs/competitor-watch-sheet.txt) holds the agent's answer and a fresh read of the sheet made after the agent finished: the header row and four rows, one per post, each idea in our own words. The sheet is a private Google Sheet in a personal Drive, so its id is replaced by `<sheet id>` in the saved output.
+
+The first attempt wrote nothing. The terminal of the Hermes agent has the Hermes virtualenv first on `PATH`, and that Python has no Google client libraries, so `gsheets.py` failed on its import. `GSHEETS_CMD` now names the interpreter that has them. The agent first said it had written the rows, and the read back showed it had not, which is why the skill says not to claim a row before the read back shows it.
 
 ## ClickUp: create a task and read it back
 
 [`clickup-task`](../hermes/skills/clickup-task/SKILL.md) calls [`hermes/tools/clickup_cli.py`](../hermes/tools/clickup_cli.py): `POST /list/{id}/task`, then `GET /task/{id}`, with the personal token in the `Authorization` header as ClickUp documents. It ran against the ClickUp stand-in, because the ClickUp sign-up ended at a reCAPTCHA (see [`hermes-gateways.md`](hermes-gateways.md)).
 
-CLICKUP_RESULT
+[`docs/test-runs/clickup-task.txt`](test-runs/clickup-task.txt): the agent created task `86000001` ("Chase Harbor Lane Goods March invoice", status `to do`) in the stand-in's list `901000001`, and a separate `list-tasks` call after the agent finished returns it. The stand-in answers 401 `OAUTH_019` to a token that does not start with `pk_` and 404 for an unknown list or task, as ClickUp documents; three offline tests cover those cases.
 
 ## An MCP server of our own
 
@@ -39,4 +43,4 @@ hermes mcp test cost-ledger
 
 [`docs/test-runs/hermes-mcp-test.txt`](test-runs/hermes-mcp-test.txt) holds `hermes mcp list` (both servers enabled) and the `hermes mcp test` output: connected in about one second, two tools discovered.
 
-MCP_AGENT_RESULT
+The agent used it. With the server registered in the Hermes home, [`docs/test-runs/hermes-mcp-agent-call.txt`](test-runs/hermes-mcp-agent-call.txt) lists the tool calls of the session: `tool_describe` on `mcp__cost_ledger__top_costs`, then `tool_call` of it with `{"month": "2026-11", "n": 2}`, and the two lines in the answer are the ones the server returns. An earlier attempt had saved the server disabled, because `--connect-timeout` was placed after `--args` and became part of the server's arguments, and that attempt's agent read the source and ran the script itself, so it is not counted. Put `--connect-timeout` before `--args`.

@@ -46,7 +46,7 @@ def tool() -> list[str]:
 def run(args: list[str]) -> str:
     out = subprocess.run([*tool(), *args], capture_output=True, text=True, encoding="utf-8", timeout=120)
     if out.returncode != 0:
-        sys.exit(f"sheets tool failed ({out.returncode}): {out.stderr.strip()[:300]}")
+        sys.exit(f"sheets tool failed ({out.returncode}): {out.stderr.strip()[-300:]}")
     return out.stdout
 
 

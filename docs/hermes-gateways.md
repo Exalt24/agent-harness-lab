@@ -14,7 +14,7 @@ A real Slack workspace needs a sign-up that ends in a human check, and a WhatsAp
 
 Hermes' adapters are not changed. [`hermes/launch_with_standins.py`](../hermes/launch_with_standins.py) starts the real `hermes` command in a process where `slack_sdk` takes its base address from `SLACK_API_BASE` and the WhatsApp adapter's calls to `graph.facebook.com` go to `GRAPH_API_BASE`. It refuses any address that is not localhost. The handshake, the event routing, the agent turn and the reply are Hermes' own code.
 
-The stand-ins and the tools have 26 offline tests (`python -m unittest discover -s hermes/tests`, run in CI).
+The stand-ins and the tools have 29 offline Python tests (`python -m unittest discover -s hermes/tests`) and the MCP server has 6 in `npm test`; both run in CI.
 
 ## Slack: a person's message answered by an agent
 
@@ -25,7 +25,7 @@ hermes gateway run        # through hermes/launch_with_standins.py, SLACK_API_BA
 python hermes/live/slack_roundtrip.py "Hi Hermes, in one sentence: what does a Follow-up agent do for a team?"
 ```
 
-Raw output, [`docs/test-runs/slack-roundtrip.txt`](test-runs/slack-roundtrip.txt): a made-up person posts in `#general`, the gateway receives the Socket Mode envelope, acknowledges it, runs an agent turn and posts the answer in the thread. The counts in that file cover two messages on one gateway: 1 `apps.connections.open`, 2 envelopes acknowledged, 2 `chat.postMessage`.
+Raw output, [`docs/test-runs/slack-roundtrip.txt`](test-runs/slack-roundtrip.txt): a made-up person posts in `#general`, the gateway receives the Socket Mode envelope, acknowledges it, runs an agent turn and posts the answer in the thread. The file also counts what the gateway sent to the stand-in for that one message: 1 `apps.connections.open`, 1 envelope acknowledged, 1 `chat.postMessage`, and 10 `agents.sessions.setStatus` calls that were refused for the missing optional scope.
 
 The stand-in held a token with only these bot scopes: `chat:write`, `channels:history`, `channels:read`, `im:history`, `im:read`, `im:write`, `app_mentions:read`, `users:read`. Hermes' own manifest asks for seventeen. With the eight, the round trip worked and the only calls the stand-in refused with `missing_scope` were the optional working status line (`assistant:write`). The Hermes manifest also asks for `files:read`, `files:write`, `groups:*`, `mpim:*`, `reactions:read` and `commands`; a deployment that does not use files, private channels, group DMs, reactions or slash commands leaves them out.
 
@@ -47,7 +47,7 @@ Why the figures come from a script: the first version asked the 9 billion parame
 
 The Hermes WhatsApp gateway that pairs a phone (the Baileys bridge) was not run. Pairing needs a QR scan on a phone, the only WhatsApp number linked on this machine is a personal one with real contacts, and Hermes' own guide says to use a dedicated number and not to automate messages to people who did not write first.
 
-The Business Cloud API adapter (`whatsapp_cloud`) was run instead, against the Graph stand-in, with made-up numbers in the 1555 range and no real chat. [`hermes/live/whatsapp_roundtrip.py`](../hermes/live/whatsapp_roundtrip.py) does what Meta does: the subscription handshake (`hub.challenge`), a webhook signed with the app secret in `X-Hub-Signature-256`, and a check that a wrong signature gets 401. See [`docs/test-runs/whatsapp-roundtrip.txt`](test-runs/whatsapp-roundtrip.txt).
+The Business Cloud API adapter (`whatsapp_cloud`) was run instead, against the Graph stand-in, with made-up numbers in the 1555 range and no real chat. [`hermes/live/whatsapp_roundtrip.py`](../hermes/live/whatsapp_roundtrip.py) does what Meta does: the subscription handshake (`hub.challenge`), a webhook signed with the app secret in `X-Hub-Signature-256`, and a check that a wrong signature gets 401. [`docs/test-runs/whatsapp-roundtrip.txt`](test-runs/whatsapp-roundtrip.txt): the handshake echoed the challenge, the wrong signature got 401, the right one 200, and the agent's answer went out as a Graph API text message to the made-up number. The gateway also sent read receipts (`read` payloads). Two things learned on the way: the first message from a new number makes Hermes send a "no home channel" notice, so a deployment sets `WHATSAPP_CLOUD_HOME_CHANNEL`; and a gateway killed in the middle of a turn left an admitted request in its state that made the next turn fail with `admission_conflict`, which a fresh Hermes home cleared.
 
 ## What was not run live, and the exact screen that stopped it
 

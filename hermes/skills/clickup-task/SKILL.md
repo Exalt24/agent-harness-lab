@@ -29,3 +29,4 @@ Create one task in the list the task names, then read the task back by its id an
 
 - A task counts as created only after the read back returns it. If either command fails, quote the error line and say nothing was created.
 - Never put a token or a secret in a task name or description.
+- Run each command above with the terminal tool, exactly as written and starting with `python`, one command per call. Do not write your own Python or shell to do the same work. A command that prints an error did not work: read the error, fix the call and run it again. Your answer lists only what a command printed.

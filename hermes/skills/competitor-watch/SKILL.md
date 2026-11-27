@@ -35,3 +35,4 @@ Read the posts file the task names, write one idea per post into the Google Shee
 - One row per post, in file order. Never skip a post and never add a row that has no post.
 - The idea is ours. Do not paste the competitor's wording.
 - Do not claim a row was written until the read back shows it.
+- Run each command above with the terminal tool, exactly as written and starting with `python`, one command per call. Do not write your own Python or shell to do the same work. A command that prints an error did not work: read the error, fix the call and run it again. Your answer lists only what a command printed.

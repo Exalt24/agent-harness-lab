@@ -62,7 +62,7 @@ def main() -> int:
     code, body = get(f"{args.gateway}{args.path}?{q}")
     print(f"handshake: HTTP {code}, challenge echoed: {body == 'challenge-12345'}")
 
-    raw = webhook_body(args.phone_id, args.wa_id, args.text, "wamid.INBOUND0001")
+    raw = webhook_body(args.phone_id, args.wa_id, args.text, f"wamid.INBOUND{int(time.time())}")
     bad = post(args.gateway + args.path, raw, {"Content-Type": "application/json", "X-Hub-Signature-256": "sha256=" + "0" * 64})
     print(f"webhook with a wrong signature: HTTP {bad}")
     sig = "sha256=" + hmac.new(args.app_secret.encode(), raw, hashlib.sha256).hexdigest()

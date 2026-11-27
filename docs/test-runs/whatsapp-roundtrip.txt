@@ -1,0 +1,6 @@
+handshake: HTTP 200, challenge echoed: True
+webhook with a wrong signature: HTTP 401
+webhook with the right signature: HTTP 200
+PERSON (15550001111): Hi, can you tell me in one sentence what a monthly AI cost report is for?
+AGENT  (to 15550001111): A monthly AI cost report provides a summary of expenses related to AI services, models, and usage over a month, helping organizations track and manage their artificial intelligence spending.
+Graph API payload kinds the gateway sent: read, text

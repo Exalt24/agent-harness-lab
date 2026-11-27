@@ -1,1 +1,19 @@
 $ hermes -z "Run Competitor Watch. The posts file is hermes/fixtures/competitor_posts.json and the sheet id is <sheet id>." --skills competitor-watch
+**Competitor Watch complete:**
+
+- **Posts read:** 4
+- **Sheet ID:** `<sheet id>`
+- **Rows written:** 4 (all rows verified)
+
+The sheet contains our content ideas for:
+1. ParcelNest (X) - tracking photos journey → photo format
+2. ParcelNest (Instagram) - unboxing Monday comparison → carousel format
+3. SourceBridge (X) - spec template giveaway → short video format
+4. SourceBridge (Instagram) - customer story on returns → short video format
+
+$ sheets_cli.py read <sheet id> "Sheet1!A1:E20"   (a fresh read, after the agent finished)
+Competitor	Platform	Post	Our content idea	Format
+ParcelNest (made up)	X	Cut door to door shipping from China to Spain in 9 days with tracking photos.	Show a week-by-week parcel journey map for international orders	photo
+ParcelNest (made up)	Instagram	Unboxing Monday: compare 5 supplier samples with one we wouldn't reorder.	Post a side-by-side unboxing comparison of supplier samples	carousel
+SourceBridge (made up)	X	Factories answer faster with our 1-page spec template—reply GET for it.	Give away a free supplier specification template to improve communication	short video
+SourceBridge (made up)	Instagram	Customer story: cut returns by a third by consolidating to 1 supplier.	Share how consolidating suppliers reduced return rates with simple numbers	short video

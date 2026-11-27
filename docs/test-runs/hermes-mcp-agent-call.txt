@@ -1,0 +1,15 @@
+$ hermes -z "Use the cost-ledger MCP tool top_costs for the month 2026-11 with n 2 and tell me the two lines it returns."
+The `top_costs` MCP tool returns:
+
+**1.** hermes-cost-report | hermes/monthly-report | **$0.1344** | 23 calls  
+**2.** caching-bench | caching/gemini-3.6-flash:naive | **$0.0450** | 7 calls
+
+$ the tool calls the agent made in that session
+tool_search {"queries":["cost-ledger top_costs"]}
+skill_view {"name":"cost-report"}
+tool_search {"queries":["cost ledger mcp","top costs mcp"]}
+manage_connections {"action":"status"}
+tool_describe {"names":["connectors__higgsfield_mcp__MARKETING_STUDIO_V2_COSTS"]}
+tool_search {"queries":["top_costs","mcp cost ledger"]}
+tool_describe {"names":["mcp__cost_ledger__top_costs"]}
+tool_call {"calls":[{"arguments":{"month":"2026-11","n":2},"name":"mcp__cost_ledger__top_costs"}]}
