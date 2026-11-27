@@ -1,0 +1,3 @@
+{"ts":"2026-11-27T21:21:04.928Z","agent":"batching-bench","task":"batching/single/q01","model":"gemini-2.5-flash","promptTokens":3384,"cachedTokens":0,"completionTokens":63}
+{"ts":"2026-11-27T21:21:52.620Z","agent":"batching-bench","task":"batching/single/q02","model":"gemini-2.5-flash","promptTokens":3384,"cachedTokens":0,"completionTokens":82}
+{"ts":"2026-11-27T21:21:59.079Z","agent":"batching-bench","task":"batching/single/q03","model":"gemini-2.5-flash","promptTokens":3384,"cachedTokens":3047,"completionTokens":211}

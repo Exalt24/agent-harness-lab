@@ -1,0 +1,294 @@
+{
+  "technique": "batching several questions into one request",
+  "model": "gemini-3.1-flash-lite",
+  "handbookLines": 16,
+  "questions": 12,
+  "temperature": 0,
+  "complete": true,
+  "partial": null,
+  "error": null,
+  "variants": {
+    "single": {
+      "totals": {
+        "calls": 12,
+        "promptTokens": 40608,
+        "cachedTokens": 0,
+        "completionTokens": 24,
+        "costUsd": 0.010188000000000003
+      },
+      "quality": {
+        "correct": 12,
+        "n": 12,
+        "rate": 1,
+        "ci": {
+          "low": 0.7574992425007574,
+          "high": 1
+        }
+      },
+      "latencyMs": {
+        "sumOfCalls": 26856,
+        "slowestCall": 4435,
+        "calls": 12
+      }
+    },
+    "batch": {
+      "totals": {
+        "calls": 1,
+        "promptTokens": 3623,
+        "cachedTokens": 0,
+        "completionTokens": 161,
+        "costUsd": 0.00114725
+      },
+      "quality": {
+        "correct": 12,
+        "n": 12,
+        "rate": 1,
+        "ci": {
+          "low": 0.7574992425007574,
+          "high": 1
+        }
+      },
+      "finishReason": "stop",
+      "replyStatus": "ok",
+      "unanswered": [],
+      "stray": [],
+      "duplicates": [],
+      "latencyMs": {
+        "sumOfCalls": 5215,
+        "slowestCall": 5215,
+        "calls": 1
+      },
+      "rawReply": "[{\"n\": 1, \"answer\": \"42\"}, {\"n\": 2, \"answer\": \"17\"}, {\"n\": 3, \"answer\": \"24\"}, {\"n\": 4, \"answer\": \"71\"}, {\"n\": 5, \"answer\": \"38\"}, {\"n\": 6, \"answer\": \"24\"}, {\"n\": 7, \"answer\": \"13\"}, {\"n\": 8, \"answer\": \"26\"}, {\"n\": 9, \"answer\": \"19\"}, {\"n\": 10, \"answer\": \"29\"}, {\"n\": 11, \"answer\": \"11\"}, {\"n\": 12, \"answer\": \"24\"}]"
+    }
+  },
+  "trials": [
+    {
+      "variant": "single",
+      "id": "q01",
+      "expected": "42",
+      "answer": "42",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3384,
+        "completionTokens": 2
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q02",
+      "expected": "17",
+      "answer": "17",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3384,
+        "completionTokens": 2
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q03",
+      "expected": "24",
+      "answer": "24",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3384,
+        "completionTokens": 2
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q04",
+      "expected": "71",
+      "answer": "71",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3384,
+        "completionTokens": 2
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q05",
+      "expected": "38",
+      "answer": "38",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3384,
+        "completionTokens": 2
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q06",
+      "expected": "24",
+      "answer": "24",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3384,
+        "completionTokens": 2
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q07",
+      "expected": "13",
+      "answer": "13",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3384,
+        "completionTokens": 2
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q08",
+      "expected": "26",
+      "answer": "26",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3384,
+        "completionTokens": 2
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q09",
+      "expected": "19",
+      "answer": "19",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3384,
+        "completionTokens": 2
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q10",
+      "expected": "29",
+      "answer": "29",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3384,
+        "completionTokens": 2
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q11",
+      "expected": "11",
+      "answer": "11",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3384,
+        "completionTokens": 2
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q12",
+      "expected": "24",
+      "answer": "24",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3384,
+        "completionTokens": 2
+      }
+    },
+    {
+      "variant": "batch",
+      "id": "q01",
+      "expected": "42",
+      "answer": "42",
+      "answered": true,
+      "correct": true
+    },
+    {
+      "variant": "batch",
+      "id": "q02",
+      "expected": "17",
+      "answer": "17",
+      "answered": true,
+      "correct": true
+    },
+    {
+      "variant": "batch",
+      "id": "q03",
+      "expected": "24",
+      "answer": "24",
+      "answered": true,
+      "correct": true
+    },
+    {
+      "variant": "batch",
+      "id": "q04",
+      "expected": "71",
+      "answer": "71",
+      "answered": true,
+      "correct": true
+    },
+    {
+      "variant": "batch",
+      "id": "q05",
+      "expected": "38",
+      "answer": "38",
+      "answered": true,
+      "correct": true
+    },
+    {
+      "variant": "batch",
+      "id": "q06",
+      "expected": "24",
+      "answer": "24",
+      "answered": true,
+      "correct": true
+    },
+    {
+      "variant": "batch",
+      "id": "q07",
+      "expected": "13",
+      "answer": "13",
+      "answered": true,
+      "correct": true
+    },
+    {
+      "variant": "batch",
+      "id": "q08",
+      "expected": "26",
+      "answer": "26",
+      "answered": true,
+      "correct": true
+    },
+    {
+      "variant": "batch",
+      "id": "q09",
+      "expected": "19",
+      "answer": "19",
+      "answered": true,
+      "correct": true
+    },
+    {
+      "variant": "batch",
+      "id": "q10",
+      "expected": "29",
+      "answer": "29",
+      "answered": true,
+      "correct": true
+    },
+    {
+      "variant": "batch",
+      "id": "q11",
+      "expected": "11",
+      "answer": "11",
+      "answered": true,
+      "correct": true
+    },
+    {
+      "variant": "batch",
+      "id": "q12",
+      "expected": "24",
+      "answer": "24",
+      "answered": true,
+      "correct": true
+    }
+  ]
+}

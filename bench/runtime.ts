@@ -25,6 +25,8 @@ export interface Bench {
   ledger: Ledger;
   prices: PriceTable;
   client(model: string, agent: string, task: string): MeteredClient;
+  // Milliseconds the last successful call to this model took, without the waits that pace the run.
+  lastCallMs(model: string): number;
 }
 
 function keyFor(model: string): string {
@@ -64,6 +66,7 @@ export function makeBench(ledgerPath: string, gapMs = 1200): Bench {
       }
       return new MeteredClient(p, ledger, { agent, task, model });
     },
+    lastCallMs: (model) => paced.get(model)?.lastCallMs ?? 0,
   };
 }
 

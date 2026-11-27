@@ -1,0 +1,2 @@
+{"ts":"2026-11-27T21:15:17.286Z","agent":"batching-bench","task":"batching/single/q01","model":"gemini-2.5-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:16:05.018Z","agent":"batching-bench","task":"batching/single/q02","model":"gemini-2.5-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}

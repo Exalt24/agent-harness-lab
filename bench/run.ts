@@ -1,3 +1,4 @@
+import { runBatching } from "./batching.ts";
 import { runCaching } from "./caching.ts";
 import { ALL_VARIANTS, runRouting } from "./routing.ts";
 import { CHEAP_MODEL, GEMINI_MODELS } from "./runtime.ts";
@@ -18,8 +19,10 @@ async function main(): Promise<void> {
     console.log(`wrote ${await runTrimming(flag("--model") ?? CHEAP_MODEL, (flag("--seeds") ?? "1").split(",").map(Number))}`);
   } else if (technique === "routing") {
     console.log(`wrote ${await runRouting({ variants: (flag("--variants") ?? ALL_VARIANTS.join(",")).split(","), tag: flag("--tag") ?? "run" })}`);
+  } else if (technique === "batching") {
+    console.log(`wrote ${await runBatching(flag("--model") ?? CHEAP_MODEL, flag("--tag") ?? "run")}`);
   } else {
-    console.error("usage: node bench/run.ts caching [--models a,b] [--pairs 8] [--lines 36] [--tag name] | trimming [--model m] [--seeds 1,2] | routing [--variants a,b] [--tag name]  (GEMINI_API_KEY for caching, GROQ_API_KEY for the others)");
+    console.error("usage: node bench/run.ts caching [--models a,b] [--pairs 8] [--lines 36] [--tag name] | trimming [--model m] [--seeds 1,2] | routing [--variants a,b] [--tag name] | batching [--model m] [--tag name]  (GEMINI_API_KEY for caching, GROQ_API_KEY for the others)");
     process.exitCode = 64;
   }
 }

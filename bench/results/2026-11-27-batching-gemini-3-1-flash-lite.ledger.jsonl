@@ -1,0 +1,13 @@
+{"ts":"2026-11-27T21:28:57.416Z","agent":"batching-bench","task":"batching/single/q01","model":"gemini-3.1-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:29:04.603Z","agent":"batching-bench","task":"batching/single/q02","model":"gemini-3.1-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:29:11.083Z","agent":"batching-bench","task":"batching/single/q03","model":"gemini-3.1-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:29:13.492Z","agent":"batching-bench","task":"batching/single/q04","model":"gemini-3.1-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:29:19.772Z","agent":"batching-bench","task":"batching/single/q05","model":"gemini-3.1-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:29:25.921Z","agent":"batching-bench","task":"batching/single/q06","model":"gemini-3.1-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:29:32.962Z","agent":"batching-bench","task":"batching/single/q07","model":"gemini-3.1-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:29:38.040Z","agent":"batching-bench","task":"batching/single/q08","model":"gemini-3.1-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:29:46.965Z","agent":"batching-bench","task":"batching/single/q09","model":"gemini-3.1-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:29:51.290Z","agent":"batching-bench","task":"batching/single/q10","model":"gemini-3.1-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:29:55.486Z","agent":"batching-bench","task":"batching/single/q11","model":"gemini-3.1-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:30:01.981Z","agent":"batching-bench","task":"batching/single/q12","model":"gemini-3.1-flash-lite","promptTokens":3384,"cachedTokens":0,"completionTokens":2}
+{"ts":"2026-11-27T21:30:11.946Z","agent":"batching-bench","task":"batching/batch/all","model":"gemini-3.1-flash-lite","promptTokens":3623,"cachedTokens":0,"completionTokens":161}

@@ -18,6 +18,7 @@
     "bench:caching": "node bench/run.ts caching",
     "bench:trimming": "node bench/run.ts trimming",
     "bench:routing": "node bench/run.ts routing",
+    "bench:batching": "node bench/run.ts batching",
     "bench:table": "node bench/table.ts"
   },
   "dependencies": {

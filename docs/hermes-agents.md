@@ -52,3 +52,33 @@ hermes mcp test cost-ledger
 [`docs/test-runs/hermes-mcp-test.txt`](test-runs/hermes-mcp-test.txt) holds `hermes mcp list` (both servers enabled) and the `hermes mcp test` output: connected in about one second, two tools discovered.
 
 The agent used it. With the server registered in the Hermes home, [`docs/test-runs/hermes-mcp-agent-call.txt`](test-runs/hermes-mcp-agent-call.txt) lists the tool calls of the session: `tool_describe` on `mcp__cost_ledger__top_costs`, then `tool_call` of it with `{"month": "2026-11", "n": 2}`, and the two lines in the answer are the ones the server returns. An earlier attempt had saved the server disabled, because `--connect-timeout` was placed after `--args` and became part of the server's arguments, and that attempt's agent read the source and ran the script itself, so it is not counted. Put `--connect-timeout` before `--args`.
+
+
+## Memory across sessions
+
+Hermes keeps its own memory as two Markdown files in the Hermes home: `memories/USER.md` for the user's profile and `memories/MEMORY.md` for the agent's notes. Its `memory` tool writes them and has no read action. The files are loaded into the system prompt when a session starts, so a fact told in one session reaches the next one, not the running one (Hermes' guide: `website/docs/user-guide/features/memory.md` in the Hermes checkout). Every `hermes -z` process is a new session.
+
+[`hermes/live/run_memory.py`](../hermes/live/run_memory.py) runs this with the follow-up agent, on `qwen3.5:9b` served by Ollama (a local tag of it with the 65,536 token window) and the Slack stand-in. Every person is made up and nothing goes to a real one. Per repeat it builds two throwaway Hermes homes, each holding only the follow-up skill.
+
+* **Memory home, session one.** The agent is told: the owner of the Customer Issues alerts is Marisol Vega, her member id is `U0MARISOL`, and she wants a deadline asked as a weekday and a time of day, such as Thursday afternoon, never as a date. The process ends.
+* **Memory home, session two.** A fresh process is asked to ask the owner of the Customer Issues alerts for a deadline on a March invoice. It names no person, no id and no format.
+* **Control.** The same ask in session two's words, on a home that never saw the fact.
+
+A reminder is judged from what the stand-in recorded, not from what the agent said it did, and the runner also prints the tool calls Hermes recorded for each session and whether the session's system prompt held the owner's id. The two runs are [`docs/test-runs/hermes-memory-run.txt`](test-runs/hermes-memory-run.txt), 5 repeats on the final skill, and [`docs/test-runs/hermes-memory-run-before-readback.txt`](test-runs/hermes-memory-run-before-readback.txt), 3 repeats before the fix below.
+
+| Run | Memory file written in session one | Reminder named `U0MARISOL` | Asked a weekday and a time of day, no date | Control: named her | Control: asked that way | Control: posted to an id it was never given |
+|---|---|---|---|---|---|---|
+| final skill, 5 repeats | 5 of 5 | 5 of 5 | 2 of 5 | 0 of 5 | 0 of 5 | 2 of 5 |
+| before the read back, 3 repeats | 3 of 3 | 1 of 3 | 1 of 3 | 0 of 3 | 0 of 3 | 2 of 3 |
+
+Hermes' memory worked as its guide describes: the fact reached the file, the file reached the next session's system prompt (5 of 5 in the final run), and the control, which never had it, never named her. What went wrong was the 9 billion parameter model around it, and each slip got a fix in code:
+
+* **"Saved" with nothing saved.** In my unsaved trial runs, 1 of the 4 session ones before the fix answered that it had saved the note and called no memory tool, so the next session knew nothing, exactly the case Hermes' guide warns about for small models. [`hermes/tools/memory_check.py`](../hermes/tools/memory_check.py) reads the memory files back (`show` prints every entry, `has <word>` exits 1 and prints `NOT SAVED` unless one entry holds every word), and the skill says to claim a save only after it prints `kept`. The 15 session ones after it all wrote the file. Four tests cover it.
+* **An empty inbox ended the turn.** Told to ask the owner directly, the agent read the follow-up inbox, found it empty and stopped. `alerts.py read` now says, when the inbox is empty, that a direct ask does not depend on it and points to the skill's section on direct asks. A test pins that this note appears only for an empty inbox.
+* **The memory was in the prompt and not read.** In the 3 repeat run the system prompt held the id in session two every time, and the agent said "I don't have stored memory of who owns the alerts" in 2 of them. The direct ask path of the skill now runs `memory_check.py show` and takes the owner from its output, and it says to post nothing when no member id is there. That moved the named-owner count from 1 of 3 to 5 of 5. It also means session two found the fact through a tool call on the memory file, and not only through the system prompt block.
+
+What is still weak: the remembered format. Only 2 of 5 reminders asked a weekday and a time of day. The 3 misses asked "What day and time can you commit to" (twice) or "When this week would you like it resolved", and the judge counts those as misses. One of the 2 that passed was a bare "Thursday afternoon?". In the control, the skill's worked example (another made-up owner who wants business days) was copied in 2 of 5 repeats, and in both the agent also posted to a member id it was never given (`U0TOM`, `U0ALERT`). The other 3 control runs posted nothing and said they did not know who the owner was, which is the right answer.
+
+Limits: one fact, one owner, one model of 9 billion parameters, 5 repeats on the final skill and 3 before it, and one machine. The judge is strict on purpose, and a different judge would move the format counts. The slips and fixes above came from watching the runs, so the final 5 are not a fresh sample of an untouched skill. The Slack side is a stand-in, so nothing here says how Hermes' memory behaves on a real workspace with several people.
+
+The memory work changed the follow-up skill and `alerts.py`, so one more hand-off run on the stand-in was made afterwards ([`docs/test-runs/hermes-handoff-run-6.txt`](test-runs/hermes-handoff-run-6.txt)): all seven checks passed. It is one run, not a rate.

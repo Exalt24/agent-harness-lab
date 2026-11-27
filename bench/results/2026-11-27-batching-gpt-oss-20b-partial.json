@@ -1,0 +1,114 @@
+{
+  "technique": "batching several questions into one request",
+  "model": "openai/gpt-oss-20b",
+  "handbookLines": 16,
+  "questions": 12,
+  "temperature": 0,
+  "complete": false,
+  "partial": "single: stopped after 7 of 12 questions",
+  "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_<id>` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199318, Requested 3695. Please try again in 21m41.616s. Need more tokens? Upgrade to Dev Tier today a",
+  "variants": {
+    "single": {
+      "totals": {
+        "calls": 7,
+        "promptTokens": 22822,
+        "cachedTokens": 0,
+        "completionTokens": 250,
+        "costUsd": 0.0017866499999999999
+      },
+      "quality": {
+        "correct": 7,
+        "n": 7,
+        "rate": 1,
+        "ci": {
+          "low": 0.6456611570247934,
+          "high": 1
+        }
+      },
+      "latencyMs": {
+        "sumOfCalls": 4951,
+        "slowestCall": 863,
+        "calls": 7
+      }
+    }
+  },
+  "trials": [
+    {
+      "variant": "single",
+      "id": "q01",
+      "expected": "42",
+      "answer": "42 hours",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3261,
+        "completionTokens": 35
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q02",
+      "expected": "17",
+      "answer": "17 months",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3260,
+        "completionTokens": 42
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q03",
+      "expected": "24",
+      "answer": "24 units",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3260,
+        "completionTokens": 45
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q04",
+      "expected": "71",
+      "answer": "71 hours",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3260,
+        "completionTokens": 41
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q05",
+      "expected": "38",
+      "answer": "38 hours",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3260,
+        "completionTokens": 41
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q06",
+      "expected": "24",
+      "answer": "24 months",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3260,
+        "completionTokens": 23
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q07",
+      "expected": "13",
+      "answer": "13%",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3261,
+        "completionTokens": 23
+      }
+    }
+  ]
+}

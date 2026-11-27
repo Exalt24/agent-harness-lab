@@ -68,6 +68,19 @@ class Alerts(unittest.TestCase):
             self.assertEqual(alerts.owner_mention("customer-issues", folder), "<@U01ABC2DEF3>")
             self.assertEqual(alerts.owner_mention("finance-metrics", folder), "(no owner set)")
 
+    def test_an_empty_inbox_points_to_the_direct_ask_and_an_inbox_with_alerts_does_not(self):
+        with tempfile.TemporaryDirectory() as d:
+            env = {**os.environ, "HERMES_ALERTS_DIR": d}
+            read = [sys.executable, str(HERE.parent / "tools" / "alerts.py"), "read", "--agent", "follow-up"]
+            empty = subprocess.run(read, capture_output=True, text=True, encoding="utf-8", timeout=30, env=env)
+            self.assertEqual(empty.returncode, 0, empty.stderr)
+            self.assertTrue(empty.stdout.startswith("no new alerts"))
+            self.assertIn("Asking an owner directly", empty.stdout)
+            alerts.send("customer-issues", "follow-up", "Harbor Lane", "no invoice for the March shipment", Path(d))
+            full = subprocess.run(read, capture_output=True, text=True, encoding="utf-8", timeout=30, env=env)
+            self.assertIn("follow-up-001", full.stdout)
+            self.assertNotIn("Asking an owner directly", full.stdout)
+
     def test_unknown_agents_and_self_alerts_are_refused(self):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(SystemExit):

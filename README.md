@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Exalt24/agent-harness-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Exalt24/agent-harness-lab/actions/workflows/ci.yml)
 
-A small TypeScript agent harness with loop guards and an eval that scores a model with confidence intervals, plus a token cost ledger and three measured ways to cut cost.
+A small TypeScript agent harness with loop guards and an eval that scores a model with confidence intervals, plus a token cost ledger and four measured ways to cut cost.
 
 ![Terminal replay: npm run mutants reports 18 guards removed and 18 caught, then npm test scrolls to 187 passing, then the mutants run again](docs/demo.gif)
 
@@ -12,7 +12,7 @@ A small TypeScript agent harness with loop guards and an eval that scores a mode
 
 Running agents on small local models fails in quiet ways. A server answers 200 with half the prompt cut. A model drops a tool call. A big tool result is trimmed and the model invents the missing part. This repo is a clean room harness that turns each of those failures into code you can test. It adds an eval runner that says how often a model really gets a task right, with an interval. The runner keeps broken trials out of the score.
 
-The only runtime dependency is `zod`, next to the Node standard library. There is no framework. Node 22.18 or newer runs the TypeScript files directly (type stripping). There is no build step. TypeScript is used for `npm run typecheck` only.
+The only runtime dependency is `zod`, next to the Node standard library. There is no framework and no build step: Node 22.18 or newer runs the TypeScript files directly (type stripping), and TypeScript is used for `npm run typecheck` only.
 
 ## The seven lessons and the test that pins each
 
@@ -40,16 +40,17 @@ npm run eval:ollama -- qwen3.5:4b         # a real local model: needs Ollama run
 npm run cost-report -- --ledger bench/results --month 2026-11 --task-depth 2   # the monthly cost report from the committed ledgers
 npm run bench:table                       # the tables below, printed from the saved result files
 GEMINI_API_KEY=... npm run bench:caching  # rerun a benchmark (GROQ_API_KEY for bench:trimming and bench:routing)
+GEMINI_API_KEY=... npm run bench:batching -- --model gemini-3.1-flash-lite --tag mine
 ```
 
-Useful eval flags: `--trials 10`, `--configs temp0-tools5,temp0-tools24`, `--budget-min 8` (stop cleanly after that many minutes) and `--resume` (continue the same report file). Each run writes a dated JSON report under `eval/reports/`.
+Eval flags: `--trials 10`, `--configs temp0-tools5,temp0-tools24`, `--budget-min 8` (stop cleanly) and `--resume`. Each run writes a dated JSON report under `eval/reports/`.
 
 ### What the checks are
 
-The last full local run (Node 24.18, 2026-11-28) gave these counts. The demo GIF above is the earlier 2026-10-24 capture.
+The last full local run (Node 24.18, 2026-11-28) gave these counts. The GIF above is the earlier 2026-10-24 capture.
 
-* `npm test`: 266 tests, all passing. That includes 66 generated table tests (11 fault types by 3 positions by 2 step limits). It also has 20 seeded loop simulations of 50 scripted steps each with random faults. Another 20 seeded structured output simulations run 50 requests each.
-* `npm run mutants`: 51 mutants, 51 caught, 0 survived, 0 stale anchors. A mutant is one broken guard in a temp copy. Eighteen are the loop guards below and thirty three are in the cost work: cached token pricing, the report filters and the unpriced flag, the Gemini and chat completions clients, the router, the stable prefix layout, the summary cut and the scoring rule. The loop guards are step limit, repeat guard, per call timeout, time budget, retry only on 5xx and backoff growth. They also include stub marker, stub store, byte cap, truncation detection and empty reply narrowing. The rest are unknown tool execution, schema validation, fail closed, re-ask once, explicit temperature, trim keeps the first question and `read_result` offered. An anchor that no longer matches the source exactly once fails the run. So does a red baseline.
+* `npm test`: 286 tests, all passing. That includes 66 generated table tests (11 fault types by 3 positions by 2 step limits), 20 seeded loop simulations of 50 scripted steps with random faults and 20 seeded structured output simulations of 50 requests.
+* `npm run mutants`: 62 mutants, 62 caught, 0 survived, 0 stale anchors. A mutant is one broken guard in a temp copy. Eighteen are loop guards, such as the step limit, repeat guard, timeouts, byte cap, truncation and schema checks. Forty four are in the cost work: pricing, report filters, the two provider clients, the router, prompt layout, the summary cut, the scoring rule and batching. An anchor that no longer matches the source exactly once fails the run. So does a red baseline.
 * `npm run eval:scripted`: 160 trials with seeded faults. It checks the scoring pipeline (PASS, FAIL and ERROR all occur, errors stay out of the denominator). Its rates say nothing about any model.
 
 ## How the eval scores
@@ -69,7 +70,7 @@ Ollama 0.40.9, `qwen3.5:4b` (Q4_K_M), N=10 and N=30 per cell, 0 errors. With tem
 
 `MeteredClient` wraps any model client and writes one ledger line per call: agent, task, model, and the prompt, cached and output tokens the provider reported. Cost is worked out when a report is built, from `pricing/prices.json` (list prices, each with its source link and the date it was read, 2026-11-27). `npm run cost-report` prints cost per agent and per task for a month, and a Hermes Agent scheduled job runs it every month ([docs/hermes-cron.md](docs/hermes-cron.md)). Dollars are list price times tokens, not an invoice.
 
-Three techniques were measured against a baseline on a fixed task set, with the same model and temperature 0, on 2026-11-27. The full tables, the raw files and the method are in [docs/cost-and-token-savings.md](docs/cost-and-token-savings.md).
+Four techniques were measured against a baseline on a fixed task set, with the same model and temperature 0, on 2026-11-27. The full tables, the raw files and the method are in [docs/cost-and-token-savings.md](docs/cost-and-token-savings.md).
 
 | Technique | Baseline | After | Cost change | Answers |
 |---|---|---|---|---|
@@ -78,14 +79,16 @@ Three techniques were measured against a baseline on a fixed task set, with the 
 | Rolling summary of the older log | full log | summary plus newest 12 messages | 44.1% lower | 10 of 12 against 12 of 12 |
 | Cheap model first, escalate on doubt | strong tier for all 32 tasks | cascade | 96.2% lower | 29 of 32 against 32 of 32, no task escalated |
 | Classifier, then the same cascade | same | complex prompts straight to the strong tier | 30.7% lower | 32 of 32 against 32 of 32 |
+| Batch 12 questions into one request | one request per question, handbook each time | one request, handbook once, numbered answers | 88.7% lower | 12 of 12 against 12 of 12 |
 
 Limits in plain words:
 
-* The sets are small: 8 question pairs per caching model, one log of 30 tickets with 12 questions, 32 routing tasks. The intervals are wide and are in the docs.
-* One machine, one day, free or rate limited accounts. A rerun can land elsewhere, most of all where a provider's cache decides the number.
+* The sets are small: 8 question pairs per caching model, one log of 30 tickets with 12 questions, 32 routing tasks, 12 batching questions. The intervals are wide and are in the docs.
+* One machine, one day, free accounts. A rerun can land elsewhere, most of all where a provider's cache decides.
 * Provider caching is best effort. One of the five models reported no cached tokens under either layout.
 * The classifier's cue words were written after reading these generated tasks, and the escalation rule never fired because the cheap model never doubted itself.
-* Two caching runs carry no accuracy figure: one lost its answers to a quota error, the other had an ambiguous instruction. The docs say how.
+* Two caching runs carry no accuracy figure, and the docs say why.
+* Batching puts every answer in one reply, so a cut reply loses all of them: tests cover that, the real run did not hit it. Four earlier attempts ran out of free quota (partial).
 
 ## Hermes Agent: Slack, hand-offs, Sheets, ClickUp, MCP and a hardened container
 
@@ -93,17 +96,18 @@ Limits in plain words:
 
 * [Gateways](docs/hermes-gateways.md): the Slack gateway answered a message, a cron job posted the cost summary, and three agents handed work on.
 * [Agents](docs/hermes-agents.md): the hand-off, a Sheets skill, a ClickUp skill, an MCP server.
+* [Memory](docs/hermes-agents.md#memory-across-sessions): a fact told in one session, used in a fresh process. Over 5 repeats on a 9B model the reminder named the owner from Hermes' memory 5 times and used the remembered format 2 times. The control named her 0 times.
 * [Hardening](docs/hermes-hardening.md): a non-root container, a mode 600 env file, a read only root, a restart after a crash.
 
 ## Scope
 
 * A small, focused harness for tool calling, loop guards, context budgeting, structured output and evals. Streaming, parallel tool calls, persistence and multi agent orchestration are the next steps.
 * The token count is an estimate (`ceil(chars / 4)`). It is only used to notice a gross mismatch with what the server reports, and to decide when to trim. A mismatch means less than 60 percent of the estimate, with at least 100 estimated tokens. A real tokenizer will differ, and a server that reports no count is not accused.
-* The Ollama numbers come from one machine, one model, one quantization, one day, four small cases and N of 10 and 30. They show a pattern on this setup, and `--ollama <model>` repeats the run on another model or size.
-* Truncation is detected and the default is to warn (event plus `warnings`). `onTruncation: "fail"` fails the run closed. The detector is pinned by scripted tests that force a truncation.
+* The Ollama numbers come from one machine, one model, one quantization, one day, four small cases and N of 10 and 30. `--ollama <model>` repeats the run on another model or size.
+* Truncation is detected and the default is to warn. `onTruncation: "fail"` fails the run closed. Scripted tests force a truncation.
 * Passing a case is a string check on the final answer plus the tool trace.
-* Tested on Node 24.18 locally and on the latest Node 22 in CI (v22.23.3 on the last run; type stripping needs 22.18 or newer). The first CI run on Linux found a real bug that Windows had hidden. The call timeout timer was unref'd, so a hung model call could end the process with no error. The timer is now kept alive and a test runs the hang in its own process.
-* The loop and the eval target local models through Ollama. Two more clients, for Gemini and for the chat completions format that Groq and OpenRouter speak, exist to read real usage numbers for the cost work below. They send plain chat (the Gemini one also maps tool calls) and are checked by tests against recorded response shapes, not by tool loops. P2P networking and hosted agent orchestration sit outside the harness.
+* Tested on Node 24.18 locally and on the latest Node 22 in CI (v22.23.3 on the last run; type stripping needs 22.18 or newer). The first Linux CI run found a bug Windows had hidden: the call timeout timer was unref'd, so a hung model call could end the process with no error. It is fixed and a test runs the hang in its own process.
+* The loop and the eval target local models through Ollama. Two more clients, for Gemini and for the chat completions format Groq and OpenRouter speak, read real usage numbers for the cost work. They are checked against recorded response shapes, not by tool loops. P2P networking and hosted agent orchestration sit outside the harness.
 
 ## Layout
 
@@ -118,7 +122,7 @@ src/gemini.ts      GeminiClient: reads cachedContentTokenCount and counts thinki
 src/openai_compat.ts  chat completions client for Groq and OpenRouter, reads cached_tokens
 hermes/            Hermes skills, tools, stand-ins, an MCP server, the container
 src/cost/          price table loader, usage ledger, monthly report CLI, Hermes session import
-src/techniques/    prompt layout for caching, history trimming and rolling summary, model router
+src/techniques/    prompt layout, history trimming and summary, model router, batching
 pricing/prices.json  list prices with a source link for each model and the date they were read
 bench/             fixed task sets, benchmark runners, result files, the table printer
 skills/cost-report/  the Agent Skill that the scheduled Hermes job runs

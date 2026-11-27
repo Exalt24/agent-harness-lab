@@ -90,6 +90,15 @@ def read(agent: str, folder: Path | None = None) -> list[dict]:
     return fresh
 
 
+# An empty inbox is where a small model stopped when the task was a direct ask to an owner, not an inbox job
+# (the skill's section on it sat after the steps and was never reached). The pointer rides in the tool's own output, at the moment of the decision.
+EMPTY_INBOX = (
+    "no new alerts\n"
+    "If the task asked you to ask an owner for a deadline and named no alert, that is a direct ask and the empty inbox does not matter: "
+    "follow 'Asking an owner directly' in the follow-up skill."
+)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -110,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "read":
         rows = read(args.agent)
         if not rows:
-            print("no new alerts")
+            print(EMPTY_INBOX)
         for row in rows:
             print(f"{row['id']} from {row['from']}, owner {owner_mention(row['from'], alerts_dir())}: {row['subject']}: {row['text']}")
     else:

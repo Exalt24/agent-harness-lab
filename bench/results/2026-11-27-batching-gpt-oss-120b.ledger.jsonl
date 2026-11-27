@@ -1,0 +1,6 @@
+{"ts":"2026-11-27T21:06:23.919Z","agent":"batching-bench","task":"batching/single/q01","model":"openai/gpt-oss-120b","promptTokens":3261,"cachedTokens":0,"completionTokens":27}
+{"ts":"2026-11-27T21:06:53.612Z","agent":"batching-bench","task":"batching/single/q02","model":"openai/gpt-oss-120b","promptTokens":3260,"cachedTokens":0,"completionTokens":22}
+{"ts":"2026-11-27T21:07:23.427Z","agent":"batching-bench","task":"batching/single/q03","model":"openai/gpt-oss-120b","promptTokens":3260,"cachedTokens":0,"completionTokens":28}
+{"ts":"2026-11-27T21:07:53.687Z","agent":"batching-bench","task":"batching/single/q04","model":"openai/gpt-oss-120b","promptTokens":3260,"cachedTokens":0,"completionTokens":27}
+{"ts":"2026-11-27T21:08:23.627Z","agent":"batching-bench","task":"batching/single/q05","model":"openai/gpt-oss-120b","promptTokens":3260,"cachedTokens":0,"completionTokens":112}
+{"ts":"2026-11-27T21:10:15.445Z","agent":"batching-bench","task":"batching/single/q06","model":"openai/gpt-oss-120b","promptTokens":3260,"cachedTokens":0,"completionTokens":27}

@@ -18,6 +18,7 @@ export interface PacingOptions {
   gapMs: number;
   maxAttempts?: number;
   sleepFn?: (ms: number) => Promise<void>;
+  nowFn?: () => number;
 }
 
 // Spaces calls apart and retries what a provider asks a client to retry: a 429 that names a short
@@ -28,11 +29,15 @@ export class PacedClient implements ModelClient {
   private readonly gapMs: number;
   private readonly maxAttempts: number;
   private readonly sleepFn: (ms: number) => Promise<void>;
+  private readonly nowFn: () => number;
+  // How long the last call that succeeded took, waits for the gap and for a retry not counted.
+  lastCallMs = 0;
   constructor(inner: ModelClient, opts: PacingOptions) {
     this.inner = inner;
     this.gapMs = opts.gapMs;
     this.maxAttempts = opts.maxAttempts ?? 7;
     this.sleepFn = opts.sleepFn ?? sleep;
+    this.nowFn = opts.nowFn ?? Date.now;
   }
 
   async chat(messages: Message[], tools: ToolSpec[], options: ChatOptions): Promise<ChatResult> {
@@ -40,8 +45,11 @@ export class PacedClient implements ModelClient {
       const wait = this.last + this.gapMs - Date.now();
       if (wait > 0) await this.sleepFn(wait);
       this.last = Date.now();
+      const began = this.nowFn();
       try {
-        return await this.inner.chat(messages, tools, options);
+        const res = await this.inner.chat(messages, tools, options);
+        this.lastCallMs = this.nowFn() - began;
+        return res;
       } catch (err) {
         if (!(err instanceof ModelError) || attempt >= this.maxAttempts) throw err;
         if (err.kind === "http" && err.status === 429) {

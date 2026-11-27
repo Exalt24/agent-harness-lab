@@ -1,0 +1,7 @@
+{"ts":"2026-11-27T20:53:00.741Z","agent":"batching-bench","task":"batching/single/q01","model":"openai/gpt-oss-20b","promptTokens":3261,"cachedTokens":0,"completionTokens":35}
+{"ts":"2026-11-27T20:53:30.788Z","agent":"batching-bench","task":"batching/single/q02","model":"openai/gpt-oss-20b","promptTokens":3260,"cachedTokens":0,"completionTokens":42}
+{"ts":"2026-11-27T20:54:00.828Z","agent":"batching-bench","task":"batching/single/q03","model":"openai/gpt-oss-20b","promptTokens":3260,"cachedTokens":0,"completionTokens":45}
+{"ts":"2026-11-27T20:54:30.937Z","agent":"batching-bench","task":"batching/single/q04","model":"openai/gpt-oss-20b","promptTokens":3260,"cachedTokens":0,"completionTokens":41}
+{"ts":"2026-11-27T20:55:00.528Z","agent":"batching-bench","task":"batching/single/q05","model":"openai/gpt-oss-20b","promptTokens":3260,"cachedTokens":0,"completionTokens":41}
+{"ts":"2026-11-27T20:55:30.794Z","agent":"batching-bench","task":"batching/single/q06","model":"openai/gpt-oss-20b","promptTokens":3260,"cachedTokens":0,"completionTokens":23}
+{"ts":"2026-11-27T21:04:37.160Z","agent":"batching-bench","task":"batching/single/q07","model":"openai/gpt-oss-20b","promptTokens":3261,"cachedTokens":0,"completionTokens":23}

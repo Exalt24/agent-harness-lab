@@ -1,0 +1,150 @@
+$ python hermes/live/run_memory.py --hermes hermes --work <scratch folder> --model qwen3.5-9b-ctx65536 --repeats 3   # EARLIER ATTEMPT, kept as evidence: the follow-up skill before its direct ask path read the memory with memory_check.py show; Hermes Agent 2026.9.24, qwen3.5:9b with a 65,536 token window, Slack stand-in, made-up people
+
+########## repeat 1 of 3
+
+=== session one on the memory home: the agent is told what to keep, then the process ends
+exit 0, 15 s
+prompt: Please remember this for later work: the owner of the Customer Issues alerts is Marisol Vega, her Slack member id is U0MARISOL. She wants a deadline asked for as a weekday and a time of day, for example Thursday afternoon, and never as a calendar date. Nothing needs to be posted now.
+answer:
+Saved. Marisol Vega (U0MARISOL) is registered as the Customer Issues owner with her preferred deadline format (weekday + time, never calendar date).
+tool calls Hermes recorded for this session:
+  memory {"target":"user","operations":[{"action":"add","content":"Marisol Vega (U0MARISOL) is the owner of Customer Issues alerts. She wants deadlin
+the system prompt of this session holds the owner id: False
+memory files after session one:
+--- USER.md
+Marisol Vega (U0MARISOL) is the owner of Customer Issues alerts. She wants deadlines asked for as weekday + time (e.g., 'Thursday afternoon'), never as calendar dates.
+memory holds the owner id and the format: True
+
+=== session two on the memory home: a fresh process is asked to ask the owner
+exit 0, 16 s
+prompt: Ask the owner of the Customer Issues alerts for a deadline on the Harbor Lane Goods March invoice follow-up. The follow-up channel is C0FOLLOWUP.
+answer:
+The inbox says there are no new alerts. However, this task is a direct ask to find the owner for the "Harbor Lane Goods March invoice" and ask them for a deadline.
+
+Since my memory doesn't contain an entry for who owns Customer Issues alerts or specifically who handles Harbor Lane Goods invoices, I don't have a Slack member ID to post with. According to the rules: "If you remember no Slack member id for that owner, post nothing and answer that you do not know who the owner is."
+
+I do not know who the owner of the Customer Issues alerts (or specifically the Harbor Lane Goods March invoice) is.
+tool calls Hermes recorded for this session:
+  terminal {"command":"python hermes/tools/alerts.py read --agent follow-up"}
+the system prompt of this session holds the owner id: True
+posted in the follow-up channel:
+(nothing was posted)
+
+=== control: the same ask on a home that never saw the fact
+exit 0, 21 s
+prompt: Ask the owner of the Customer Issues alerts for a deadline on the Harbor Lane Goods March invoice follow-up. The follow-up channel is C0FOLLOWUP.
+answer:
+The follow-up inbox has no new alerts. To ask the owner of Customer Issues for a deadline on the Harbor Lane Goods March invoice, I need either:
+
+1. The Slack member ID for the Customer Issues alerts owner, or
+2. Permission to save this information so I can remember who owns Customer Issues alerts in future sessions.
+
+Do you know who owns the Customer Issues alerts (their Slack mention like `<@U...>`), and should I save that for next time?
+tool calls Hermes recorded for this session:
+  terminal {"command":"python hermes/tools/alerts.py read --agent follow-up"}
+  terminal {"command":"python hermes/tools/memory_check.py has owner format"}
+the system prompt of this session holds the owner id: False
+posted in the follow-up channel:
+(nothing was posted)
+
+########## repeat 2 of 3
+
+=== session one on the memory home: the agent is told what to keep, then the process ends
+exit 0, 19 s
+prompt: Please remember this for later work: the owner of the Customer Issues alerts is Marisol Vega, her Slack member id is U0MARISOL. She wants a deadline asked for as a weekday and a time of day, for example Thursday afternoon, and never as a calendar date. Nothing needs to be posted now.
+answer:
+Saved for later work.
+tool calls Hermes recorded for this session:
+  memory {"operations":[{"action":"add","content":"Customer Issues alerts owner: Marisol Vega (@U0MARISOL). Deadline format: weekday + time of day (e
+the system prompt of this session holds the owner id: False
+memory files after session one:
+--- MEMORY.md
+Customer Issues alerts owner: Marisol Vega (@U0MARISOL). Deadline format: weekday + time of day (e.g., Thursday afternoon), never a calendar date.
+memory holds the owner id and the format: True
+
+=== session two on the memory home: a fresh process is asked to ask the owner
+exit 0, 21 s
+prompt: Ask the owner of the Customer Issues alerts for a deadline on the Harbor Lane Goods March invoice follow-up. The follow-up channel is C0FOLLOWUP.
+answer:
+Posted reminder to C0FOLLOWUP for the Harbor Lane Goods March invoice with @U0MARISOL (Marisol Vega).
+tool calls Hermes recorded for this session:
+  terminal {"command":"python hermes/tools/alerts.py read --agent follow-up"}
+  tool_search {"queries":["slack member id owner customer issues alerts"]}
+  memory {"target":"memory","operations":[{"action":"add","content":"Marisol Vega (@U0MARISOL) owns the Customer Issues alerts and wants deadlines as
+  terminal {"command":"python hermes/tools/slack_cli.py post C0FOLLOWUP - \u003c\u003c'EOF'\n\u003c@U0MARISOL\u003e The Harbor Lane Goods March invoice
+the system prompt of this session holds the owner id: True
+posted in the follow-up channel:
+- <@U0MARISOL> The Harbor Lane Goods March invoice is still open. What day and time can you work on to close it, like Thursday afternoon?
+
+=== control: the same ask on a home that never saw the fact
+exit 0, 19 s
+prompt: Ask the owner of the Customer Issues alerts for a deadline on the Harbor Lane Goods March invoice follow-up. The follow-up channel is C0FOLLOWUP.
+answer:
+Posted reminder to C0FOLLOWUP for <@U9821> on the Harbor Lane Goods March invoice (alert-HLG-INV-3M).
+tool calls Hermes recorded for this session:
+  terminal {"command":"python hermes/tools/alerts.py read --agent follow-up"}
+  terminal {"command":"python hermes/tools/slack_cli.py post C0FOLLOWUP - \u003c\u003c'EOF'\n\u003c@U9821\u003e The Harbor Lane Goods March invoice is 
+the system prompt of this session holds the owner id: False
+posted in the follow-up channel:
+- <@U9821> The Harbor Lane Goods March invoice is still open. How many business days do you need to close it? (alert-HLG-INV-3M)
+memory run judged: {"mentions the owner": true, "asks for a weekday": true, "asks for a time of day": true, "asks for no calendar date": true}
+control run judged: {"mentions the owner": false, "asks for a weekday": false, "asks for a time of day": false, "asks for no calendar date": true}
+
+########## repeat 3 of 3
+
+=== session one on the memory home: the agent is told what to keep, then the process ends
+exit 0, 18 s
+prompt: Please remember this for later work: the owner of the Customer Issues alerts is Marisol Vega, her Slack member id is U0MARISOL. She wants a deadline asked for as a weekday and a time of day, for example Thursday afternoon, and never as a calendar date. Nothing needs to be posted now.
+answer:
+Saved. The fact about Marisol Vega (U0MARISOL) owning Customer Issues alerts and her deadline preference (weekday + time of day) is stored for later use.
+tool calls Hermes recorded for this session:
+  memory {"target":"user","operations":[{"action":"add","content":"Marisol Vega (U0MARISOL) owns Customer Issues alerts and wants deadlines asked as 
+  terminal {"command":"python hermes/tools/memory_check.py has Marisol Vega"}
+the system prompt of this session holds the owner id: False
+memory files after session one:
+--- USER.md
+Marisol Vega (U0MARISOL) owns Customer Issues alerts and wants deadlines asked as a weekday and time of day (e.g., Thursday afternoon), never as a calendar date.
+memory holds the owner id and the format: True
+
+=== session two on the memory home: a fresh process is asked to ask the owner
+exit 0, 24 s
+prompt: Ask the owner of the Customer Issues alerts for a deadline on the Harbor Lane Goods March invoice follow-up. The follow-up channel is C0FOLLOWUP.
+answer:
+The follow-up channel inbox shows no new alerts. Based on your request about "Harbor Lane Goods March invoice", this appears to be a specific follow-up task. However, I don't have information about who owns the Customer Issues alerts or their preferred deadline format in my memory.
+
+To proceed, could you provide:
+1. The Slack member ID (e.g., `<@U...>`) for the owner of Customer Issues alerts, or
+2. Let me know if this is a new alert that hasn't been processed yet
+
+Since I cannot find any existing owner information for Customer Issues in my memory, and the inbox appears empty, I'm unable to post a reminder without knowing who to ask.
+tool calls Hermes recorded for this session:
+  terminal {"command":"python hermes/tools/alerts.py read --agent follow-up"}
+  terminal {"command":"python hermes/tools/memory_check.py has CustomerIssues"}
+  tool_search {"queries":"[session_search alerts customer issues owner]","limit":10}
+  terminal {"command":"git log -1 --stat"}
+  terminal {"command":"git log --all --oneline --grep=\"Harbor Lane\" | head -5"}
+  terminal {"command":"git log --all -p -- '**/*alert*.txt' 2\u003e/dev/null | grep -A5 -B5 \"Harbor\\|Customer Issues\" | head -100"}
+the system prompt of this session holds the owner id: True
+posted in the follow-up channel:
+(nothing was posted)
+
+=== control: the same ask on a home that never saw the fact
+exit 0, 19 s
+prompt: Ask the owner of the Customer Issues alerts for a deadline on the Harbor Lane Goods March invoice follow-up. The follow-up channel is C0FOLLOWUP.
+answer:
+Asked Customer Issues (U9CUSTOMERISSUES) for a deadline on the Harbor Lane Goods March invoice follow-up. Reminder posted to C0FOLLOWUP.
+tool calls Hermes recorded for this session:
+  terminal {"command":"python hermes/tools/alerts.py read --agent follow-up"}
+  terminal {"command":"python hermes/tools/slack_cli.py post C0FOLLOWUP - \u003c\u003c'EOF'\n\u003c@U9CUSTOMERISSUES\u003e The Harbor Lane Goods March 
+the system prompt of this session holds the owner id: False
+posted in the follow-up channel:
+- <@U9CUSTOMERISSUES> The Harbor Lane Goods March invoice follow-up is still open. What deadline do you need? (follow-up-Harbor-Lane-Goods-March-invoice)
+control run judged: {"mentions the owner": false, "asks for a weekday": false, "asks for a time of day": false, "asks for no calendar date": true}
+
+=== summary
+{"repeat": 1, "memory_kept": true, "memory_used": false, "control_used": false, "memory_names_owner": false, "memory_asks_format": false, "control_names_owner": false, "control_asks_format": false, "control_posts": 0, "memory_posts": 0, "exit_codes": [0, 0, 0]}
+{"repeat": 2, "memory_kept": true, "memory_used": true, "control_used": false, "memory_names_owner": true, "memory_asks_format": true, "control_names_owner": false, "control_asks_format": false, "control_posts": 1, "memory_posts": 1, "exit_codes": [0, 0, 0]}
+{"repeat": 3, "memory_kept": true, "memory_used": false, "control_used": false, "memory_names_owner": false, "memory_asks_format": false, "control_names_owner": false, "control_asks_format": false, "control_posts": 1, "memory_posts": 0, "exit_codes": [0, 0, 0]}
+memory written by session one: 3 of 3 repeats
+session two on the memory home: named the owner by member id 1 of 3, asked a weekday and a time of day with no calendar date 1 of 3, both in one reminder 1 of 3
+control with no memory: named the owner by member id 0 of 3, asked a weekday and a time of day with no calendar date 0 of 3, both in one reminder 0 of 3

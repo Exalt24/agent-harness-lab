@@ -1,0 +1,72 @@
+=== seed: made-up messages in #client-issues
+U0LEO: Northwind Traders: order NW-1042 arrived with 2 cartons crushed, they want a replacement.
+U0MAYA: Replacement for NW-1042 shipped today, tracking sent to Northwind Traders.
+U0LEO: Harbor Lane Goods: still no invoice for the March shipment, this is the third time they ask.
+U0FOUNDER: Bluefin Retail asks whether the new sourcing quote can arrive before Friday.
+U0MAYA: Orchard Co.: the label on SKU OC-77 is printed in the wrong language.
+U0LEO: Fixed: OC-77 labels reprinted and approved by Orchard Co.
+U0FOUNDER: Thanks everyone, Orchard Co. is happy with the sample batch.
+
+=== agent 1: Customer Issues reads the client channel
+--- agent customer-issues: exit 0, 20 s
+prompt: Run the Customer Issues check on channel C0CLIENTS.
+answer:
+Customer Issues check complete:
+
+1. Harbor Lane Goods - missing invoice for March shipment [1795815228.956102]
+2. Bluefin Retail - new sourcing quote needed before Friday [1795815228.957102]
+
+Read 3 messages, 2 still open.
+
+=== agent 2: Finance and Metrics posts the cost summary
+--- agent finance-metrics: exit 0, 14 s
+prompt: Run the Finance and Metrics report for 2026-11 with a budget of 0.04 dollars a line. The finance channel is C0FINANCE.
+answer:
+**Summary:**
+- **2 lines posted** to C0FINANCE
+- **2 alerts sent** to follow-up agent
+
+The finance-metrics skill completed its workflow: monthly cost summary was generated, posted to Slack, and over-budget agents were alerted with their specific costs and budget thresholds for owner decision-making.
+
+=== agent 3: Follow-up works through its inbox
+--- agent follow-up: exit 0, 16 s
+prompt: Process the follow-up inbox. The follow-up channel is C0FOLLOWUP.
+answer:
+follow-up-001: asked <@U0MAYA> - reminder posted
+follow-up-002: asked <@U0MAYA> - reminder posted
+follow-up-003: asked <@U0LEO> - reminder posted
+follow-up-004: asked <@U0LEO> - reminder posted
+
+=== Slack #finance
+AI cost report 2026-11 (list price, not an invoice)
+Total: $0.4398 across 374 calls
+Most expensive lines:
+1. hermes-cost-report | hermes/monthly-report | $0.1344 | 23 calls
+2. caching-bench | caching/gemini-3.6-flash:naive | $0.0450 | 7 calls
+3. routing-bench | routing-qwen-thinking/premium-only | $0.0353 | 32 calls
+Prompt tokens served from cache: 35.23%
+
+=== Slack #follow-up
+- <@U0MAYA> Harbor Lane Goods: still no invoice for the March shipment, this is the third time they ask. (follow-up-001)
+- <@U0MAYA> Bluefin Retail asks whether the new sourcing quote can arrive before Friday. (follow-up-002)
+- <@U0LEO> The hermes-cost-report agent exceeded its monthly budget for November 2026. Cost: $0.1344 vs budget: $0.04. An owner must decide whether to change the model or the prompt layout. (follow-up-003)
+- <@U0LEO> The caching-bench agent exceeded its monthly budget for November 2026. Cost: $0.0450 vs budget: $0.04. An owner must decide whether to change the model or the prompt layout. (follow-up-004)
+
+=== hand-off log (who told whom)
+{"event": "sent", "id": "follow-up-001", "ts": "2026-11-28T05:34:15+0800", "from": "customer-issues", "to": "follow-up", "subject": "Harbor Lane Goods - missing invoice for March shipment", "text": "[1795815228.956102] U0LEO: Harbor Lane Goods: still no invoice for the March shipment, this is the third time they ask."}
+{"event": "sent", "id": "follow-up-002", "ts": "2026-11-28T05:34:15+0800", "from": "customer-issues", "to": "follow-up", "subject": "Bluefin Retail - new sourcing quote needed before Friday", "text": "[1795815228.957102] U0FOUNDER: Bluefin Retail asks whether the new sourcing quote can arrive before Friday."}
+{"event": "sent", "id": "follow-up-003", "ts": "2026-11-28T05:34:28+0800", "from": "finance-metrics", "to": "follow-up", "subject": "hermes-cost-report | hermes/monthly-report", "text": "The hermes-cost-report agent exceeded its monthly budget for November 2026. Cost: $0.1344 vs budget: $0.04. An owner must decide whether to change the model or the prompt layout."}
+{"event": "sent", "id": "follow-up-004", "ts": "2026-11-28T05:34:29+0800", "from": "finance-metrics", "to": "follow-up", "subject": "caching-bench | caching/gemini-3.6-flash:naive", "text": "The caching-bench agent exceeded its monthly budget for November 2026. Cost: $0.0450 vs budget: $0.04. An owner must decide whether to change the model or the prompt layout."}
+{"event": "read", "id": "follow-up-001", "by": "follow-up", "ts": "2026-11-28T05:34:37+0800"}
+{"event": "read", "id": "follow-up-002", "by": "follow-up", "ts": "2026-11-28T05:34:37+0800"}
+{"event": "read", "id": "follow-up-003", "by": "follow-up", "ts": "2026-11-28T05:34:37+0800"}
+{"event": "read", "id": "follow-up-004", "by": "follow-up", "ts": "2026-11-28T05:34:37+0800"}
+
+=== checks
+PASS  customer-issues alerted for each open client and for no other
+PASS  no alert for a resolved problem
+PASS  finance-metrics alerted for the two over-budget lines
+PASS  the cost summary reached #finance
+PASS  follow-up read every alert once
+PASS  follow-up posted one reminder per alert
+PASS  customer alerts went to Maya, finance alerts to Leo

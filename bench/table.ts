@@ -125,6 +125,40 @@ function trimming(): void {
   }
 }
 
+type BatchVariant = Variant & { latencyMs: { sumOfCalls: number; slowestCall: number; calls: number }; finishReason?: string; replyStatus?: string; unanswered?: number[]; stray?: number[]; duplicates?: number[] };
+type BatchTrial = { variant: string; id: string; answer: string };
+
+const sec = (ms: number): string => `${(ms / 1000).toFixed(1)} s`;
+
+function batching(): void {
+  for (const { file, data } of load("batching")) {
+    console.log(`\n### Batching questions into one request (${file})\n`);
+    console.log(`Model ${data.model}, ${data.questions} questions about a handbook of ${data.handbookLines} product lines, temperature ${data.temperature}.`);
+    if (!data.complete) console.log(`\nPARTIAL RUN: ${data.partial}. ${String(data.error).slice(0, 120)}\n`);
+    else console.log();
+    console.log("| Variant | Requests | Prompt tokens | Cached tokens | Output tokens | List price cost | Cost saved | Answers right (95% CI) | Model time, sum of calls | Slowest call |");
+    console.log("|---|---:|---:|---:|---:|---:|---:|---|---:|---:|");
+    const single = data.variants["single"] as BatchVariant | undefined;
+    const batch = data.variants["batch"] as BatchVariant | undefined;
+    const rows: [string, BatchVariant | undefined, string][] = [
+      ["one request per question", single, "baseline"],
+      ["one request for all questions", batch, single && batch ? saving(single.totals.costUsd, batch.totals.costUsd) : "n/a"],
+    ];
+    for (const [name, v, change] of rows) {
+      if (!v) continue;
+      console.log(`| ${name} | ${v.totals.calls} | ${int(v.totals.promptTokens)} | ${int(v.totals.cachedTokens)} | ${int(v.totals.completionTokens)} | ${usd(v.totals.costUsd)} | ${change} | ${q(v.quality)} | ${sec(v.latencyMs.sumOfCalls)} | ${sec(v.latencyMs.slowestCall)} |`);
+    }
+    if (batch) {
+      console.log(`\nBatch reply: ${batch.replyStatus}, finish reason ${batch.finishReason}, unanswered numbers [${(batch.unanswered ?? []).join(", ")}], stray [${(batch.stray ?? []).join(", ")}], answered twice [${(batch.duplicates ?? []).join(", ")}].`);
+      const trials = data.trials as BatchTrial[];
+      const a = new Map(trials.filter((t) => t.variant === "single").map((t) => [t.id, t.answer.trim().toLowerCase()]));
+      const b = trials.filter((t) => t.variant === "batch");
+      const same = b.filter((t) => a.get(t.id) === t.answer.trim().toLowerCase()).length;
+      console.log(`The two ways gave the same answer text for ${same} of ${b.length} questions.`);
+    }
+  }
+}
+
 type RoutingVariant = Variant & Record<string, any>;
 
 function routingRow(name: string, v: RoutingVariant, change: string, source: string): string {
@@ -172,3 +206,4 @@ cachingFromLedger();
 caching();
 trimming();
 routing();
+batching();

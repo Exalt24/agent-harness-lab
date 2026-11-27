@@ -71,7 +71,7 @@ The stand-ins stay in the repository. The offline tests and the container check 
 
 Hermes' adapters are not changed. [`hermes/launch_with_standins.py`](../hermes/launch_with_standins.py) starts the real `hermes` command in a process where `slack_sdk` takes its base address from `SLACK_API_BASE` and the WhatsApp adapter's calls to `graph.facebook.com` go to `GRAPH_API_BASE`. It refuses any address that is not localhost. The handshake, the event routing, the agent turn and the reply are Hermes' own code. The real Slack run above did not use it.
 
-The stand-ins and the tools have 29 offline Python tests (`python -m unittest discover -s hermes/tests`) and the MCP server has 6 in `npm test`; both run in CI.
+The stand-ins and the tools have 40 offline Python tests (`python -m unittest discover -s hermes/tests`) and the MCP server has 6 in `npm test`; both run in CI.
 
 The first Slack round trip ran against the stand-in, with the same model and window: [`docs/test-runs/slack-roundtrip.txt`](test-runs/slack-roundtrip.txt) counts what the gateway sent for that one message: 1 `apps.connections.open`, 1 envelope acknowledged, 1 `chat.postMessage`, and 10 `agents.sessions.setStatus` calls that were refused for the missing optional scope (`assistant:write`). The stand-in's per method scope check is how the eight scopes were chosen before a real app existed; the real app then ran on those same eight. The Hermes manifest also asks for `files:read`, `files:write`, `groups:*`, `mpim:*`, `reactions:read` and `commands`; a deployment that does not use files, private channels, group DMs, reactions or slash commands leaves them out.
 

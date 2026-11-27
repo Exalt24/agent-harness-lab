@@ -1,0 +1,103 @@
+{
+  "technique": "batching several questions into one request",
+  "model": "openai/gpt-oss-120b",
+  "handbookLines": 16,
+  "questions": 12,
+  "temperature": 0,
+  "complete": false,
+  "partial": "single: stopped after 6 of 12 questions",
+  "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_<id>` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199845, Requested 3288. Please try again in 22m33.456s. Need more tokens? Upgrade to Dev Tier today ",
+  "variants": {
+    "single": {
+      "totals": {
+        "calls": 6,
+        "promptTokens": 19561,
+        "cachedTokens": 0,
+        "completionTokens": 243,
+        "costUsd": 0.00307995
+      },
+      "quality": {
+        "correct": 5,
+        "n": 6,
+        "rate": 0.8333333333333334,
+        "ci": {
+          "low": 0.43649056343635395,
+          "high": 0.9699474141282697
+        }
+      },
+      "latencyMs": {
+        "sumOfCalls": 4103,
+        "slowestCall": 1023,
+        "calls": 6
+      }
+    }
+  },
+  "trials": [
+    {
+      "variant": "single",
+      "id": "q01",
+      "expected": "42",
+      "answer": "42",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3261,
+        "completionTokens": 27
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q02",
+      "expected": "17",
+      "answer": "17",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3260,
+        "completionTokens": 22
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q03",
+      "expected": "24",
+      "answer": "24",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3260,
+        "completionTokens": 28
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q04",
+      "expected": "71",
+      "answer": "71",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3260,
+        "completionTokens": 27
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q05",
+      "expected": "38",
+      "answer": "Not specified",
+      "correct": false,
+      "usage": {
+        "promptTokens": 3260,
+        "completionTokens": 112
+      }
+    },
+    {
+      "variant": "single",
+      "id": "q06",
+      "expected": "24",
+      "answer": "24",
+      "correct": true,
+      "usage": {
+        "promptTokens": 3260,
+        "completionTokens": 27
+      }
+    }
+  ]
+}
