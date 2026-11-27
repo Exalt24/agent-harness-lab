@@ -61,7 +61,7 @@ function copyProject(dest) {
   rmSync(dest, { recursive: true, force: true });
   mkdirSync(dest, { recursive: true });
   const skipReports = (from) => !from.includes(join("eval", "reports")) && !from.includes(join("bench", "results"));
-  for (const part of ["src", "tests", "eval", "bench", "pricing", "skills", "package.json", "tsconfig.json"]) {
+  for (const part of ["src", "tests", "eval", "bench", "pricing", "skills", "hermes", "package.json", "tsconfig.json"]) {
     cpSync(join(root, part), join(dest, part), { recursive: true, filter: skipReports });
   }
 }

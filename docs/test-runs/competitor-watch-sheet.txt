@@ -1,0 +1,1 @@
+$ hermes -z "Run Competitor Watch. The posts file is hermes/fixtures/competitor_posts.json and the sheet id is <sheet id>." --skills competitor-watch

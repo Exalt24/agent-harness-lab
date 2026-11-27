@@ -13,5 +13,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src", "tests", "eval", "bench"]
+  "include": ["src", "tests", "eval", "bench", "hermes"]
 }

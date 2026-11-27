@@ -1,0 +1,5 @@
+PERSON (U0MAYA in C0GENERAL): Hi Hermes, in one sentence: what does a Follow-up agent do for a team?
+AGENT  (in thread 1795809714.240430): A Follow-up agent automatically processes alerts from Customer Issues and Finance channels, extracts obligations/deadlines, creates tracked tasks with owners, and follows up to ensure timely completion of promised work or financial commitments across the team.
+Slack Web API calls the gateway made: {"auth.test": 2, "apps.connections.open": 1, "users.conversations": 1, "conversations.info": 2, "users.info": 1, "agents.sessions.setStatus": 10, "chat.postMessage": 1}
+Socket Mode envelopes acknowledged: 1
+Calls the stand-in refused: {"agents.sessions.setStatus (missing_scope)": 10}

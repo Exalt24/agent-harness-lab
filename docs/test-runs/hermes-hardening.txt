@@ -1,0 +1,25 @@
+== build
+== the Slack stand-in, holding a token with only the scopes the bot needs
+== env file: mode 600, owned by uid 10001, written into a volume at run time (never in the image or the repo)
+== the gateway: unprivileged, read only root, no capabilities, memory and process limits, restarts on a crash
+PASS  the gateway runs as uid 10001, not root
+PASS  the login shell of that user is nologin
+PASS  the env file is mode 600 owned by uid 10001
+PASS  the env file is mounted read only
+PASS  the image layers hold no token
+PASS  the container config holds no token (the entrypoint reads the file, no -e flag)
+PASS  the Hermes checkout cannot be written by the gateway user
+PASS  the root filesystem is read only
+PASS  the gateway connected to Slack over Socket Mode
+[]
+PASS  no call failed for a missing scope except the optional status line (assistant:write)
+== crash: kill -9 the gateway process, the container must come back and reconnect
+restart count: 1, socket opens before/after: 1 / 2, sockets now: 1
+PASS  the container restarted after the crash
+PASS  the gateway opened a new Socket Mode connection
+== the entrypoint refuses a bad deployment
+refusing to start: /secrets/hermes.env is mode 644 owned by uid 10001, it must be mode 600 owned by uid 10001
+PASS  an env file of mode 644 is refused
+PASS  no env file at all is refused
+PASS  running as root is refused
+== 15 passed, 0 failed

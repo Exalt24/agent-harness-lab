@@ -7,3 +7,8 @@ eval/reports/*
 !eval/reports/sample-*.json
 # Run logs from the benchmark commands are local output.
 bench/*.log
+# Python caches from the Hermes tools, and any env file with tokens: a secret never goes in this repository.
+__pycache__/
+*.pyc
+.env
+*.env

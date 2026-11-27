@@ -1,0 +1,21 @@
+$ hermes mcp list
+
+  MCP Servers:
+
+  Name             Transport                      Tools        Status    
+  ──────────────── ────────────────────────────── ──────────── ──────────
+  enterprise-rag   C:/Projects/Professional/...   all          ✓ enabled
+  cost-ledger      node C:/Projects/Professi...   all          ✓ enabled
+
+
+$ hermes mcp test cost-ledger
+
+  Testing 'cost-ledger'...
+  Transport: stdio → node
+  Auth: none
+  ✓ Connected (1020ms)
+  ✓ Tools discovered: 2
+
+    cost_report                          The monthly AI cost report as a Markdown table, one lin...
+    top_costs                            The most expensive agent and task lines of a month, wit...
+

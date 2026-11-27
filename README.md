@@ -87,6 +87,14 @@ Limits in plain words:
 * The classifier's cue words were written after reading these generated tasks, and the escalation rule never fired because the cheap model never doubted itself.
 * Two caching runs carry no accuracy figure: one lost its answers to a quota error, the other had an ambiguous instruction. The docs say how.
 
+## Hermes Agent: Slack, hand-offs, Sheets, ClickUp, MCP and a hardened container
+
+[`hermes/`](hermes) runs Hermes Agent 2026.9.24 as a small team of agents. Slack, WhatsApp and ClickUp were tested against local stand-in servers written from their documentation, because their sign-ups need a human check or a phone. Hermes' gateway code ran unmodified. Raw runs: [`docs/test-runs/`](docs/test-runs).
+
+* [Gateways](docs/hermes-gateways.md): the Slack gateway answered a made-up person, and a cron job posted the cost summary.
+* [Agents](docs/hermes-agents.md): three agents hand work on, a Sheets skill, a ClickUp skill, an MCP server.
+* [Hardening](docs/hermes-hardening.md): a non-root container with a mode 600 env file, a read only root and a restart after a crash.
+
 ## Scope
 
 * A small, focused harness for tool calling, loop guards, context budgeting, structured output and evals. Streaming, parallel tool calls, persistence and multi agent orchestration are the next steps.
@@ -108,6 +116,7 @@ src/structured.ts  schema checked output, one re-ask, fail closed
 src/tools.ts       calculator (no eval), lookup, decoys, registry with ranking and narrowing
 src/gemini.ts      GeminiClient: reads cachedContentTokenCount and counts thinking tokens as output
 src/openai_compat.ts  chat completions client for Groq and OpenRouter, reads cached_tokens
+hermes/            Hermes skills, tools, stand-ins, an MCP server, the container
 src/cost/          price table loader, usage ledger, monthly report CLI, Hermes session import
 src/techniques/    prompt layout for caching, history trimming and rolling summary, model router
 pricing/prices.json  list prices with a source link for each model and the date they were read
