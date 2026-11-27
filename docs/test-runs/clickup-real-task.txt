@@ -1,0 +1,12 @@
+$ hermes -z "Put a follow-up task in ClickUp list 1301580000009625: chase the Harbor Lane Goods March invoice, high priority, the client asked three times in the #client-issues channel." --skills clickup-task
+Task created in ClickUp list 1301580000009625:
+- Task ID: `14zryurvde6`
+- Status: `to do`
+- Name: Harbor Lane Goods March invoice follow-up
+
+$ clickup_cli.py list-tasks 1301580000009625   (a fresh read from the real ClickUp API, after the agent finished)
+14zryurvde6 [to do] Harbor Lane Goods March invoice follow-up
+
+$ clickup_cli.py get-task 14zryurvde6   (a second read, by id)
+14zryurvde6 [to do] Harbor Lane Goods March invoice follow-up
+description: Client asked three times in #client-issues channel for March invoice. Need to chase payment.

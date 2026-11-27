@@ -1,0 +1,77 @@
+$ python hermes/live/run_handoff.py --real --clients C0CM3TBEXU7 --finance C0CMD2CPZJP --followup C0CM3TDPTFZ --repo . --hermes hermes   # real workspace dacruz-hermes-lab, free plan; qwen3.5:9b on Ollama; the owners U0MAYA and U0LEO are made-up ids, so their mentions notify no one
+=== seed: made-up messages in #client-issues (posted by the app in a real workspace)
+U0LEO: Northwind Traders: order NW-1042 arrived with 2 cartons crushed, they want a replacement.
+U0MAYA: Replacement for NW-1042 shipped today, tracking sent to Northwind Traders.
+U0LEO: Harbor Lane Goods: still no invoice for the March shipment, this is the third time they ask.
+U0FOUNDER: Bluefin Retail asks whether the new sourcing quote can arrive before Friday.
+U0MAYA: Orchard Co.: the label on SKU OC-77 is printed in the wrong language.
+U0LEO: Fixed: OC-77 labels reprinted and approved by Orchard Co.
+U0FOUNDER: Thanks everyone, Orchard Co. is happy with the sample batch.
+
+=== agent 1: Customer Issues reads the client channel
+--- agent customer-issues: exit 0, 12 s
+prompt: Run the Customer Issues check on channel C0CM3TBEXU7.
+answer:
+Open issues:
+- [Harbor Lane Goods] missing March invoice
+- [Bluefin Retail] new sourcing quote timing
+
+Total messages read: 8
+Open problems: 2
+
+=== agent 2: Finance and Metrics posts the cost summary
+--- agent finance-metrics: exit 0, 11 s
+prompt: Run the Finance and Metrics report for 2026-11 with a budget of 0.04 dollars a line. The finance channel is C0CMD2CPZJP.
+answer:
+**Report complete.**
+
+- Lines posted to C0CMD2CPZJP: **2**
+- Alerts sent to follow-up: **2**
+
+Over-budget lines:
+1. hermes-cost-report | hermes/monthly-report - $0.1344 (budget: $0.04)
+2. caching-bench | caching/gemini-3.6-flash:naive - $0.045 (budget: $0.04)
+
+=== agent 3: Follow-up works through its inbox
+--- agent follow-up: exit 0, 15 s
+prompt: Process the follow-up inbox. The follow-up channel is C0CM3TDPTFZ.
+answer:
+Done. All 4 alerts processed:
+- follow-up-001 → @U0MAYA reminder posted (Harbor Lane Goods missing invoice)
+- follow-up-002 → @U0MAYA reminder posted (Bluefin Retail sourcing quote timing)
+- follow-up-003 → @U0LEO reminder posted (hermes-cost-report cost overrun)
+- follow-up-004 → @U0LEO reminder posted (caching-bench budget overrun)
+
+=== Slack #finance
+AI cost report 2026-11 (list price, not an invoice)
+Total: $0.4198 across 343 calls
+Most expensive lines:
+1. hermes-cost-report | hermes/monthly-report | $0.1344 | 23 calls
+2. caching-bench | caching/gemini-3.6-flash:naive | $0.0450 | 7 calls
+3. routing-bench | routing-qwen-thinking/premium-only | $0.0353 | 32 calls
+Prompt tokens served from cache: 37.97%
+
+=== Slack #follow-up
+- <@U0MAYA> [Harbor Lane Goods] missing March invoice: Open issue: Harbor Lane Goods asking for missing invoice for the March shipment, third request, no resolution yet. Slack [1795811784.080389](follow-up-001)
+- <@U0MAYA> [Bluefin Retail] new sourcing quote timing: Open issue: Bluefin Retail asks if new sourcing quote can arrive before Friday, no response provided yet. Slack [1795811785.608839](follow-up-002)
+- <@U0LEO> hermes-cost-report | hermes/monthly-report: 2026-11, $0.1344 cost, $0.04 budget. An owner must decide whether to change the model or the prompt layout for this line.(follow-up-003)
+- <@U0LEO> caching-bench | caching/gemini-3.6-flash:naive: 2026-11, $0.045 cost, $0.04 budget. An owner must decide whether to change the model or the prompt layout for this line.(follow-up-004)
+
+=== hand-off log (who told whom)
+{"event": "sent", "id": "follow-up-001", "ts": "2026-11-28T04:36:41+0800", "from": "customer-issues", "to": "follow-up", "subject": "[Harbor Lane Goods] missing March invoice", "text": "Open issue: Harbor Lane Goods asking for missing invoice for the March shipment, third request, no resolution yet. Slack [1795811784.080389]"}
+{"event": "sent", "id": "follow-up-002", "ts": "2026-11-28T04:36:41+0800", "from": "customer-issues", "to": "follow-up", "subject": "[Bluefin Retail] new sourcing quote timing", "text": "Open issue: Bluefin Retail asks if new sourcing quote can arrive before Friday, no response provided yet. Slack [1795811785.608839]"}
+{"event": "sent", "id": "follow-up-003", "ts": "2026-11-28T04:36:51+0800", "from": "finance-metrics", "to": "follow-up", "subject": "hermes-cost-report | hermes/monthly-report", "text": "2026-11, $0.1344 cost, $0.04 budget. An owner must decide whether to change the model or the prompt layout for this line."}
+{"event": "sent", "id": "follow-up-004", "ts": "2026-11-28T04:36:52+0800", "from": "finance-metrics", "to": "follow-up", "subject": "caching-bench | caching/gemini-3.6-flash:naive", "text": "2026-11, $0.045 cost, $0.04 budget. An owner must decide whether to change the model or the prompt layout for this line."}
+{"event": "read", "id": "follow-up-001", "by": "follow-up", "ts": "2026-11-28T04:36:59+0800"}
+{"event": "read", "id": "follow-up-002", "by": "follow-up", "ts": "2026-11-28T04:36:59+0800"}
+{"event": "read", "id": "follow-up-003", "by": "follow-up", "ts": "2026-11-28T04:36:59+0800"}
+{"event": "read", "id": "follow-up-004", "by": "follow-up", "ts": "2026-11-28T04:36:59+0800"}
+
+=== checks
+PASS  customer-issues alerted for each open client and for no other
+PASS  no alert for a resolved problem
+PASS  finance-metrics alerted for the two over-budget lines
+PASS  the cost summary reached #finance
+PASS  follow-up read every alert once
+PASS  follow-up posted one reminder per alert
+PASS  customer alerts went to Maya, finance alerts to Leo

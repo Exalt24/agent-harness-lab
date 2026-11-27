@@ -89,11 +89,11 @@ Limits in plain words:
 
 ## Hermes Agent: Slack, hand-offs, Sheets, ClickUp, MCP and a hardened container
 
-[`hermes/`](hermes) runs Hermes Agent 2026.9.24 as a small team of agents. Slack, WhatsApp and ClickUp were tested against local stand-in servers written from their documentation, because their sign-ups need a human check or a phone. Hermes' gateway code ran unmodified. Raw runs: [`docs/test-runs/`](docs/test-runs).
+[`hermes/`](hermes) runs Hermes Agent 2026.9.24 as a small team of agents. Slack and ClickUp ran in real free workspaces, on one machine, with a 9B local model. WhatsApp ran against a local stand-in, because a real account needs a phone number. Hermes' code ran unmodified. Raw runs: [`docs/test-runs/`](docs/test-runs).
 
-* [Gateways](docs/hermes-gateways.md): the Slack gateway answered a made-up person, and a cron job posted the cost summary.
-* [Agents](docs/hermes-agents.md): three agents hand work on, a Sheets skill, a ClickUp skill, an MCP server.
-* [Hardening](docs/hermes-hardening.md): a non-root container with a mode 600 env file, a read only root and a restart after a crash.
+* [Gateways](docs/hermes-gateways.md): the Slack gateway answered a message, a cron job posted the cost summary, and three agents handed work on.
+* [Agents](docs/hermes-agents.md): the hand-off, a Sheets skill, a ClickUp skill, an MCP server.
+* [Hardening](docs/hermes-hardening.md): a non-root container, a mode 600 env file, a read only root, a restart after a crash.
 
 ## Scope
 

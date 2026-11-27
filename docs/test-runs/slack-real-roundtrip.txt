@@ -1,0 +1,5 @@
+$ hermes gateway run   # plain hermes, no stand-in launcher, SLACK_BOT_TOKEN and SLACK_APP_TOKEN of the real workspace dacruz-hermes-lab (free plan), model qwen3.5:9b with a 65,536 token window on Ollama
+$ python hermes/live/slack_roundtrip.py --real --channel C0CME0M078D   # the message was typed by a person in the Slack web client, in #hermes-chat, with an @mention of the app
+PERSON (U0CMDV96X1T in C0CME0M078D): <@U0CMH9YDWP8> in one sentence: what does a Follow-up agent do for a team?
+AGENT  (U0CMH9YDWP8 in thread 1795811672.828929): The *Follow-up agent* receives alerts from Customer Issues and Finance agents, then asks each owner for a deadline in the follow-up Slack channel to ensure deadlines are met.
+Real Slack workspace: the call counts are not reported by Slack.

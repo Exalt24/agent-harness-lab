@@ -1,0 +1,37 @@
+$ hermes cron create "0 8 1 * *" ... --script cost_summary.py --deliver slack:C0CMD2CPZJP --timezone Asia/Manila   # C0CMD2CPZJP is #finance in the real workspace dacruz-hermes-lab
+Created job: f14d2f10df3a
+  Name: Monthly AI cost report
+  Schedule: 0 8 1 * *
+  Script: cost_summary.py
+  Workdir: C:\Projects\Professional\Projects\Apps\agent-harness-lab
+  Next run: 2026-12-01T08:00:00+08:00
+
+$ hermes cron list
+  f14d2f10df3a [active]
+    Name:      Monthly AI cost report
+    Schedule:  0 8 1 * *
+    Repeat:    ∞
+    Next run:  2026-12-01T08:00:00+08:00
+    Deliver:   slack:C0CMD2CPZJP
+    Script:    cost_summary.py
+    Timezone:  Asia/Manila
+
+$ hermes cron run "Monthly AI cost report"
+Triggered job: Monthly AI cost report (Monthly AI cost report)
+  Ran now: succeeded.
+
+$ python hermes/live/slack_dump.py --real --channel C0CMD2CPZJP   (read from the real workspace with the bot token, a few seconds after the run)
+#finance (C0CMD2CPZJP)
+[1795811717.136039] Hermes bot: Cronjob Response: Monthly AI cost report
+(job_id: f14d2f10df3a)
+-------------
+
+AI cost report 2026-11 (list price, not an invoice)
+Total: $0.4198 across 343 calls
+Most expensive lines:
+1. hermes-cost-report | hermes/monthly-report | $0.1344 | 23 calls
+2. caching-bench | caching/gemini-3.6-flash:naive | $0.0450 | 7 calls
+3. routing-bench | routing-qwen-thinking/premium-only | $0.0353 | 32 calls
+Prompt tokens served from cache: 37.97%
+
+To stop or manage this job, send me a new message (e.g. "stop reminder Monthly AI cost report").

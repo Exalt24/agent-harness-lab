@@ -69,10 +69,4 @@ That is a lot to pay for a report that a script can print for nothing. The same 
 
 ## Messaging gateway
 
-No Slack gateway was connected, and no message was sent anywhere.
-
-* `python Operations/tools/secret_lookup.py slack` on this machine matches no stored Slack workspace, bot token or app token. It matches two memory notes about other tools.
-* Hermes' Slack gateway runs in Socket Mode and needs two tokens that someone with admin rights in a Slack workspace has to create: a bot token starting `xoxb-` and an app token starting `xapp-` (its own guide, `website/docs/user-guide/messaging/slack.md`). `hermes slack manifest` prints the app manifest for that step.
-* Creating a new workspace would also need an email confirmation code and a signed in admin session in a browser, and that was not done.
-
-The job delivers to `local` for that reason. Changing it to Slack later is `hermes cron edit "Monthly AI cost report" --deliver slack:<channel id>` once the two tokens are in the Hermes home `.env`.
+The job above delivers to `local`, so it never touches Slack. A second job, with a script that prints the figures instead of an agent that writes the report, delivers to a Slack channel. It ran against a real free workspace, and that run, the setup and its limits are in [`hermes-gateways.md`](hermes-gateways.md) (`docs/test-runs/slack-real-cron-delivery.txt`). Pointing this job at Slack is `hermes cron edit "Monthly AI cost report" --deliver slack:<channel id>` once the two Slack tokens are in the Hermes home `.env`.

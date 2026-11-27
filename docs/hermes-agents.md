@@ -1,6 +1,6 @@
 # Hermes agents: hand-offs, Google Sheets, ClickUp and an MCP server
 
-Five skills and one MCP server in [`hermes/`](../hermes), each run through the real `hermes` command. The raw output of every run is in [`docs/test-runs/`](test-runs). The messages, clients, orders, competitors and people in every run are made up.
+Five skills and one MCP server in [`hermes/`](../hermes), each run through the real `hermes` command. The raw output of every run is in [`docs/test-runs/`](test-runs). The messages, clients, orders, competitors and people in every run are made up. The Slack and ClickUp runs happened in real free workspaces (see [`hermes-gateways.md`](hermes-gateways.md)); the content in them is still made up.
 
 ## Three agents that hand work to a fourth
 
@@ -14,9 +14,11 @@ The hand-off is a file inbox, [`hermes/tools/alerts.py`](../hermes/tools/alerts.
 
 [`hermes/live/run_handoff.py`](../hermes/live/run_handoff.py) seeds `#client-issues` with seven made-up messages (two problems nobody resolved, two resolved, one thanks), runs the three agents one after the other with `hermes -z` (one real agent turn each), and checks the result against what the data says must happen.
 
-Five runs are saved as [`docs/test-runs/hermes-handoff-run-1.txt`](test-runs/hermes-handoff-run-1.txt) to `-5.txt`. The agents ran on `qwen3.5:9b` served by Ollama on the same machine, with the 65,536 token window Hermes needs. Each turn took 7 to 14 seconds. Each file shows the seeded messages, every agent's answer, what landed in `#finance` and `#follow-up`, the hand-off log and seven checks.
+Five runs against the Slack stand-in are saved as [`docs/test-runs/hermes-handoff-run-1.txt`](test-runs/hermes-handoff-run-1.txt) to `-5.txt`. The agents ran on `qwen3.5:9b` served by Ollama on the same machine, with the 65,536 token window Hermes needs. Each turn took 7 to 14 seconds. Each file shows the seeded messages, every agent's answer, what landed in `#finance` and `#follow-up`, the hand-off log and seven checks.
 
 **Result: four of the five runs passed all seven checks. Run 2 failed three:** Customer Issues found one of the two open problems and the Finance agent sent no alerts. A 9 billion parameter model slips about one run in five on this task, and the earlier runs on the way here slipped more often. Each slip that was the same kind of mistake got a fix in code, not in the prompt: a mention typed as `@U0MAYA` or `<U0MAYA>` is turned into `<@U0MAYA>` by `slack_cli.py`; a channel name where an id belongs is refused; an alert whose text the shell cut to a few characters, and a repeat of an alert still unread, are refused by `alerts.py`; the owner of each alert is printed by `alerts.py read` instead of being looked up by the agent; and the cost summary is posted by `cost_summary.py --post`, so a model cannot post only some of its lines.
+
+**The hand-off on real Slack channels.** The same script ran once with `--real` against the real workspace `dacruz-hermes-lab`, with the real `#client-issues`, `#finance` and `#follow-up` channels and the same model: [`docs/test-runs/hermes-handoff-real-slack.txt`](test-runs/hermes-handoff-real-slack.txt). All seven checks passed. Customer Issues alerted for Harbor Lane Goods and Bluefin Retail, Finance and Metrics posted the summary to `#finance` and alerted for two over-budget lines, and Follow-up posted four reminders in `#follow-up`. Two differences from the stand-in runs: the seven client messages were posted by the app (the workspace has one human member), and the owners `U0MAYA` and `U0LEO` are made-up ids, so the mentions notify nobody. It is one run, not a pass rate, and it was not repeated because the real client channel now holds the seed messages.
 
 ## Competitor Watch: content ideas into a Google Sheet
 
@@ -28,9 +30,15 @@ The first attempt wrote nothing. The terminal of the Hermes agent has the Hermes
 
 ## ClickUp: create a task and read it back
 
-[`clickup-task`](../hermes/skills/clickup-task/SKILL.md) calls [`hermes/tools/clickup_cli.py`](../hermes/tools/clickup_cli.py): `POST /list/{id}/task`, then `GET /task/{id}`, with the personal token in the `Authorization` header as ClickUp documents. It ran against the ClickUp stand-in, because the ClickUp sign-up ended at a reCAPTCHA (see [`hermes-gateways.md`](hermes-gateways.md)).
+[`clickup-task`](../hermes/skills/clickup-task/SKILL.md) calls [`hermes/tools/clickup_cli.py`](../hermes/tools/clickup_cli.py): `POST /list/{id}/task`, then `GET /task/{id}`, with the personal token in the `Authorization` header as ClickUp documents.
 
-[`docs/test-runs/clickup-task.txt`](test-runs/clickup-task.txt): the agent created task `86000001` ("Chase Harbor Lane Goods March invoice", status `to do`) in the stand-in's list `901000001`, and a separate `list-tasks` call after the agent finished returns it. The stand-in answers 401 `OAUTH_019` to a token that does not start with `pk_` and 404 for an unknown list or task, as ClickUp documents; three offline tests cover those cases.
+**Run against real ClickUp.** A free workspace named `dacruz-hermes-lab` was made with "Continue with Google" (the email sign-up had stopped at a reCAPTCHA; the Google route showed none, and no card was asked for), a list named `Hermes follow-ups`, and a personal API token that expires after 90 days. The token is in a git ignored secrets folder and in the `.env` of a throwaway Hermes home, and in no saved run. The agent was told to put a follow-up task for a made-up client (Harbor Lane Goods, a March invoice) into the list, with high priority.
+
+[`docs/test-runs/clickup-real-task.txt`](test-runs/clickup-real-task.txt): the agent created task `14zryurvde6` ("Harbor Lane Goods March invoice follow-up", status `to do`) in the real list, and a separate `list-tasks` call and a `get-task` call made after the agent finished return it, with the description the agent wrote. A direct API read also showed priority `high` and the list name. Ids and names in the run are the real workspace's.
+
+**Earlier run against the ClickUp stand-in**, kept because the offline tests use the stand-in: [`docs/test-runs/clickup-task.txt`](test-runs/clickup-task.txt) shows task `86000001` in the stand-in's list `901000001`. The stand-in answers 401 `OAUTH_019` to a token that does not start with `pk_` and 404 for an unknown list or task, as ClickUp documents; three offline tests cover those cases.
+
+Limits: one task, one list, one run, a free workspace with one member, and the 9 billion parameter model. The skill was not tried against a list with custom fields or required statuses.
 
 ## An MCP server of our own
 
