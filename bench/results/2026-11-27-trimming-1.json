@@ -1,0 +1,593 @@
+{
+  "technique": "history trimming and rolling summary",
+  "model": "openai/gpt-oss-20b",
+  "histories": 1,
+  "questions": 12,
+  "trimBudgetEstimateTokens": 1200,
+  "summaryKeepsNewestMessages": 12,
+  "variants": {
+    "full": {
+      "totals": {
+        "calls": 12,
+        "promptTokens": 32702,
+        "cachedTokens": 2560,
+        "completionTokens": 497,
+        "costUsd": 0.0025057499999999997
+      },
+      "quality": {
+        "correct": 12,
+        "n": 12,
+        "rate": 1,
+        "ci": {
+          "low": 0.7574992425007574,
+          "high": 1
+        }
+      },
+      "byPosition": {
+        "early": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1,
+          "ci": {
+            "low": 0.5100999795960008,
+            "high": 1
+          }
+        },
+        "middle": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1,
+          "ci": {
+            "low": 0.5100999795960008,
+            "high": 1
+          }
+        },
+        "late": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1,
+          "ci": {
+            "low": 0.5100999795960008,
+            "high": 1
+          }
+        }
+      },
+      "meanPromptTokensPerQuestion": 2725.1666666666665
+    },
+    "trim": {
+      "totals": {
+        "calls": 12,
+        "promptTokens": 14666,
+        "cachedTokens": 2048,
+        "completionTokens": 658,
+        "costUsd": 0.0012205499999999997
+      },
+      "quality": {
+        "correct": 5,
+        "n": 12,
+        "rate": 0.4166666666666667,
+        "ci": {
+          "low": 0.19325746190524656,
+          "high": 0.6804926643446272
+        }
+      },
+      "byPosition": {
+        "early": {
+          "correct": 1,
+          "n": 4,
+          "rate": 0.25,
+          "ci": {
+            "low": 0.045586062644636216,
+            "high": 0.6993639475573634
+          }
+        },
+        "middle": {
+          "correct": 0,
+          "n": 4,
+          "rate": 0,
+          "ci": {
+            "low": 0,
+            "high": 0.48990002040399916
+          }
+        },
+        "late": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1,
+          "ci": {
+            "low": 0.5100999795960008,
+            "high": 1
+          }
+        }
+      },
+      "meanPromptTokensPerQuestion": 1222.1666666666667
+    },
+    "summary": {
+      "totals": {
+        "calls": 13,
+        "promptTokens": 14573,
+        "cachedTokens": 1024,
+        "completionTokens": 1155,
+        "costUsd": 0.0014010749999999999
+      },
+      "quality": {
+        "correct": 10,
+        "n": 12,
+        "rate": 0.8333333333333334,
+        "ci": {
+          "low": 0.5519636426153274,
+          "high": 0.9530358523851776
+        }
+      },
+      "byPosition": {
+        "early": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1,
+          "ci": {
+            "low": 0.5100999795960008,
+            "high": 1
+          }
+        },
+        "middle": {
+          "correct": 2,
+          "n": 4,
+          "rate": 0.5,
+          "ci": {
+            "low": 0.15003570882017148,
+            "high": 0.8499642911798285
+          }
+        },
+        "late": {
+          "correct": 4,
+          "n": 4,
+          "rate": 1,
+          "ci": {
+            "low": 0.5100999795960008,
+            "high": 1
+          }
+        }
+      },
+      "meanPromptTokensPerQuestion": 1038.1666666666667
+    }
+  },
+  "trials": [
+    {
+      "variant": "full",
+      "id": "s1q01",
+      "position": "early",
+      "expected": "136.04",
+      "answer": "136.04",
+      "correct": true,
+      "usage": {
+        "promptTokens": 2726,
+        "completionTokens": 27
+      }
+    },
+    {
+      "variant": "trim",
+      "id": "s1q01",
+      "position": "early",
+      "expected": "136.04",
+      "answer": "$123.45",
+      "correct": false,
+      "usage": {
+        "promptTokens": 1223,
+        "completionTokens": 39
+      }
+    },
+    {
+      "variant": "summary",
+      "id": "s1q01",
+      "position": "early",
+      "expected": "136.04",
+      "answer": "136.04",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1039,
+        "completionTokens": 65
+      }
+    },
+    {
+      "variant": "full",
+      "id": "s1q02",
+      "position": "early",
+      "expected": "23794",
+      "answer": "23794",
+      "correct": true,
+      "usage": {
+        "promptTokens": 2724,
+        "completionTokens": 47
+      }
+    },
+    {
+      "variant": "trim",
+      "id": "s1q02",
+      "position": "early",
+      "expected": "23794",
+      "answer": "I’m sorry, but I don’t have the order number for ticket T‑06 in my current recor",
+      "correct": false,
+      "usage": {
+        "promptTokens": 1221,
+        "completionTokens": 75
+      }
+    },
+    {
+      "variant": "summary",
+      "id": "s1q02",
+      "position": "early",
+      "expected": "23794",
+      "answer": "23794",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1037,
+        "completionTokens": 56
+      }
+    },
+    {
+      "variant": "full",
+      "id": "s1q03",
+      "position": "early",
+      "expected": "98294",
+      "answer": "98294",
+      "correct": true,
+      "usage": {
+        "promptTokens": 2724,
+        "completionTokens": 47
+      }
+    },
+    {
+      "variant": "trim",
+      "id": "s1q03",
+      "position": "early",
+      "expected": "98294",
+      "answer": "98294",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1221,
+        "completionTokens": 53
+      }
+    },
+    {
+      "variant": "summary",
+      "id": "s1q03",
+      "position": "early",
+      "expected": "98294",
+      "answer": "98294",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1037,
+        "completionTokens": 46
+      }
+    },
+    {
+      "variant": "full",
+      "id": "s1q04",
+      "position": "early",
+      "expected": "241.13",
+      "answer": "241.13 dollars",
+      "correct": true,
+      "usage": {
+        "promptTokens": 2726,
+        "completionTokens": 28
+      }
+    },
+    {
+      "variant": "trim",
+      "id": "s1q04",
+      "position": "early",
+      "expected": "241.13",
+      "answer": "$0.00",
+      "correct": false,
+      "usage": {
+        "promptTokens": 1223,
+        "completionTokens": 51
+      }
+    },
+    {
+      "variant": "summary",
+      "id": "s1q04",
+      "position": "early",
+      "expected": "241.13",
+      "answer": "241.13",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1039,
+        "completionTokens": 65
+      }
+    },
+    {
+      "variant": "full",
+      "id": "s1q05",
+      "position": "middle",
+      "expected": "417.09",
+      "answer": "417.09",
+      "correct": true,
+      "usage": {
+        "promptTokens": 2726,
+        "completionTokens": 28
+      }
+    },
+    {
+      "variant": "trim",
+      "id": "s1q05",
+      "position": "middle",
+      "expected": "417.09",
+      "answer": "438.86",
+      "correct": false,
+      "usage": {
+        "promptTokens": 1223,
+        "completionTokens": 51
+      }
+    },
+    {
+      "variant": "summary",
+      "id": "s1q05",
+      "position": "middle",
+      "expected": "417.09",
+      "answer": "417.09",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1039,
+        "completionTokens": 121,
+        "cachedTokens": 1024
+      }
+    },
+    {
+      "variant": "full",
+      "id": "s1q06",
+      "position": "middle",
+      "expected": "9",
+      "answer": "9 days",
+      "correct": true,
+      "usage": {
+        "promptTokens": 2726,
+        "completionTokens": 64,
+        "cachedTokens": 2560
+      }
+    },
+    {
+      "variant": "trim",
+      "id": "s1q06",
+      "position": "middle",
+      "expected": "9",
+      "answer": "5 days",
+      "correct": false,
+      "usage": {
+        "promptTokens": 1223,
+        "completionTokens": 37
+      }
+    },
+    {
+      "variant": "summary",
+      "id": "s1q06",
+      "position": "middle",
+      "expected": "9",
+      "answer": "None.",
+      "correct": false,
+      "usage": {
+        "promptTokens": 1039,
+        "completionTokens": 73
+      }
+    },
+    {
+      "variant": "full",
+      "id": "s1q07",
+      "position": "middle",
+      "expected": "6",
+      "answer": "6 days",
+      "correct": true,
+      "usage": {
+        "promptTokens": 2726,
+        "completionTokens": 26
+      }
+    },
+    {
+      "variant": "trim",
+      "id": "s1q07",
+      "position": "middle",
+      "expected": "6",
+      "answer": "14 days",
+      "correct": false,
+      "usage": {
+        "promptTokens": 1223,
+        "completionTokens": 59
+      }
+    },
+    {
+      "variant": "summary",
+      "id": "s1q07",
+      "position": "middle",
+      "expected": "6",
+      "answer": "No delivery was promised for ticket T‑15.",
+      "correct": false,
+      "usage": {
+        "promptTokens": 1039,
+        "completionTokens": 92
+      }
+    },
+    {
+      "variant": "full",
+      "id": "s1q08",
+      "position": "middle",
+      "expected": "29872",
+      "answer": "29872",
+      "correct": true,
+      "usage": {
+        "promptTokens": 2724,
+        "completionTokens": 58
+      }
+    },
+    {
+      "variant": "trim",
+      "id": "s1q08",
+      "position": "middle",
+      "expected": "29872",
+      "answer": "12345",
+      "correct": false,
+      "usage": {
+        "promptTokens": 1221,
+        "completionTokens": 137
+      }
+    },
+    {
+      "variant": "summary",
+      "id": "s1q08",
+      "position": "middle",
+      "expected": "29872",
+      "answer": "29872",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1037,
+        "completionTokens": 56
+      }
+    },
+    {
+      "variant": "full",
+      "id": "s1q09",
+      "position": "late",
+      "expected": "415.11",
+      "answer": "415.11 dollars",
+      "correct": true,
+      "usage": {
+        "promptTokens": 2726,
+        "completionTokens": 34
+      }
+    },
+    {
+      "variant": "trim",
+      "id": "s1q09",
+      "position": "late",
+      "expected": "415.11",
+      "answer": "415.11 dollars",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1223,
+        "completionTokens": 34
+      }
+    },
+    {
+      "variant": "summary",
+      "id": "s1q09",
+      "position": "late",
+      "expected": "415.11",
+      "answer": "415.11",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1039,
+        "completionTokens": 27
+      }
+    },
+    {
+      "variant": "full",
+      "id": "s1q10",
+      "position": "late",
+      "expected": "75.28",
+      "answer": "75.28 dollars",
+      "correct": true,
+      "usage": {
+        "promptTokens": 2726,
+        "completionTokens": 20
+      }
+    },
+    {
+      "variant": "trim",
+      "id": "s1q10",
+      "position": "late",
+      "expected": "75.28",
+      "answer": "75.28 dollars",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1223,
+        "completionTokens": 23
+      }
+    },
+    {
+      "variant": "summary",
+      "id": "s1q10",
+      "position": "late",
+      "expected": "75.28",
+      "answer": "75.28",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1039,
+        "completionTokens": 27
+      }
+    },
+    {
+      "variant": "full",
+      "id": "s1q11",
+      "position": "late",
+      "expected": "16899",
+      "answer": "16899",
+      "correct": true,
+      "usage": {
+        "promptTokens": 2724,
+        "completionTokens": 59
+      }
+    },
+    {
+      "variant": "trim",
+      "id": "s1q11",
+      "position": "late",
+      "expected": "16899",
+      "answer": "16899",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1221,
+        "completionTokens": 46,
+        "cachedTokens": 1024
+      }
+    },
+    {
+      "variant": "summary",
+      "id": "s1q11",
+      "position": "late",
+      "expected": "16899",
+      "answer": "16899",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1037,
+        "completionTokens": 56
+      }
+    },
+    {
+      "variant": "full",
+      "id": "s1q12",
+      "position": "late",
+      "expected": "16318",
+      "answer": "16318",
+      "correct": true,
+      "usage": {
+        "promptTokens": 2724,
+        "completionTokens": 59
+      }
+    },
+    {
+      "variant": "trim",
+      "id": "s1q12",
+      "position": "late",
+      "expected": "16318",
+      "answer": "16318",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1221,
+        "completionTokens": 53,
+        "cachedTokens": 1024
+      }
+    },
+    {
+      "variant": "summary",
+      "id": "s1q12",
+      "position": "late",
+      "expected": "16318",
+      "answer": "16318",
+      "correct": true,
+      "usage": {
+        "promptTokens": 1037,
+        "completionTokens": 47
+      }
+    }
+  ],
+  "rescored": "Answers re-scored once with the final rule: a number followed by a unit such as '9 days' counts and a second number does not. No model was called again."
+}

@@ -1,0 +1,75 @@
+{
+  "currency": "USD",
+  "retrieved": "2026-11-27",
+  "models": {
+    "gemini-2.5-flash-lite": {
+      "inputPerMTok": 0.1,
+      "outputPerMTok": 0.4,
+      "cachedInputPerMTok": 0.01,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "note": "Paid tier, text. Output includes thinking tokens. Cached rate is the context caching price, which implicit caching hits are billed at."
+    },
+    "gemini-3.1-flash-lite": {
+      "inputPerMTok": 0.25,
+      "outputPerMTok": 1.5,
+      "cachedInputPerMTok": 0.025,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "note": "Paid tier, text. Output includes thinking tokens."
+    },
+    "gemini-3.5-flash-lite": {
+      "inputPerMTok": 0.3,
+      "outputPerMTok": 2.5,
+      "cachedInputPerMTok": 0.03,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "note": "Paid tier, text. Output includes thinking tokens."
+    },
+    "gemini-3.6-flash": {
+      "inputPerMTok": 0.75,
+      "outputPerMTok": 3.75,
+      "cachedInputPerMTok": 0.075,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "note": "Paid tier, text. The page lists this rate through 2026-12-31 and double from 2027-01-01. Output includes thinking tokens."
+    },
+    "gemini-3.8-flash": {
+      "inputPerMTok": 0.75,
+      "outputPerMTok": 3.75,
+      "cachedInputPerMTok": 0.075,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "note": "Paid tier, text. The page lists this rate through 2026-12-31 and double from 2027-01-01. Output includes thinking tokens."
+    },
+    "openai/gpt-oss-20b": {
+      "inputPerMTok": 0.075,
+      "outputPerMTok": 0.3,
+      "cachedInputPerMTok": 0.0375,
+      "source": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+      "note": "Groq on-demand list price. Cached input is 50 percent of input (the page shows $0.037, half of $0.075 rounded down). Output includes reasoning tokens."
+    },
+    "openai/gpt-oss-120b": {
+      "inputPerMTok": 0.15,
+      "outputPerMTok": 0.6,
+      "cachedInputPerMTok": 0.075,
+      "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+      "note": "Groq on-demand list price. Output includes reasoning tokens."
+    },
+    "qwen/qwen3.8-27b": {
+      "inputPerMTok": 0.8,
+      "outputPerMTok": 4.0,
+      "source": "https://console.groq.com/docs/model/qwen/qwen3.8-27b",
+      "note": "Groq on-demand list price. The page lists no cached input price, so cached tokens would be billed at the input price."
+    },
+    "gemini-3-flash-preview": {
+      "inputPerMTok": 0.5,
+      "outputPerMTok": 3.0,
+      "cachedInputPerMTok": 0.05,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "note": "Paid tier, text. Output includes thinking tokens. The page calls this the legacy Flash model."
+    },
+    "gemini-2.5-flash": {
+      "inputPerMTok": 0.3,
+      "outputPerMTok": 2.5,
+      "cachedInputPerMTok": 0.03,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "note": "Paid tier, text. Output includes thinking tokens. The page marks this model deprecated, with API requests routed to Gemini 3.5 Flash-Lite from 2026-12-01."
+    }
+  }
+}

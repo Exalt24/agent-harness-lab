@@ -1,0 +1,13 @@
+{"ts":"2026-11-27T17:21:51.783Z","agent":"trimming-bench","task":"trimming/summary/s2","model":"openai/gpt-oss-20b","promptTokens":2119,"cachedTokens":0,"completionTokens":427}
+{"ts":"2026-11-27T17:21:52.417Z","agent":"trimming-bench","task":"trimming/full/s2q01","model":"openai/gpt-oss-20b","promptTokens":2730,"cachedTokens":0,"completionTokens":25}
+{"ts":"2026-11-27T17:21:53.035Z","agent":"trimming-bench","task":"trimming/trim/s2q01","model":"openai/gpt-oss-20b","promptTokens":1228,"cachedTokens":0,"completionTokens":37}
+{"ts":"2026-11-27T17:21:59.201Z","agent":"trimming-bench","task":"trimming/summary/s2q01","model":"openai/gpt-oss-20b","promptTokens":1041,"cachedTokens":0,"completionTokens":88}
+{"ts":"2026-11-27T17:22:42.128Z","agent":"trimming-bench","task":"trimming/full/s2q02","model":"openai/gpt-oss-20b","promptTokens":2730,"cachedTokens":0,"completionTokens":28}
+{"ts":"2026-11-27T17:22:43.103Z","agent":"trimming-bench","task":"trimming/trim/s2q02","model":"openai/gpt-oss-20b","promptTokens":1228,"cachedTokens":0,"completionTokens":37}
+{"ts":"2026-11-27T17:22:43.809Z","agent":"trimming-bench","task":"trimming/summary/s2q02","model":"openai/gpt-oss-20b","promptTokens":1041,"cachedTokens":1024,"completionTokens":30}
+{"ts":"2026-11-27T17:22:50.850Z","agent":"trimming-bench","task":"trimming/full/s2q03","model":"openai/gpt-oss-20b","promptTokens":2728,"cachedTokens":0,"completionTokens":27}
+{"ts":"2026-11-27T17:23:00.705Z","agent":"trimming-bench","task":"trimming/trim/s2q03","model":"openai/gpt-oss-20b","promptTokens":1226,"cachedTokens":0,"completionTokens":75}
+{"ts":"2026-11-27T17:23:10.280Z","agent":"trimming-bench","task":"trimming/summary/s2q03","model":"openai/gpt-oss-20b","promptTokens":1039,"cachedTokens":0,"completionTokens":56}
+{"ts":"2026-11-27T17:23:31.251Z","agent":"trimming-bench","task":"trimming/full/s2q04","model":"openai/gpt-oss-20b","promptTokens":2728,"cachedTokens":0,"completionTokens":48}
+{"ts":"2026-11-27T17:23:40.531Z","agent":"trimming-bench","task":"trimming/trim/s2q04","model":"openai/gpt-oss-20b","promptTokens":1226,"cachedTokens":0,"completionTokens":60}
+{"ts":"2026-11-27T17:23:47.412Z","agent":"trimming-bench","task":"trimming/summary/s2q04","model":"openai/gpt-oss-20b","promptTokens":1039,"cachedTokens":1024,"completionTokens":46}

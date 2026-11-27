@@ -34,8 +34,17 @@ export type FinishReason = "stop" | "length" | "tool_calls" | (string & {});
 export interface ChatResult {
   message: string;
   toolCalls: ToolCall[];
-  usage: { promptTokens: number; completionTokens: number };
+  usage: Usage;
   finishReason: FinishReason;
+}
+
+// promptTokens counts every input token, cached ones included. completionTokens counts every output
+// token, a model's hidden reasoning tokens included, because those are billed as output. cachedTokens
+// is the part of the prompt the provider says it served from its cache, absent when it does not say.
+export interface Usage {
+  promptTokens: number;
+  completionTokens: number;
+  cachedTokens?: number | undefined;
 }
 
 export interface ModelClient {

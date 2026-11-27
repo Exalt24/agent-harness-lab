@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Exalt24/agent-harness-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Exalt24/agent-harness-lab/actions/workflows/ci.yml)
 
-A small TypeScript agent harness (tool calling, loop guards, context budget, structured output) with an eval harness that scores a non-deterministic model with confidence intervals.
+A small TypeScript agent harness with loop guards and an eval that scores a model with confidence intervals, plus a token cost ledger and three measured ways to cut cost.
 
 ![Terminal replay: npm run mutants reports 18 guards removed and 18 caught, then npm test scrolls to 187 passing, then the mutants run again](docs/demo.gif)
 
@@ -37,16 +37,19 @@ npm test                                  # unit, table, simulation tests
 npm run mutants                           # remove one guard at a time, the suite must go red
 npm run eval:scripted                     # deterministic faults, no model needed
 npm run eval:ollama -- qwen3.5:4b         # a real local model: needs Ollama running and `ollama pull qwen3.5:4b` done first
+npm run cost-report -- --ledger bench/results --month 2026-11 --task-depth 2   # the monthly cost report from the committed ledgers
+npm run bench:table                       # the tables below, printed from the saved result files
+GEMINI_API_KEY=... npm run bench:caching  # rerun a benchmark (GROQ_API_KEY for bench:trimming and bench:routing)
 ```
 
 Useful eval flags: `--trials 10`, `--configs temp0-tools5,temp0-tools24`, `--budget-min 8` (stop cleanly after that many minutes) and `--resume` (continue the same report file). Each run writes a dated JSON report under `eval/reports/`.
 
 ### What the checks are
 
-The last full local run (Node 24.18, 2026-10-24) gave these counts.
+The last full local run (Node 24.18, 2026-11-28) gave these counts. The demo GIF above is the earlier 2026-10-24 capture.
 
-* `npm test`: 187 tests, all passing. That includes 66 generated table tests (11 fault types by 3 positions by 2 step limits). It also has 20 seeded loop simulations of 50 scripted steps each with random faults. Another 20 seeded structured output simulations run 50 requests each.
-* `npm run mutants`: 18 mutants, 18 caught, 0 survived, 0 stale anchors. A mutant is one broken guard in a temp copy. The guards are step limit, repeat guard, per call timeout, time budget, retry only on 5xx and backoff growth. They also include stub marker, stub store, byte cap, truncation detection and empty reply narrowing. The rest are unknown tool execution, schema validation, fail closed, re-ask once, explicit temperature, trim keeps the first question and `read_result` offered. An anchor that no longer matches the source exactly once fails the run. So does a red baseline.
+* `npm test`: 266 tests, all passing. That includes 66 generated table tests (11 fault types by 3 positions by 2 step limits). It also has 20 seeded loop simulations of 50 scripted steps each with random faults. Another 20 seeded structured output simulations run 50 requests each.
+* `npm run mutants`: 51 mutants, 51 caught, 0 survived, 0 stale anchors. A mutant is one broken guard in a temp copy. Eighteen are the loop guards below and thirty three are in the cost work: cached token pricing, the report filters and the unpriced flag, the Gemini and chat completions clients, the router, the stable prefix layout, the summary cut and the scoring rule. The loop guards are step limit, repeat guard, per call timeout, time budget, retry only on 5xx and backoff growth. They also include stub marker, stub store, byte cap, truncation detection and empty reply narrowing. The rest are unknown tool execution, schema validation, fail closed, re-ask once, explicit temperature, trim keeps the first question and `read_result` offered. An anchor that no longer matches the source exactly once fails the run. So does a red baseline.
 * `npm run eval:scripted`: 160 trials with seeded faults. It checks the scoring pipeline (PASS, FAIL and ERROR all occur, errors stay out of the denominator). Its rates say nothing about any model.
 
 ## How the eval scores
@@ -60,32 +63,29 @@ A case is a prompt, the tools a correct run must call, and a check on the final 
 
 ## Results: qwen3.5:4b on one machine, 2026-10-24
 
-Ollama 0.40.9 on Windows, model `qwen3.5:4b` (4.2B parameters, Q4_K_M), `num_ctx` 8192, thinking off, `stream: false`. "Unset" means no temperature was sent, so the model's own default applied. 0 errors in either run, 0 suspected truncations. Reports: `eval/reports/sample-2026-10-24-ollama-qwen3.5-4b-n10.json` (N=10 per cell, 160 trials) and `eval/reports/sample-2026-10-24-ollama-qwen3.5-4b-n30.json` (N=30 per cell, 480 trials). Every trial and the first 160 characters of its answer are in the files.
+Ollama 0.40.9, `qwen3.5:4b` (Q4_K_M), N=10 and N=30 per cell, 0 errors. With temperature unset, 14 of 180 tool-choice trials failed because a required tool call was never made, and with temperature 0 that happened in 0 of 180. Fewer tools did not reproduce on this model. Temperature 0 scored 0 of 30 on `cut-result` in both tool lists, so it is not better for everything. The tables, the per case numbers and what they do not show are in [docs/ollama-results.md](docs/ollama-results.md).
 
-Tool-choice cases pooled (arithmetic, lookup, two-step), pass rate with 95% interval:
+## Cost ledger and token savings
 
-| Configuration | N=10 per cell (30 trials) | N=30 per cell (90 trials) |
-|---|---|---|
-| temperature unset, 5 tools | 29/30 = 97% (83% to 99%) | 83/90 = 92% (85% to 96%) |
-| temperature 0, 5 tools | 30/30 = 100% (89% to 100%) | 90/90 = 100% (96% to 100%) |
-| temperature unset, 24 tools | 25/30 = 83% (66% to 93%) | 78/90 = 87% (78% to 92%) |
-| temperature 0, 24 tools | 30/30 = 100% (89% to 100%) | 90/90 = 100% (96% to 100%) |
+`MeteredClient` wraps any model client and writes one ledger line per call: agent, task, model, and the prompt, cached and output tokens the provider reported. Cost is worked out when a report is built, from `pricing/prices.json` (list prices, each with its source link and the date it was read, 2026-11-27). `npm run cost-report` prints cost per agent and per task for a month, and a Hermes Agent scheduled job runs it every month ([docs/hermes-cron.md](docs/hermes-cron.md)). Dollars are list price times tokens, not an invoice.
 
-Per case at N=30 per cell:
+Three techniques were measured against a baseline on a fixed task set, with the same model and temperature 0, on 2026-11-27. The full tables, the raw files and the method are in [docs/cost-and-token-savings.md](docs/cost-and-token-savings.md).
 
-| Case | unset, 5 tools | 0, 5 tools | unset, 24 tools | 0, 24 tools |
+| Technique | Baseline | After | Cost change | Answers |
 |---|---|---|---|---|
-| arithmetic | 30/30 (89% to 100%) | 30/30 (89% to 100%) | 30/30 (89% to 100%) | 30/30 (89% to 100%) |
-| lookup | 30/30 (89% to 100%) | 30/30 (89% to 100%) | 27/30 (74% to 97%) | 30/30 (89% to 100%) |
-| two-step | 23/30 (59% to 88%) | 30/30 (89% to 100%) | 21/30 (52% to 83%) | 30/30 (89% to 100%) |
-| cut-result | 14/30 (30% to 64%) | 0/30 (0% to 11%) | 10/30 (19% to 51%) | 0/30 (0% to 11%) |
+| Provider caching: header moved behind the stable block | request header in front of a 7,700 token handbook | same words, header in the user message | 31.4%, 27.2%, 41.7% and 8.7% lower on four models, 0.0% on a fifth | same answer in 8 of 8 pairs on the one run that kept answers |
+| Trim a 30 ticket log to a token budget | full log, 12 questions | oldest messages dropped | 51.3% lower | 5 of 12 against 12 of 12 |
+| Rolling summary of the older log | full log | summary plus newest 12 messages | 44.1% lower | 10 of 12 against 12 of 12 |
+| Cheap model first, escalate on doubt | strong tier for all 32 tasks | cascade | 96.2% lower | 29 of 32 against 32 of 32, no task escalated |
+| Classifier, then the same cascade | same | complex prompts straight to the strong tier | 30.7% lower | 32 of 32 against 32 of 32 |
 
-What the numbers say, and what they do not:
+Limits in plain words:
 
-* **Temperature (lesson 2) reproduced for tool choice, in part.** With temperature unset, 14 of 180 tool-choice trials failed because a required tool call was never made. That was 4 with 5 tools and 10 with 24. With temperature 0 that happened in 0 of 180. At N=30 the pooled intervals for unset against 0 do not overlap with 24 tools (87% against 100%). They do overlap with 5 tools (92% against 100%). At N=10 every one of those comparisons overlaps, so the first run alone could not have shown it.
-* **Fewer tools (lesson 4) did not reproduce on this model.** At temperature 0 the model got every tool-choice trial right with 5 tools and with 24. With temperature unset, 5 tools against 24 gave 92% against 87% with overlapping intervals. The dropped tool call counts (4 against 10) point the expected way. This run cannot separate them.
-* **Temperature 0 is not better for everything.** On `cut-result` it scored 0 of 30 in both tool lists. The answer was identical every time within a list (`7` with 5 tools, `81` with 24 tools, where the last line says `17`). Greedy decoding turned a coin flip into a certain miss. I did not dig into why the model misreads that line. Treat it as an observed behaviour, not an explanation. The harness did its part. The marker is visible, the tail with the answer is intact and the full text is retrievable. The model called `read_result` in 1 of the 120 `cut-result` trials, because it believed it already had the answer.
-* The N=10 and N=30 runs are independent. The same cell moves between them (`two-step`, temperature unset, 5 tools: 9 of 10, then 23 of 30). That spread is why a rate comes with an interval.
+* The sets are small: 8 question pairs per caching model, one log of 30 tickets with 12 questions, 32 routing tasks. The intervals are wide and are in the docs.
+* One machine, one day, free or rate limited accounts. A rerun can land elsewhere, most of all where a provider's cache decides the number.
+* Provider caching is best effort. One of the five models reported no cached tokens under either layout.
+* The classifier's cue words were written after reading these generated tasks, and the escalation rule never fired because the cheap model never doubted itself.
+* Two caching runs carry no accuracy figure: one lost its answers to a quota error, the other had an ambiguous instruction. The docs say how.
 
 ## Scope
 
@@ -95,7 +95,7 @@ What the numbers say, and what they do not:
 * Truncation is detected and the default is to warn (event plus `warnings`). `onTruncation: "fail"` fails the run closed. The detector is pinned by scripted tests that force a truncation.
 * Passing a case is a string check on the final answer plus the tool trace.
 * Tested on Node 24.18 locally and on the latest Node 22 in CI (v22.23.3 on the last run; type stripping needs 22.18 or newer). The first CI run on Linux found a real bug that Windows had hidden. The call timeout timer was unref'd, so a hung model call could end the process with no error. The timer is now kept alive and a test runs the hang in its own process.
-* The harness targets local models through Ollama. P2P networking, remote inference and cloud model APIs sit outside it.
+* The loop and the eval target local models through Ollama. Two more clients, for Gemini and for the chat completions format that Groq and OpenRouter speak, exist to read real usage numbers for the cost work below. They send plain chat (the Gemini one also maps tool calls) and are checked by tests against recorded response shapes, not by tool loops. P2P networking and hosted agent orchestration sit outside the harness.
 
 ## Layout
 
@@ -106,6 +106,13 @@ src/retry.ts       retry with exponential backoff and jitter, transport errors, 
 src/context.ts     token estimate, byte cap stub, read_result, trimming that keeps tool call pairs
 src/structured.ts  schema checked output, one re-ask, fail closed
 src/tools.ts       calculator (no eval), lookup, decoys, registry with ranking and narrowing
+src/gemini.ts      GeminiClient: reads cachedContentTokenCount and counts thinking tokens as output
+src/openai_compat.ts  chat completions client for Groq and OpenRouter, reads cached_tokens
+src/cost/          price table loader, usage ledger, monthly report CLI, Hermes session import
+src/techniques/    prompt layout for caching, history trimming and rolling summary, model router
+pricing/prices.json  list prices with a source link for each model and the date they were read
+bench/             fixed task sets, benchmark runners, result files, the table printer
+skills/cost-report/  the Agent Skill that the scheduled Hermes job runs
 eval/              cases, runner, Wilson intervals, dated JSON reports
 tests/             node:test suites, table and seeded simulation tests, mutants.mjs
 ```

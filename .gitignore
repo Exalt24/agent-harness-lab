@@ -5,3 +5,5 @@ dist
 eval/reports/*
 !eval/reports/.gitkeep
 !eval/reports/sample-*.json
+# Run logs from the benchmark commands are local output.
+bench/*.log

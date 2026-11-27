@@ -13,7 +13,12 @@
     "test": "node --test --test-timeout=30000 \"tests/*.test.ts\"",
     "eval:scripted": "node eval/run.ts --scripted",
     "eval:ollama": "node eval/run.ts --ollama",
-    "mutants": "node tests/mutants.mjs"
+    "mutants": "node tests/mutants.mjs",
+    "cost-report": "node src/cost/cli.ts report",
+    "bench:caching": "node bench/run.ts caching",
+    "bench:trimming": "node bench/run.ts trimming",
+    "bench:routing": "node bench/run.ts routing",
+    "bench:table": "node bench/table.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

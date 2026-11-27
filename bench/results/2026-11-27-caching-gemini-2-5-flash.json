@@ -1,0 +1,236 @@
+{
+  "technique": "prompt layout for provider caching",
+  "handbookLines": 36,
+  "questions": 8,
+  "runs": [
+    {
+      "model": "gemini-2.5-flash",
+      "complete": true,
+      "error": null,
+      "variants": {
+        "naive": {
+          "totals": {
+            "calls": 8,
+            "promptTokens": 61424,
+            "cachedTokens": 0,
+            "completionTokens": 456,
+            "costUsd": 0.0195672
+          },
+          "quality": {
+            "correct": 1,
+            "n": 8,
+            "rate": 0.125,
+            "ci": {
+              "low": 0.02241690886329617,
+              "high": 0.4708948057698615
+            }
+          },
+          "callsWithCachedTokens": 0,
+          "offlinePrefixStability": 0.0004339058143116666
+        },
+        "stable": {
+          "totals": {
+            "calls": 8,
+            "promptTokens": 61424,
+            "cachedTokens": 21426,
+            "completionTokens": 642,
+            "costUsd": 0.014247180000000003
+          },
+          "quality": {
+            "correct": 1,
+            "n": 8,
+            "rate": 0.125,
+            "ci": {
+              "low": 0.02241690886329617,
+              "high": 0.4708948057698615
+            }
+          },
+          "callsWithCachedTokens": 3,
+          "offlinePrefixStability": 0.9965080931481735
+        }
+      },
+      "trials": [
+        {
+          "layout": "naive",
+          "id": "q01",
+          "expected": "21",
+          "answer": "27",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 38
+          }
+        },
+        {
+          "layout": "stable",
+          "id": "q01",
+          "expected": "21",
+          "answer": "27",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 71
+          }
+        },
+        {
+          "layout": "naive",
+          "id": "q02",
+          "expected": "33",
+          "answer": "69",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 38
+          }
+        },
+        {
+          "layout": "stable",
+          "id": "q02",
+          "expected": "33",
+          "answer": "69",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 88
+          }
+        },
+        {
+          "layout": "naive",
+          "id": "q03",
+          "expected": "27",
+          "answer": "161",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 173
+          }
+        },
+        {
+          "layout": "stable",
+          "id": "q03",
+          "expected": "27",
+          "answer": "161",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 69
+          }
+        },
+        {
+          "layout": "naive",
+          "id": "q04",
+          "expected": "14",
+          "answer": "14",
+          "correct": true,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 33
+          }
+        },
+        {
+          "layout": "stable",
+          "id": "q04",
+          "expected": "14",
+          "answer": "14",
+          "correct": true,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 86
+          }
+        },
+        {
+          "layout": "naive",
+          "id": "q05",
+          "expected": "25",
+          "answer": "114",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 40
+          }
+        },
+        {
+          "layout": "stable",
+          "id": "q05",
+          "expected": "25",
+          "answer": "114",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 86,
+            "cachedTokens": 7142
+          }
+        },
+        {
+          "layout": "naive",
+          "id": "q06",
+          "expected": "4",
+          "answer": "30",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 60
+          }
+        },
+        {
+          "layout": "stable",
+          "id": "q06",
+          "expected": "4",
+          "answer": "30",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 80,
+            "cachedTokens": 7142
+          }
+        },
+        {
+          "layout": "naive",
+          "id": "q07",
+          "expected": "30",
+          "answer": "28",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 38
+          }
+        },
+        {
+          "layout": "stable",
+          "id": "q07",
+          "expected": "30",
+          "answer": "28",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 84
+          }
+        },
+        {
+          "layout": "naive",
+          "id": "q08",
+          "expected": "20",
+          "answer": "29",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 36
+          }
+        },
+        {
+          "layout": "stable",
+          "id": "q08",
+          "expected": "20",
+          "answer": "29",
+          "correct": false,
+          "usage": {
+            "promptTokens": 7678,
+            "completionTokens": 78,
+            "cachedTokens": 7142
+          }
+        }
+      ]
+    }
+  ],
+  "rescored": "Answers re-scored once with the final rule: a number followed by a unit such as '9 days' counts and a second number does not. No model was called again."
+}

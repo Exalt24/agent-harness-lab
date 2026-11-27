@@ -1,0 +1,40 @@
+// LIFESPAN: permanent
+// The mutants for the cost ledger, the report, the provider clients and the three techniques.
+// tests/mutants.mjs imports this list and runs it with the guard mutants.
+
+/** @type {{name: string, guard: string, edits: {file: string, anchor: string, to: string}[]}[]} */
+export const COST_MUTANTS = [
+  { name: "cost-cached-rate", guard: "cached tokens billed at the cached rate", edits: [{ file: "src/cost/prices.ts", anchor: "const cachedRate = p.cachedInputPerMTok ?? p.inputPerMTok;", to: "const cachedRate = p.inputPerMTok;" }] },
+  { name: "cost-cached-removed-from-full-rate", guard: "cached tokens leave the full rate part", edits: [{ file: "src/cost/prices.ts", anchor: "(u.promptTokens - cached) * p.inputPerMTok", to: "u.promptTokens * p.inputPerMTok" }] },
+  { name: "cost-cached-guard", guard: "cached above prompt is refused", edits: [{ file: "src/cost/prices.ts", anchor: "if (cached > u.promptTokens) throw", to: "if (false) throw" }] },
+  { name: "cost-output-rate", guard: "output tokens at the output rate", edits: [{ file: "src/cost/prices.ts", anchor: "u.completionTokens * p.outputPerMTok", to: "u.completionTokens * p.inputPerMTok" }] },
+  { name: "price-source-required", guard: "a price needs a source link", edits: [{ file: "src/cost/prices.ts", anchor: "if (!p.source) throw", to: "if (false) throw" }] },
+  { name: "ledger-cached-dropped", guard: "ledger keeps the cached token count", edits: [{ file: "src/cost/ledger.ts", anchor: "cachedTokens: input.usage.cachedTokens ?? 0,", to: "cachedTokens: 0," }] },
+  { name: "ledger-failed-call-recorded", guard: "a failed call records nothing", edits: [{ file: "src/cost/ledger.ts", anchor: "const res = await this.inner.chat(messages, tools, options);", to: "this.ledger.record({ agent: this.who.agent, task: this.task, model: this.who.model, usage: { promptTokens: 0, completionTokens: 0 } });\n    const res = await this.inner.chat(messages, tools, options);" }] },
+  { name: "report-month-filter", guard: "only the asked month is counted", edits: [{ file: "src/cost/report.ts", anchor: "if (!r.ts.startsWith(month)) continue;", to: "" }] },
+  { name: "report-unpriced-flag", guard: "an unpriced model is named", edits: [{ file: "src/cost/report.ts", anchor: "else unpriced[r.model] = (unpriced[r.model] ?? 0) + 1;", to: "else void 0;" }] },
+  { name: "report-group-by-agent", guard: "rows are grouped by agent and task", edits: [{ file: "src/cost/report.ts", anchor: "const key = `${r.agent}\\u0000${task}`;", to: "const key = `${task}`;" }] },
+  { name: "cli-strict-exit", guard: "--strict fails on an unpriced model", edits: [{ file: "src/cost/cli.ts", anchor: "? 2 : 0;", to: "? 0 : 0;" }] },
+  { name: "gemini-thoughts-billed", guard: "reasoning tokens count as output", edits: [{ file: "src/gemini.ts", anchor: "(u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0)", to: "(u.candidatesTokenCount ?? 0)" }] },
+  { name: "gemini-thought-parts-hidden", guard: "a thought part is not the answer", edits: [{ file: "src/gemini.ts", anchor: "p.thought !== true", to: "true" }] },
+  { name: "gemini-cached-read", guard: "cached tokens are read from the response", edits: [{ file: "src/gemini.ts", anchor: "cachedTokens: u.cachedContentTokenCount,", to: "cachedTokens: undefined," }] },
+  { name: "gemini-key-in-header", guard: "the key travels in a header", edits: [{ file: "src/gemini.ts", anchor: 'headers: { "content-type": "application/json", "x-goog-api-key": this.apiKey },', to: 'headers: { "content-type": "application/json", "x-goog-api-key": "" }, /* key dropped */' }] },
+  { name: "compat-cached-read", guard: "cached tokens from prompt_tokens_details", edits: [{ file: "src/openai_compat.ts", anchor: "cachedTokens: u.prompt_tokens_details?.cached_tokens ?? undefined,", to: "cachedTokens: undefined," }] },
+  { name: "compat-tools-refused", guard: "tool calls are refused by the plain chat client", edits: [{ file: "src/openai_compat.ts", anchor: "if (tools.length > 0 || messages.some((m) => m.role === \"tool\" || m.toolCalls?.length)) {", to: "if (false) {" }] },
+  { name: "router-escalate-token", guard: "ESCALATE sends the task up", edits: [{ file: "src/techniques/router.ts", anchor: "if (a.toUpperCase().startsWith(ESCALATE_TOKEN)) return", to: "if (false) return" }] },
+  { name: "router-format-check", guard: "a wrong shape escalates", edits: [{ file: "src/techniques/router.ts", anchor: "if (!format.test(a)) return", to: "if (false) return" }] },
+  { name: "router-classifier", guard: "complex prompts skip the cheap model", edits: [{ file: "src/techniques/router.ts", anchor: "if (deps.useClassifier && looksComplex(task.prompt)) {", to: "if (false) {" }] },
+  { name: "router-escalation-answer", guard: "an escalated task is answered by premium", edits: [{ file: "src/techniques/router.ts", anchor: 'return { answer, tier: "premium", escalated: true, reason: why, usage };', to: 'return { answer: cheapAnswer, tier: "cheap", escalated: true, reason: why, usage };' }] },
+  { name: "layout-volatile-in-front", guard: "the stable prefix layout keeps the header out of front", edits: [{ file: "src/techniques/layout.ts", anchor: "{ role: \"system\", content: `${p.instructions}\\n\\n${p.stableContext}` },", to: "{ role: \"system\", content: `${p.volatile}\\n\\n${p.instructions}\\n\\n${p.stableContext}` }," }] },
+  { name: "summary-turn-boundary", guard: "the summary cut lands on a user message", edits: [{ file: "src/techniques/history.ts", anchor: 'while (cut < body.length && body[cut]!.role !== "user") cut++;', to: "" }] },
+  { name: "summary-keeps-newest", guard: "the newest messages are not summarised", edits: [{ file: "src/techniques/history.ts", anchor: "const older = body.slice(0, cut);", to: "const older = body;" }] },
+  { name: "summary-empty-guard", guard: "an empty summary fails loudly", edits: [{ file: "src/techniques/history.ts", anchor: 'if (summary === "") throw', to: "if (false) throw" }] },
+  { name: "pacing-daily-quota-stop", guard: "a wait of hours stops the run", edits: [{ file: "bench/pacing.ts", anchor: "if (secs !== null && secs > LONGEST_WAIT_SECONDS) throw err;", to: "" }] },
+  { name: "pacing-4xx-not-retried", guard: "a 400 is not retried", edits: [{ file: "bench/pacing.ts", anchor: "} else throw err;", to: "} else await this.sleepFn(1);" }] },
+  { name: "hermes-prompt-sum", guard: "a Hermes prompt is input plus cache reads", edits: [{ file: "src/cost/hermes.ts", anchor: "promptTokens: s.input_tokens + s.cache_read_tokens,", to: "promptTokens: s.input_tokens," }] },
+  { name: "hermes-dedupe", guard: "a session is imported once", edits: [{ file: "src/cost/hermes.ts", anchor: "if (known.has(s.id)) continue;", to: "" }] },
+  { name: "hermes-calls", guard: "a session row keeps its call count", edits: [{ file: "src/cost/hermes.ts", anchor: "calls: Math.max(1, s.api_call_count),", to: "calls: 1," }] },
+  { name: "report-calls", guard: "the report sums the calls a row stands for", edits: [{ file: "src/cost/report.ts", anchor: "t.calls += r.calls ?? 1;", to: "t.calls += 1;" }] },
+  { name: "sameValue-numeric", guard: "scoring finds the one number in an answer", edits: [{ file: "bench/fixtures/rng.ts", anchor: "return numbers.length === 1 && Number(numbers[0]) === Number(a);", to: "return false;" }] },
+  { name: "sameValue-single-number", guard: "a second number makes an answer wrong", edits: [{ file: "bench/fixtures/rng.ts", anchor: "numbers.length === 1 &&", to: "numbers.length >= 1 &&" }] },
+];

@@ -1,0 +1,16 @@
+{"ts":"2026-11-27T18:05:53.810Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:naive/q01","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":38}
+{"ts":"2026-11-27T18:05:55.130Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:stable/q01","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":71}
+{"ts":"2026-11-27T18:05:56.466Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:naive/q02","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":38}
+{"ts":"2026-11-27T18:05:58.555Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:stable/q02","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":88}
+{"ts":"2026-11-27T18:06:00.279Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:naive/q03","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":173}
+{"ts":"2026-11-27T18:06:03.341Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:stable/q03","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":69}
+{"ts":"2026-11-27T18:06:46.107Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:naive/q04","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":33}
+{"ts":"2026-11-27T18:07:08.575Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:stable/q04","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":86}
+{"ts":"2026-11-27T18:07:09.830Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:naive/q05","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":40}
+{"ts":"2026-11-27T18:07:11.688Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:stable/q05","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":7142,"completionTokens":86}
+{"ts":"2026-11-27T18:07:13.106Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:naive/q06","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":60}
+{"ts":"2026-11-27T18:07:14.469Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:stable/q06","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":7142,"completionTokens":80}
+{"ts":"2026-11-27T18:07:15.829Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:naive/q07","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":38}
+{"ts":"2026-11-27T18:07:17.498Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:stable/q07","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":84}
+{"ts":"2026-11-27T18:07:19.129Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:naive/q08","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":0,"completionTokens":36}
+{"ts":"2026-11-27T18:07:20.478Z","agent":"caching-bench","task":"caching/gemini-2.5-flash:stable/q08","model":"gemini-2.5-flash","promptTokens":7678,"cachedTokens":7142,"completionTokens":78}

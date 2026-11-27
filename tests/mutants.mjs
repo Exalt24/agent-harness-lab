@@ -7,11 +7,12 @@ import { spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { COST_MUTANTS } from "./mutants_cost.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** @type {{name: string, guard: string, edits: {file: string, anchor: string, to: string}[]}[]} */
-export const MUTANTS = [
+export const GUARD_MUTANTS = [
   { name: "step-limit", guard: "hard step limit", edits: [{ file: "src/loop.ts", anchor: "if (steps >= cfg.maxSteps) {", to: "if (false) {" }] },
   { name: "repeat-call-guard", guard: "repeated identical call guard", edits: [{ file: "src/loop.ts", anchor: "if (seen > cfg.maxRepeatedCalls) {", to: "if (false) {" }] },
   { name: "per-call-timeout", guard: "per call timeout", edits: [{ file: "src/retry.ts", anchor: "const timeoutMs = Math.min(deps.callTimeoutMs, remaining);", to: "const timeoutMs = 1e9;" }] },
@@ -41,6 +42,8 @@ export const MUTANTS = [
   { name: "read-result-offered", guard: "read_result offered once a stub exists", edits: [{ file: "src/loop.ts", anchor: "if (store.size > 0 && registry.get(\"read_result\")", to: "if (false && registry.get(\"read_result\")" }] },
 ];
 
+export const MUTANTS = [...GUARD_MUTANTS, ...COST_MUTANTS];
+
 function count(text, needle) {
   let n = 0;
   for (let i = text.indexOf(needle); i !== -1; i = text.indexOf(needle, i + needle.length)) n++;
@@ -57,8 +60,8 @@ function runSuite(cwd) {
 function copyProject(dest) {
   rmSync(dest, { recursive: true, force: true });
   mkdirSync(dest, { recursive: true });
-  const skipReports = (from) => !from.includes(`${join("eval", "reports")}`);
-  for (const part of ["src", "tests", "eval", "package.json", "tsconfig.json"]) {
+  const skipReports = (from) => !from.includes(join("eval", "reports")) && !from.includes(join("bench", "results"));
+  for (const part of ["src", "tests", "eval", "bench", "pricing", "skills", "package.json", "tsconfig.json"]) {
     cpSync(join(root, part), join(dest, part), { recursive: true, filter: skipReports });
   }
 }
