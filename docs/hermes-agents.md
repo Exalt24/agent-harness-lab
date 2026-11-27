@@ -2,7 +2,7 @@
 
 Five skills and one MCP server in [`hermes/`](../hermes), each run through the real `hermes` command. The raw output of every run is in [`docs/test-runs/`](test-runs). The messages, clients, orders, competitors and people in every run are made up. The Slack and ClickUp runs happened in real free workspaces (see [`hermes-gateways.md`](hermes-gateways.md)); the content in them is still made up.
 
-## Three agents that hand work to a fourth
+## Two agents that hand alerts to a follow-up agent
 
 | Agent (a Hermes skill) | What it does | Where it reports |
 |---|---|---|
