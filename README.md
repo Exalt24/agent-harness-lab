@@ -98,6 +98,7 @@ Limits in plain words:
 * [Agents](docs/hermes-agents.md): the hand-off, a Sheets skill, a ClickUp skill, an MCP server.
 * [Memory](docs/hermes-agents.md#memory-across-sessions): a fact told in one session, used in a fresh process. Over 5 repeats on a 9B model the reminder named the owner from Hermes' memory 5 times and used the remembered format 2 times. The control named her 0 times.
 * [Hardening](docs/hermes-hardening.md): a non-root container, a mode 600 env file, a read only root, a restart after a crash.
+* [respond.io](docs/respond-io.md): a Telegram bot on a trial workspace, and a customer message arrived in its inbox. No workflow or AI Agent built there.
 
 ## Scope
 
