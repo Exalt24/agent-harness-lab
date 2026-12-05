@@ -4,7 +4,7 @@
 #   - The process runs as an unprivileged user with no login shell.
 #   - No secret is in any layer: the Slack tokens arrive at run time from an env file mounted read only.
 #   - The entrypoint refuses to start as root, or when the env file is not mode 600 and owned by that user.
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 ARG HERMES_COMMIT=c419cf7c864ac0ee511dbd9f7091a8bba0b567ee
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
