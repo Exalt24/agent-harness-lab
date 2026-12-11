@@ -47,10 +47,10 @@ Eval flags: `--trials 10`, `--configs temp0-tools5,temp0-tools24`, `--budget-min
 
 ### What the checks are
 
-The last full local run (Node 24.18, 2026-11-28) gave these counts. The GIF above is the earlier 2026-10-24 capture.
+The last full local run (Node 24.18, 2026-12-11) gave these counts. The GIF above is the earlier 2026-10-24 capture.
 
-* `npm test`: 286 tests, all passing. That includes 66 generated table tests (11 fault types by 3 positions by 2 step limits), 20 seeded loop simulations of 50 scripted steps with random faults and 20 seeded structured output simulations of 50 requests.
-* `npm run mutants`: 62 mutants, 62 caught, 0 survived, 0 stale anchors. A mutant is one broken guard in a temp copy. Eighteen are loop guards, such as the step limit, repeat guard, timeouts, byte cap, truncation and schema checks. Forty four are in the cost work: pricing, report filters, the two provider clients, the router, prompt layout, the summary cut, the scoring rule and batching. An anchor that no longer matches the source exactly once fails the run. So does a red baseline.
+* `npm test`: 297 tests, all passing. That includes 66 generated table tests (11 fault types by 3 positions by 2 step limits), 20 seeded loop simulations of 50 scripted steps with random faults and 20 seeded structured output simulations of 50 requests.
+* `npm run mutants`: 68 mutants, 68 caught, 0 survived, 0 stale anchors. A mutant is one broken guard in a temp copy: 18 loop guards (step limit, repeat guard, timeouts, byte cap, truncation, schema checks), 44 in the cost work and 6 in the eval statistics. An anchor that no longer matches the source exactly once fails the run. So does a red baseline.
 * `npm run eval:scripted`: 160 trials with seeded faults. It checks the scoring pipeline (PASS, FAIL and ERROR all occur, errors stay out of the denominator). Its rates say nothing about any model.
 
 ## How the eval scores
@@ -60,11 +60,15 @@ A case is a prompt, the tools a correct run must call, and a check on the final 
 * PASS and FAIL are scored. A wrong answer, a skipped required tool call, a loop on one call and a step limit are FAIL.
 * ERROR is a trial that measured nothing about the model. The server failed, a call timed out, a 4xx came back, or the reply was empty. ERROR is counted apart and is never a zero. The denominator is PASS plus FAIL.
 * Four configurations cross temperature with the tool list. Temperature is unset (which sends no value) or 0. The tool list is 5 tools or 24, and the extra tools are named decoys that do nothing.
-* Four cases: `arithmetic`, `lookup`, `two-step` and `cut-result`. `two-step` means look something up, then calculate. In `cut-result` the answer sits in the tail of a 12 KB tool result that the harness cut to head and tail. The first three are the tool-choice cases. A correct number without the tool call is a FAIL, because dropped tool calls are what the eval is for.
+* Four cases: `arithmetic`, `lookup`, `two-step` and `cut-result`. `two-step` means look something up, then calculate. In `cut-result` the answer sits in the tail of a 12 KB tool result cut to head and tail. The first three are the tool-choice cases. A correct number without the tool call is a FAIL.
+
+### Comparing two configurations
+
+`node eval/compare.ts <report.json>` runs an exact McNemar test on matched trials for every pair of configurations, with Holm adjusted p values, and `--agree <report>` gives Cohen's kappa between two runs. Results: [docs/ollama-results.md](docs/ollama-results.md).
 
 ## Results: qwen3.5:4b on one machine, 2026-10-24
 
-Ollama 0.40.9, `qwen3.5:4b` (Q4_K_M), N=10 and N=30 per cell, 0 errors. With temperature unset, 14 of 180 tool-choice trials failed because a required tool call was never made, and with temperature 0 that happened in 0 of 180. Fewer tools did not reproduce on this model. Temperature 0 scored 0 of 30 on `cut-result` in both tool lists, so it is not better for everything. The tables, the per case numbers and what they do not show are in [docs/ollama-results.md](docs/ollama-results.md).
+Ollama 0.40.9, `qwen3.5:4b` (Q4_K_M), N=10 and N=30 per cell, 0 errors. With temperature unset, 14 of 180 tool-choice trials failed because a required tool call was never made, and with temperature 0 that happened in 0 of 180. Fewer tools did not reproduce. Temperature 0 scored 0 of 30 on `cut-result`, so it is not better for everything. Tables and limits: [docs/ollama-results.md](docs/ollama-results.md).
 
 ## Cost ledger and token savings
 

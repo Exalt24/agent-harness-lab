@@ -42,7 +42,17 @@ export const GUARD_MUTANTS = [
   { name: "read-result-offered", guard: "read_result offered once a stub exists", edits: [{ file: "src/loop.ts", anchor: "if (store.size > 0 && registry.get(\"read_result\")", to: "if (false && registry.get(\"read_result\")" }] },
 ];
 
-export const MUTANTS = [...GUARD_MUTANTS, ...COST_MUTANTS];
+/** @type {{name: string, guard: string, edits: {file: string, anchor: string, to: string}[]}[]} */
+export const STATS_MUTANTS = [
+  { name: "mcnemar-one-sided", guard: "McNemar p value is two sided", edits: [{ file: "eval/stats.ts", anchor: "return Math.min(1, 2 * tail);", to: "return Math.min(1, tail);" }] },
+  { name: "holm-no-multiplier", guard: "Holm multiplies by the tests still open", edits: [{ file: "eval/stats.ts", anchor: "Math.min(1, (m - rank) * p)", to: "Math.min(1, p)" }] },
+  { name: "holm-not-monotone", guard: "Holm adjusted values never drop down the ranking", edits: [{ file: "eval/stats.ts", anchor: "running = Math.max(running, Math.min(1, (m - rank) * p));", to: "running = Math.min(1, (m - rank) * p);" }] },
+  { name: "kappa-no-chance-correction", guard: "kappa removes chance agreement", edits: [{ file: "eval/stats.ts", anchor: "return (po - pe) / (1 - pe);", to: "return po;" }] },
+  { name: "paired-keeps-errors", guard: "an ERROR pair is dropped and counted", edits: [{ file: "eval/paired.ts", anchor: 'if (t.outcome === "error" || other === "error") {', to: "if (false) {" }] },
+  { name: "paired-key-ignores-case", guard: "trials are matched by case and trial number", edits: [{ file: "eval/paired.ts", anchor: "`${t.case}#${t.trial}`", to: "`#${t.trial}`" }] },
+];
+
+export const MUTANTS = [...GUARD_MUTANTS, ...COST_MUTANTS, ...STATS_MUTANTS];
 
 function count(text, needle) {
   let n = 0;
