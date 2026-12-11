@@ -107,11 +107,11 @@ Limits in plain words:
 ## Scope
 
 * A small, focused harness for tool calling, loop guards, context budgeting, structured output and evals. Streaming, parallel tool calls, persistence and multi agent orchestration are the next steps.
-* The token count is an estimate (`ceil(chars / 4)`). It is only used to notice a gross mismatch with what the server reports, and to decide when to trim. A mismatch means less than 60 percent of the estimate, with at least 100 estimated tokens. A real tokenizer will differ, and a server that reports no count is not accused.
+* The token count is an estimate (`ceil(chars / 4)`), used only to notice a gross mismatch with what the server reports (under 60 percent of the estimate, at least 100 estimated tokens) and to decide when to trim. A server that reports no count is not accused.
 * The Ollama numbers come from one machine, one model, one quantization, one day, four small cases and N of 10 and 30. `--ollama <model>` repeats the run on another model or size.
 * Truncation is detected and the default is to warn. `onTruncation: "fail"` fails the run closed. Scripted tests force a truncation.
-* Passing a case is a string check on the final answer plus the tool trace.
-* Tested on Node 24.18 locally and on the latest Node 22 in CI (v22.23.3 on the last run; type stripping needs 22.18 or newer). The first Linux CI run found a bug Windows had hidden: the call timeout timer was unref'd, so a hung model call could end the process with no error. It is fixed and a test runs the hang in its own process.
+* Passing a case is a string check on the final answer plus the tool trace. `eval/judge_run.ts` has a model judge grade the same answers and reports how often it agrees.
+* Tested on Node 24.18 locally and on the latest Node 22 in CI (v22.23.3 on the last run; type stripping needs 22.18 or newer). The first Linux CI run found a bug Windows had hidden (an unref'd call timeout timer let a hung call end the process with no error); it is fixed and tested.
 * The loop and the eval target local models through Ollama. Two more clients, for Gemini and for the chat completions format Groq and OpenRouter speak, read real usage numbers for the cost work. They are checked against recorded response shapes, not by tool loops. P2P networking and hosted agent orchestration sit outside the harness.
 
 ## Layout
@@ -131,7 +131,7 @@ src/techniques/    prompt layout, history trimming and summary, model router, ba
 pricing/prices.json  list prices with a source link for each model and the date they were read
 bench/             fixed task sets, benchmark runners, result files, the table printer
 skills/cost-report/  the Agent Skill that the scheduled Hermes job runs
-eval/              cases, runner, Wilson intervals, dated JSON reports
+eval/              cases, runner, intervals, paired tests, judge, JSON reports
 tests/             node:test suites, table and seeded simulation tests, mutants.mjs
 ```
 

@@ -46,3 +46,9 @@ What survives the adjustment: with 24 tools on offer, setting temperature 0 beat
 
 `--agree <other report>` gives Cohen's kappa between two runs of the same grid. The N=10 and N=30 reports agree on 90 percent of 120 matched trials and kappa is -0.05, because almost every trial passes: when one outcome dominates, kappa sits near zero even for a model that answers the same way each time, so the raw agreement is the number to read there.
 
+
+## A model judge against the rule check
+
+`GROQ_API_KEY=... node eval/judge_run.ts <report.json> --model openai/gpt-oss-120b` has a hosted model read every saved final answer that has a rule verdict (466 of the 480 trials in the N=30 report, 126 distinct answer texts, 251 calls with retries) and compares its PASS or FAIL with the regex check on the figure. The run is saved in `docs/test-runs/2026-12-11-judge-vs-rule.json`. The judge sees the question, the reference figure and the answer, never the rule's verdict, and a reply whose first word is not PASS or FAIL is counted as unparsed (0 here), never guessed.
+
+They agreed on 99.6 percent of the trials, Cohen's kappa 0.99. The 2 disagreements are both `two-step` trials with temperature unset and 5 tools where the rule passed and the judge failed: one answer reads "The standard plan allows 840 requests per day" and the other "1,260 requests per day (840 + additional)". The question asks for the daily figure times 7, so the judge is right and the regex, which only looks for 840 as a whole number, is too loose. The judge never passed an answer the rule failed. Limits: one judge model, one run, answers from one small local model, and the judge is itself a model, so a kappa this high shows the two checks agree here and not that both are right in general.

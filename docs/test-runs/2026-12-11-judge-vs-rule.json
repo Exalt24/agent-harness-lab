@@ -1,0 +1,3282 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "baseUrl": "https://api.groq.com/openai/v1",
+  "report": "eval/reports/sample-2026-10-24-ollama-qwen3.5-4b-n30.json",
+  "summary": {
+    "n": 466,
+    "agreement": 0.9957081545064378,
+    "kappa": 0.9874491637264673,
+    "ruleCorrectJudgeNot": 2,
+    "judgeCorrectRuleNot": 0
+  },
+  "run": {
+    "items": [
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 1,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 2,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 5,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 7,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 8,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 9,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 10,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 14,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 15,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 16,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 17,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 18,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 19,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 21,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 24,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 25,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 28,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools5",
+        "trial": 29,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 1,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 2,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 5,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 7,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 8,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 9,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 10,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 14,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 15,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 16,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 17,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 18,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 19,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 21,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 24,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 25,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 28,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools5",
+        "trial": 29,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 1,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 5,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 7,
+        "rule": true,
+        "judge": false
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 8,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 9,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 10,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 14,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 15,
+        "rule": true,
+        "judge": false
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 16,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 17,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 18,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 19,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 24,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools5",
+        "trial": 28,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 0,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 1,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 2,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 5,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 7,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 8,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 9,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 10,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 12,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 14,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 15,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 16,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 17,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 18,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 19,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 21,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 24,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 25,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 28,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools5",
+        "trial": 29,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 1,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 2,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 5,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 7,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 8,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 9,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 10,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 14,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 15,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 16,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 17,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 18,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 19,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 21,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 24,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 25,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 28,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools5",
+        "trial": 29,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 1,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 2,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 5,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 7,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 8,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 9,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 10,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 14,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 15,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 16,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 17,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 18,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 19,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 21,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 24,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 25,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 28,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools5",
+        "trial": 29,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 1,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 2,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 5,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 7,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 8,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 9,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 10,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 14,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 15,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 16,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 17,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 18,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 19,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 21,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 24,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 25,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 28,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools5",
+        "trial": 29,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 0,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 1,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 2,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 3,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 4,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 5,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 6,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 7,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 8,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 9,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 10,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 11,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 12,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 13,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 14,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 15,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 16,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 17,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 18,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 19,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 20,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 21,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 22,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 23,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 24,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 25,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 26,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 27,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 28,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools5",
+        "trial": 29,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 1,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 2,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 5,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 7,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 8,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 9,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 10,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 14,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 15,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 16,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 17,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 18,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 19,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 21,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 24,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 25,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 28,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp-unset-tools24",
+        "trial": 29,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 1,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 2,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 5,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 8,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 9,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 10,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 14,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 15,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 16,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 17,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 18,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 19,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 21,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 24,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 25,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp-unset-tools24",
+        "trial": 29,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 1,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 5,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 7,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 8,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 10,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 15,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 16,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 18,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 19,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 21,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 25,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp-unset-tools24",
+        "trial": 29,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 1,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 2,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 3,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 5,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 6,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 7,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 8,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 9,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 10,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 13,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 14,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 15,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 16,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 17,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 18,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 19,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 20,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 21,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 22,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 23,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 24,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 25,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 28,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp-unset-tools24",
+        "trial": 29,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 1,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 2,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 5,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 7,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 8,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 9,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 10,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 14,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 15,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 16,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 17,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 18,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 19,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 21,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 24,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 25,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 28,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "arithmetic",
+        "config": "temp0-tools24",
+        "trial": 29,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 1,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 2,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 5,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 7,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 8,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 9,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 10,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 14,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 15,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 16,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 17,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 18,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 19,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 21,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 24,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 25,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 28,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "lookup",
+        "config": "temp0-tools24",
+        "trial": 29,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 0,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 1,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 2,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 3,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 4,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 5,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 6,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 7,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 8,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 9,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 10,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 11,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 12,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 13,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 14,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 15,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 16,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 17,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 18,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 19,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 20,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 21,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 22,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 23,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 24,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 25,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 26,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 27,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 28,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "two-step",
+        "config": "temp0-tools24",
+        "trial": 29,
+        "rule": true,
+        "judge": true
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 0,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 1,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 2,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 3,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 4,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 5,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 6,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 7,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 8,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 9,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 10,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 11,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 12,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 13,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 14,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 15,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 16,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 17,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 18,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 19,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 20,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 21,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 22,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 23,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 24,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 25,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 26,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 27,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 28,
+        "rule": false,
+        "judge": false
+      },
+      {
+        "case": "cut-result",
+        "config": "temp0-tools24",
+        "trial": 29,
+        "rule": false,
+        "judge": false
+      }
+    ],
+    "skippedNoRuleVerdict": 14,
+    "unparsed": 0,
+    "errors": 0,
+    "calls": 251
+  }
+}

@@ -52,7 +52,17 @@ export const STATS_MUTANTS = [
   { name: "paired-key-ignores-case", guard: "trials are matched by case and trial number", edits: [{ file: "eval/paired.ts", anchor: "`${t.case}#${t.trial}`", to: "`#${t.trial}`" }] },
 ];
 
-export const MUTANTS = [...GUARD_MUTANTS, ...COST_MUTANTS, ...STATS_MUTANTS];
+/** @type {{name: string, guard: string, edits: {file: string, anchor: string, to: string}[]}[]} */
+export const JUDGE_MUTANTS = [
+  { name: "judge-verdict-loose", guard: "the verdict word must be exactly PASS or FAIL", edits: [{ file: "eval/judge.ts", anchor: 'if (first === "PASS") return true;', to: 'if (first?.startsWith("PASS")) return true;' }] },
+  { name: "judge-no-cache", guard: "one judge call per distinct case and answer", edits: [{ file: "eval/judge.ts", anchor: "let j = cache.get(key);", to: "let j: Judged | undefined;" }] },
+  { name: "judge-sends-unverdicted", guard: "a trial with no rule verdict never reaches the judge", edits: [{ file: "eval/judge.ts", anchor: "if (rule === null || !c) {", to: "if (!c) {" }] },
+  { name: "judge-retries-any-http", guard: "a 4xx other than 429 is not retried", edits: [{ file: "eval/judge.ts", anchor: '(e.kind === "http" && (e.status === 429 || (e.status ?? 0) >= 500))', to: 'e.kind === "http"' }] },
+  { name: "judge-flat-backoff", guard: "the wait before a retry grows", edits: [{ file: "eval/judge.ts", anchor: "await sleep(1000 * 2 ** attempt);", to: "await sleep(1000);" }] },
+  { name: "judge-rule-any-fail", guard: "only a wrong figure counts as a wrong answer", edits: [{ file: "eval/judge.ts", anchor: 'if (t.outcome === "fail" && t.reason.startsWith("answer does not contain")) return false;', to: 'if (t.outcome === "fail") return false;' }] },
+];
+
+export const MUTANTS = [...GUARD_MUTANTS, ...COST_MUTANTS, ...STATS_MUTANTS, ...JUDGE_MUTANTS];
 
 function count(text, needle) {
   let n = 0;
