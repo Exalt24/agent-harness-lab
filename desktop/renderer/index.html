@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'">
+  <title>Agent Console</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Agent Console</h1>
+    <span id="status" class="badge" data-status="idle">Idle</span>
+  </header>
+
+  <section class="controls">
+    <button id="start" type="button" class="primary">Start session</button>
+    <button id="approve" type="button" disabled>Approve</button>
+    <button id="stop" type="button" class="danger" disabled>Stop</button>
+  </section>
+
+  <section id="approval" class="approval" hidden>
+    <h2>Waiting for you</h2>
+    <p id="approval-text"></p>
+  </section>
+
+  <section class="log-panel">
+    <h2>Event log</h2>
+    <ol id="log" aria-live="polite"></ol>
+  </section>
+
+  <section id="answer-panel" class="answer" hidden>
+    <h2>Answer</h2>
+    <p id="answer"></p>
+  </section>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

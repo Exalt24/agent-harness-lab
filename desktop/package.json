@@ -1,0 +1,41 @@
+{
+  "name": "agent-console",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An Electron desktop console for a scripted agent-harness-lab session: event log, approve and stop",
+  "license": "MIT",
+  "author": "Daniel Alexis Cruz",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "node --test --test-timeout=30000 \"tests/session.test.ts\"",
+    "test:e2e": "npm run build && node --test --test-timeout=90000 tests/e2e.test.mjs",
+    "dist": "npm run build && electron-builder --linux AppImage deb --publish never"
+  },
+  "build": {
+    "appId": "dev.exalt24.agentconsole",
+    "productName": "Agent Console",
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "renderer/**",
+      "dist/**",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Development",
+      "maintainer": "Daniel Alexis Cruz <danielalexiscruz.pro@gmail.com>"
+    },
+    "directories": {
+      "output": "release"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0"
+  }
+}

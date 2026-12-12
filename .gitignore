@@ -12,3 +12,6 @@ __pycache__/
 *.pyc
 .env
 *.env
+
+# Installers built by the desktop console workflow
+release/
