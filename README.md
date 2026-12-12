@@ -55,16 +55,7 @@ The last full local run (Node 24.18, 2026-12-11) gave these counts. The GIF abov
 
 ## How the eval scores
 
-A case is a prompt, the tools a correct run must call, and a check on the final answer. The runner runs N trials per case per configuration (default 10) and reports pass counts with 95 percent Wilson score intervals. A rate is never printed without its interval and counts.
-
-* PASS and FAIL are scored. A wrong answer, a skipped required tool call, a loop on one call and a step limit are FAIL.
-* ERROR is a trial that measured nothing about the model. The server failed, a call timed out, a 4xx came back, or the reply was empty. ERROR is counted apart and is never a zero. The denominator is PASS plus FAIL.
-* Four configurations cross temperature with the tool list. Temperature is unset (which sends no value) or 0. The tool list is 5 tools or 24, and the extra tools are named decoys that do nothing.
-* Four cases: `arithmetic`, `lookup`, `two-step` and `cut-result`. `two-step` means look something up, then calculate. In `cut-result` the answer sits in the tail of a 12 KB tool result cut to head and tail. The first three are the tool-choice cases. A correct number without the tool call is a FAIL.
-
-### Comparing two configurations
-
-`node eval/compare.ts <report.json>` runs an exact McNemar test on matched trials for every pair of configurations, with Holm adjusted p values, and `--agree <report>` gives Cohen's kappa between two runs. Results: [docs/ollama-results.md](docs/ollama-results.md).
+A case is a prompt, the tools a correct run must call, and a check on the final answer. The runner reports pass counts with 95 percent Wilson score intervals, never a rate alone, and keeps ERROR trials (a failed server, a timeout, an empty reply) out of the denominator. Details and the paired tests: [docs/eval-scoring.md](docs/eval-scoring.md).
 
 ## Results: qwen3.5:4b on one machine, 2026-10-24
 
@@ -85,14 +76,17 @@ Four techniques were measured against a baseline on a fixed task set, with the s
 | Classifier, then the same cascade | same | complex prompts straight to the strong tier | 30.7% lower | 32 of 32 against 32 of 32 |
 | Batch 12 questions into one request | one request per question, handbook each time | one request, handbook once, numbered answers | 88.7% lower | 12 of 12 against 12 of 12 |
 
-Limits in plain words:
+Limits in plain words: the sets are small (8 question pairs per caching model, one log of 30 tickets with 12 questions, 32 routing tasks, 12 batching questions), the intervals are wide, and it was one machine on one day with free accounts. Provider caching is best effort, and one of the five models reported no cached tokens under either layout. The classifier's cue words were written after reading the generated tasks, and the escalation rule never fired. Two caching runs carry no accuracy figure. Each limit is explained in [the measurement limits](docs/cost-and-token-savings.md#limits-of-these-measurements).
 
-* The sets are small: 8 question pairs per caching model, one log of 30 tickets with 12 questions, 32 routing tasks, 12 batching questions. The intervals are wide and are in the docs.
-* One machine, one day, free accounts. A rerun can land elsewhere, most of all where a provider's cache decides.
-* Provider caching is best effort. One of the five models reported no cached tokens under either layout.
-* The classifier's cue words were written after reading these generated tasks, and the escalation rule never fired because the cheap model never doubted itself.
-* Two caching runs carry no accuracy figure, and the docs say why.
-* Batching puts every answer in one reply, so a cut reply loses all of them: tests cover that, the real run did not hit it. Four earlier attempts ran out of free quota (partial).
+## Desktop console: an Electron window for a session
+
+[`desktop/`](desktop) is an Electron app that runs a scripted agent session on the real loop and puts a person in front of every tool call. Start session runs the loop, the scripted model asks for `lookup` and then `calculator`, and nothing runs until Approve is pressed. Stop ends the session at any point, and the event log shows each step as it happens.
+
+![The Agent Console waiting for approval of the calculator call, with the lookup result already in the event log](docs/agent-console.png)
+
+*The console waiting on the second call, after the first was approved and `lookup` returned the retention policy.*
+
+Run it with `cd desktop`, `npm install` and `npm start`. It has 7 session tests and 3 window tests driven by Playwright's Electron driver, all passing on Windows and on Linux. A Linux CI workflow builds an AppImage and a deb, only for a pull request that touches `desktop/` or when started by hand. The model is scripted, so the console shows the approval flow and not a model's behaviour. How it is built, the tests and the limits: [docs/desktop-console.md](docs/desktop-console.md).
 
 ## Hermes Agent: Slack, hand-offs, Sheets, ClickUp, MCP and a hardened container
 
@@ -125,6 +119,7 @@ src/structured.ts  schema checked output, one re-ask, fail closed
 src/tools.ts       calculator (no eval), lookup, decoys, registry with ranking and narrowing
 src/gemini.ts      GeminiClient: reads cachedContentTokenCount and counts thinking tokens as output
 src/openai_compat.ts  chat completions client for Groq and OpenRouter, reads cached_tokens
+desktop/           Electron console: main and preload, renderer, session.ts, window tests, installer config
 hermes/            Hermes skills, tools, stand-ins, an MCP server, the container
 src/cost/          price table loader, usage ledger, monthly report CLI, Hermes session import
 src/techniques/    prompt layout, history trimming and summary, model router, batching
