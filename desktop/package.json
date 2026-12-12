@@ -6,6 +6,8 @@
   "description": "An Electron desktop console for a scripted agent-harness-lab session: event log, approve and stop",
   "license": "MIT",
   "author": "Daniel Alexis Cruz",
+  "homepage": "https://github.com/Exalt24/agent-harness-lab",
+  "desktopName": "agent-console.desktop",
   "main": "main.cjs",
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -25,6 +27,7 @@
       "package.json"
     ],
     "linux": {
+      "syncDesktopName": true,
       "category": "Development",
       "maintainer": "Daniel Alexis Cruz <danielalexiscruz.pro@gmail.com>"
     },
