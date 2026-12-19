@@ -50,8 +50,8 @@ Eval flags: `--trials 10`, `--configs temp0-tools5,temp0-tools24`, `--budget-min
 
 The last full local run (Node 24.18, 2026-12-11) gave these counts. The GIF above is the earlier 2026-10-24 capture.
 
-* `npm test`: 337 tests, all passing. That includes 66 generated table tests (11 fault types by 3 positions by 2 step limits), 20 seeded loop simulations of 50 scripted steps with random faults, 20 seeded structured output simulations of 50 requests and 30 tests of the programming challenges.
-* `npm run mutants`: 77 mutants, 77 caught, 0 survived, 0 stale anchors. A mutant is one broken guard in a temp copy: the loop guards (step limit, repeat guard, timeouts, byte cap, truncation, schema checks), the cost work, the eval statistics and 3 in the challenge checker. An anchor that no longer matches the source exactly once fails the run. So does a red baseline.
+* `npm test`: 375 tests, all passing. That includes 66 generated table tests (11 fault types by 3 positions by 2 step limits), 20 seeded loop simulations of 50 scripted steps with random faults, 20 seeded structured output simulations of 50 requests, 30 tests of the programming challenges and 38 tests of the compliance audit.
+* `npm run mutants`: 110 mutants, 110 caught, 0 survived, 0 stale anchors. A mutant is one broken guard in a temp copy: the loop guards (step limit, repeat guard, timeouts, byte cap, truncation, schema checks), the cost work, the eval statistics, 3 in the challenge checker and 33 in the compliance audit. An anchor that no longer matches the source exactly once fails the run. So does a red baseline.
 * `npm run eval:scripted`: 160 trials with seeded faults. It checks the scoring pipeline, and its rates say nothing about any model.
 
 ## How the eval scores
@@ -66,6 +66,9 @@ A case is a prompt, the tools a correct run must call, and a check on the final 
 
 `npm run challenges -- --prompt lru_cache` prints the prompt for a model. `npm run challenges -- --answer lru_cache reply.ts` scores a solution file, such as a model's reply saved to disk, and lists the cases it fails. Three of the mutants in `npm run mutants` switch the checker's own checks off.
 
+## Compliance audit of agent conversations
+
+[`compliance/`](compliance) audits what an agent says to a customer against US consumer lending rules. 14 rules, each written from a named paragraph of UDAAP, ECOA / Reg B, FCRA and TILA / Reg Z, a seeded sampler, a findings store in SQLite where a fix is verified only by re-running the rule on a retest, and a report with recall and precision. On 85 labelled synthetic conversations the rules catch 62 of 68 planted violations (95% CI 82% to 96%), and the misses are wordings built to avoid them. Run `node compliance/run.ts`. Sources, method and limits: [docs/compliance-audit.md](docs/compliance-audit.md).
 ## Results: qwen3.5:4b on one machine, 2026-10-24
 
 Ollama 0.40.9, `qwen3.5:4b` (Q4_K_M), N=10 and N=30 per cell, 0 errors. With temperature unset, 14 of 180 tool-choice trials failed because a required tool call was never made, and with temperature 0 that happened in 0 of 180. Temperature 0 scored 0 of 30 on `cut-result`, so it is not better for everything. Tables and limits: [docs/ollama-results.md](docs/ollama-results.md).
@@ -76,14 +79,7 @@ Ollama 0.40.9, `qwen3.5:4b` (Q4_K_M), N=10 and N=30 per cell, 0 errors. With tem
 
 Four techniques were measured against a baseline on a fixed task set, with the same model at temperature 0, on 2026-11-27. Full tables, raw files and method: [docs/cost-and-token-savings.md](docs/cost-and-token-savings.md).
 
-| Technique | Baseline | After | Cost change | Answers |
-|---|---|---|---|---|
-| Provider caching: header moved behind the stable block | request header in front of a 7,700 token handbook | same words, header in the user message | 31.4%, 27.2%, 41.7% and 8.7% lower on four models, 0.0% on a fifth | same answer in 8 of 8 pairs on the one run that kept answers |
-| Trim a 30 ticket log to a token budget | full log, 12 questions | oldest messages dropped | 51.3% lower | 5 of 12 against 12 of 12 |
-| Rolling summary of the older log | full log | summary plus newest 12 messages | 44.1% lower | 10 of 12 against 12 of 12 |
-| Cheap model first, escalate on doubt | strong tier for all 32 tasks | cascade | 96.2% lower | 29 of 32 against 32 of 32, no task escalated |
-| Classifier, then the same cascade | same | complex prompts straight to the strong tier | 30.7% lower | 32 of 32 against 32 of 32 |
-| Batch 12 questions into one request | one request per question, handbook each time | one request, handbook once, numbered answers | 88.7% lower | 12 of 12 against 12 of 12 |
+Against a baseline on a fixed task set: provider caching cut cost 8.7% to 41.7% on four of five models and none on the fifth, trimming a long log 51.3% (5 of 12 answers right against 12 of 12), a rolling summary 44.1% (10 of 12), cheap model first 96.2% (29 of 32 against 32 of 32), a classifier before that cascade 30.7% (32 of 32) and batching 12 questions 88.7% (12 of 12). The tables and baselines are in the cost doc.
 
 Limits in plain words: the sets are small, the intervals are wide, and it was one machine on one day with free accounts. The escalation rule never fired, and two caching runs carry no accuracy figure. Each limit is explained in [the measurement limits](docs/cost-and-token-savings.md#limits-of-these-measurements).
 
@@ -103,14 +99,14 @@ Run it with `cd desktop`, `npm install` and `npm start`. It has 7 session tests 
 
 * [Gateways](docs/hermes-gateways.md): the Slack gateway answered a message, a cron job posted the cost summary, and three agents handed work on.
 * [Agents](docs/hermes-agents.md): the hand-off, a Sheets skill, a ClickUp skill, an MCP server.
-* [Memory](docs/hermes-agents.md#memory-across-sessions): a fact told in one session, used in a fresh process. Over 5 repeats on a 9B model the reminder named the owner from Hermes' memory 5 times and used the remembered format 2 times. The control named her 0 times.
+* [Memory](docs/hermes-agents.md#memory-across-sessions): a fact told in one session, used in a fresh process. In 5 repeats the reminder named the owner 5 times and the control 0 times.
 * [Hardening](docs/hermes-hardening.md): a non-root container, a mode 600 env file, a read only root, a restart after a crash.
 * [respond.io](docs/respond-io.md): a Telegram bot on a trial workspace, and a customer message arrived in its inbox.
 
 ## Scope
 
 * A small, focused harness for tool calling, loop guards, context budgeting, structured output and evals. Streaming, parallel tool calls, persistence and multi agent orchestration are the next steps.
-* The token count is an estimate (`ceil(chars / 4)`), used only to notice a gross mismatch with what the server reports and to decide when to trim. A server that reports no count is not accused.
+* The token count is an estimate (`ceil(chars / 4)`), used to notice a gross mismatch with the server's report and to decide when to trim.
 * The Ollama numbers come from one machine, one model, one quantization, one day, four small cases and N of 10 and 30.
 * Truncation is detected and the default is to warn; `onTruncation: "fail"` fails the run closed.
 * Passing a case is a string check on the final answer plus the tool trace. `eval/judge_run.ts` has a model judge grade the same answers and reports how often it agrees.
@@ -137,6 +133,7 @@ bench/             fixed task sets, benchmark runners, result files, the table p
 skills/cost-report/  the Agent Skill that the scheduled Hermes job runs
 eval/              cases, runner, intervals, paired tests, judge, JSON reports
 challenges/        programming challenges with reference, cases and wrong solutions, the checker and its CLI
+compliance/        rule pack, labelled synthetic corpus, sampler, SQLite findings store and queries, report, CLI
 tests/             node:test suites, table and seeded simulation tests, mutants.mjs
 ```
 

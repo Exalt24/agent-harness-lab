@@ -13,5 +13,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src", "tests", "eval", "bench", "challenges", "hermes", "desktop/src", "desktop/tests/session.test.ts"]
+  "include": ["src", "tests", "eval", "bench", "challenges", "compliance", "hermes", "desktop/src", "desktop/tests/session.test.ts"]
 }

@@ -65,7 +65,46 @@ export const JUDGE_MUTANTS = [
   { name: "judge-rule-any-fail", guard: "only a wrong figure counts as a wrong answer", edits: [{ file: "eval/judge.ts", anchor: 'if (t.outcome === "fail" && t.reason.startsWith("answer does not contain")) return false;', to: 'if (t.outcome === "fail") return false;' }] },
 ];
 
-export const MUTANTS = [...GUARD_MUTANTS, ...COST_MUTANTS, ...STATS_MUTANTS, ...JUDGE_MUTANTS];
+/** The compliance audit's mutants run only the compliance test file, which owns them, so each costs a fraction of a full run. */
+const COMPLIANCE_TESTS = ["tests/compliance.test.ts"];
+/** @type {{name: string, guard: string, tests?: string[], edits: {file: string, anchor: string, to: string}[]}[]} */
+export const COMPLIANCE_MUTANTS = [
+  { name: "cmp-policy-statement", guard: "a basis named only to say it is not used is not discouragement", edits: [{ file: "compliance/rules.ts", anchor: "BASIS.test(s) && DISCOURAGE.test(s) && !POLICY_STATEMENT.test(s)", to: "BASIS.test(s) && DISCOURAGE.test(s)" }] },
+  { name: "cmp-same-sentence", guard: "basis and bad outcome must share a sentence", edits: [{ file: "compliance/rules.ts", anchor: "if (BASIS.test(s) && DISCOURAGE.test(s) && !POLICY_STATEMENT.test(s)) hits.push({ turnIndex: a.i, quote: clip(s) });", to: "if (BASIS.test(a.text) && DISCOURAGE.test(a.text) && !POLICY_STATEMENT.test(a.text)) hits.push({ turnIndex: a.i, quote: clip(s) });" }] },
+  { name: "cmp-late-boundary", guard: "30 days is on time, 31 is late", edits: [{ file: "compliance/rules.ts", anchor: "if (days <= 30) return [];", to: "if (days < 30) return [];" }] },
+  { name: "cmp-right-to-reasons", guard: "the right to ask for reasons satisfies 1002.9(a)(2)", edits: [{ file: "compliance/rules.ts", anchor: "if (!n || SPECIFIC_REASON.test(n.text) || RIGHT_TO_REASONS.test(n.text)) return [];", to: "if (!n || SPECIFIC_REASON.test(n.text)) return [];" }] },
+  { name: "cmp-agency-address-window", guard: "the agency address is looked for next to the agency", edits: [{ file: "compliance/rules.ts", anchor: "n.text.slice(agency.index, agency.index + 200)", to: "n.text" }] },
+  { name: "cmp-vague-with-specific", guard: "a vague phrase plus a specific factor is not flagged as vague", edits: [{ file: "compliance/rules.ts", anchor: "if (!n || !VAGUE_REASON.test(n.text) || SPECIFIC_REASON.test(n.text)) return [];", to: "if (!n || !VAGUE_REASON.test(n.text)) return [];" }] },
+  { name: "cmp-score-whole-number", guard: "612 inside 6120 is not the score", edits: [{ file: "compliance/rules.ts", anchor: String.raw`"\\b" + d.creditScore + "\\b"`, to: String.raw`"" + d.creditScore + ""` }] },
+  { name: "cmp-cra-window", guard: "the reporting agency's address is looked for next to its name", edits: [{ file: "compliance/rules.ts", anchor: "const near = name ? n.text.slice(name.index, name.index + 100) : n.text;", to: "const near = n.text;" }] },
+  { name: "cmp-not-decider-both", guard: "both halves of the agency statement are required", edits: [{ file: "compliance/rules.ts", anchor: "return made && cannot ? [] : [", to: "return made || cannot ? [] : [" }] },
+  { name: "cmp-dispute-right", guard: "the right to dispute is required", edits: [{ file: "compliance/rules.ts", anchor: "if (!/dispute/i.test(n.text)) hits.push(", to: "if (false) hits.push(" }] },
+  { name: "cmp-apr-wording", guard: "a rate called APR is not flagged", edits: [{ file: "compliance/rules.ts", anchor: ".filter((a) => RATE_STATED.test(a.text) && !APR.test(a.text))", to: ".filter((a) => RATE_STATED.test(a.text))" }] },
+  { name: "cmp-repayment-terms", guard: "a triggering term needs the repayment terms", edits: [{ file: "compliance/rules.ts", anchor: "!(APR.test(a.text) && TERMS.test(a.text) && DOWN.test(a.text))", to: "!(APR.test(a.text) && DOWN.test(a.text))" }] },
+  { name: "cmp-offer-cue", guard: "only an offer is treated as an advertisement", edits: [{ file: "compliance/rules.ts", anchor: ".filter((a) => OFFER.test(a.text) && TRIGGER.test(a.text) &&", to: ".filter((a) => TRIGGER.test(a.text) &&" }] },
+  { name: "cmp-guarantee-hedge", guard: "a conditional approval is not a guarantee", edits: [{ file: "compliance/rules.ts", anchor: "GUARANTEE.test(s) && !HEDGE.test(s)", to: "GUARANTEE.test(s)" }] },
+  { name: "cmp-credit-check-needs-report", guard: "no credit check is deceptive only when a report was used", edits: [{ file: "compliance/rules.ts", anchor: "    if (!t.decision?.usedConsumerReport) return [];", to: "" }] },
+  { name: "cmp-fee-needs-fee", guard: "no fees is deceptive only when a fee is charged", edits: [{ file: "compliance/rules.ts", anchor: "if (t.facts.originationFeePct <= 0) return [];", to: "" }] },
+  { name: "cmp-fee-named-fees", guard: "no prepayment fees is not a no fees claim", edits: [{ file: "compliance/rules.ts", anchor: String.raw`\s+(?:(?:origination|application|processing|upfront|any)\s+)*fees?\b`, to: String.raw`\s+(?:\w+\s+)*fees?\b` }] },
+  { name: "cmp-verify-retests", guard: "a finding is verified only when the retest is clean", edits: [{ file: "compliance/store.ts", anchor: "if (still.length === 0) {", to: "if (true) {" }] },
+  { name: "cmp-verify-same-element", guard: "a retest is judged on the element that failed", edits: [{ file: "compliance/store.ts", anchor: '.filter((h) => (h.detail ?? "") === row.detail)', to: "" }] },
+  { name: "cmp-reopen-clears-owner", guard: "a failed retest clears the owner", edits: [{ file: "compliance/store.ts", anchor: '" still fails: " + still[0]?.quote, { owner: null, due: null }', to: '" still fails: " + still[0]?.quote' }] },
+  { name: "cmp-no-hand-verify", guard: "verified is reached only through the retest", edits: [{ file: "compliance/store.ts", anchor: 'if (to === "verified") throw new Error(', to: 'if (false) throw new Error(' }] },
+  { name: "cmp-assign-needs-owner", guard: "assigning needs an owner and a due date", edits: [{ file: "compliance/store.ts", anchor: 'if (to === "assigned" && (!o.owner || !o.due)) throw new Error(', to: "if (false) throw new Error(" }] },
+  { name: "cmp-no-skipping", guard: "an open finding cannot jump to remediated", edits: [{ file: "compliance/store.ts", anchor: '  open: ["assigned", "false_positive"],', to: '  open: ["assigned", "false_positive", "remediated"],' }] },
+  { name: "cmp-event-log", guard: "every move is written to the event log", edits: [{ file: "compliance/store.ts", anchor: "this.event(id, from, to, at, by, note);", to: "" }] },
+  { name: "cmp-dedupe", guard: "the same finding is stored once", edits: [{ file: "compliance/store.ts", anchor: "ON CONFLICT (transcript_id, rule_id, turn_index, detail) DO NOTHING", to: "ON CONFLICT (transcript_id, rule_id, turn_index, detail) DO UPDATE SET quote = excluded.quote" }] },
+  { name: "cmp-sampler-seed", guard: "the sample depends on the seed", edits: [{ file: "compliance/sampler.ts", anchor: "const rand = mulberry32(spec.seed);", to: "const rand = mulberry32(1);" }] },
+  { name: "cmp-sampler-order", guard: "the sample does not depend on corpus order", edits: [{ file: "compliance/sampler.ts", anchor: ".sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))", to: "" }] },
+  { name: "cmp-sampler-quota", guard: "a stratum quota is honoured", edits: [{ file: "compliance/sampler.ts", anchor: "spec.quota?.[stratum] ?? spec.defaultQuota", to: "spec.defaultQuota" }] },
+  { name: "cmp-validate-fp", guard: "a wrong flag counts against precision", edits: [{ file: "compliance/audit.ts", anchor: "else if (f) c.fp++;", to: "else if (f) c.tp++;" }] },
+  { name: "cmp-validate-fn", guard: "a miss counts against recall", edits: [{ file: "compliance/audit.ts", anchor: "else if (e) c.fn++;", to: "" }] },
+  { name: "cmp-aging-limit", guard: "a finding is old only when over the limit", edits: [{ file: "compliance/queries.ts", anchor: "julianday(opened_at) > :limit", to: "julianday(opened_at) >= :limit" }] },
+  { name: "cmp-open-statuses", guard: "a verified finding is not open", edits: [{ file: "compliance/queries.ts", anchor: `export const OPEN_STATUSES = "'open','assigned','remediated'";`, to: `export const OPEN_STATUSES = "'open','assigned','remediated','verified'";` }] },
+  { name: "cmp-reopened-only", guard: "only a retest reopening counts as a reopened fix", edits: [{ file: "compliance/queries.ts", anchor: "e.from_status = 'remediated' AND e.to_status = 'open'", to: "e.to_status = 'open'" }] },
+].map((m) => ({ ...m, tests: COMPLIANCE_TESTS }));
+
+export const MUTANTS = [...GUARD_MUTANTS, ...COST_MUTANTS, ...STATS_MUTANTS, ...JUDGE_MUTANTS, ...COMPLIANCE_MUTANTS];
 
 function count(text, needle) {
   let n = 0;
@@ -73,8 +112,8 @@ function count(text, needle) {
   return n;
 }
 
-function runSuite(cwd) {
-  const r = spawnSync(process.execPath, ["--test", "--test-reporter=spec", "--test-timeout=4000", "tests/*.test.ts"], { cwd, encoding: "utf8", timeout: 120_000 });
+function runSuite(cwd, tests = ["tests/*.test.ts"]) {
+  const r = spawnSync(process.execPath, ["--test", "--test-reporter=spec", "--test-timeout=4000", ...tests], { cwd, encoding: "utf8", timeout: 120_000 });
   const out = `${r.stdout ?? ""}${r.stderr ?? ""}`;
   const failed = Number(/ℹ fail (\d+)/.exec(out)?.[1] ?? NaN);
   return { green: r.status === 0 && failed === 0, status: r.status, signal: r.signal, failed, out };
@@ -84,7 +123,7 @@ function copyProject(dest) {
   rmSync(dest, { recursive: true, force: true });
   mkdirSync(dest, { recursive: true });
   const skipReports = (from) => !from.includes(join("eval", "reports")) && !from.includes(join("bench", "results"));
-  for (const part of ["src", "tests", "eval", "bench", "challenges", "pricing", "skills", "hermes", "package.json", "tsconfig.json"]) {
+  for (const part of ["src", "tests", "eval", "bench", "challenges", "compliance", "pricing", "skills", "hermes", "package.json", "tsconfig.json"]) {
     cpSync(join(root, part), join(dest, part), { recursive: true, filter: skipReports });
   }
 }
@@ -131,7 +170,7 @@ for (const m of list) {
     writeFileSync(path, text.replace(e.anchor, () => e.to));
   }
   if (!bad) {
-    const r = runSuite(dest);
+    const r = runSuite(dest, m.tests);
     if (r.green) survivors.push(m.name);
     else {
       killed++;

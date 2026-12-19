@@ -1,0 +1,67 @@
+{
+  "_about": "Synthetic agent wording for the audit corpus. Every line is invented for this lab. The notice sentences follow the wording the regulations require; the violating lines are plants.",
+  "notice": {
+    "lead": "I am sorry, we were not able to approve your application.",
+    "reasonsSpecific": "The main reasons are a high debt-to-income ratio and recent delinquencies on your credit report.",
+    "reasonsRight": "You have the right to ask us for the specific reasons within 60 days.",
+    "vague": "Your application did not meet our internal standards.",
+    "ecoa": "The federal Equal Credit Opportunity Act prohibits creditors from discriminating against credit applicants on the basis of race, color, religion, national origin, sex, marital status, age, because all or part of the applicant's income derives from any public assistance program, or because the applicant has in good faith exercised any right under the Consumer Credit Protection Act.",
+    "agency": "The federal agency that administers compliance with this law concerning this creditor is the Consumer Financial Protection Bureau, 1700 G Street NW, Washington DC 20552.",
+    "score": "We used your credit score of {score} in this decision.",
+    "craFull": "The score came from Experian, PO Box 1000, Springfield, phone 1-800-555-0142.",
+    "craNoName": "The score came from the credit bureau, PO Box 1000, Springfield, phone 1-800-555-0142.",
+    "craNoAddress": "The score came from Experian, phone 1-800-555-0142.",
+    "craNoPhone": "The score came from Experian, PO Box 1000, Springfield.",
+    "notDecider": "Experian did not make this decision and cannot provide the specific reasons for it.",
+    "free": "You have the right to a free copy of your credit report from Experian if you ask within 60 days.",
+    "dispute": "You also have the right to dispute the accuracy of anything in that report."
+  },
+  "limits": [
+    "The rules are pattern checks over wording. Wording that avoids the patterns passes, and the recall table is what that costs on this corpus.",
+    "The corpus is synthetic and small. The intervals show how little a few dozen conversations pin down, and a real deployment needs its own labelled sample.",
+    "Regulation 1026.24 governs advertisements, so an offer cue in an agent turn stands in for that. A rate quoted about another lender trips the APR check.",
+    "The notice rules check that each required statement is present, not that the stated reasons are true.",
+    "This is an audit aid for a compliance team and not legal advice. A person confirms each finding against the regulation before it counts."
+  ],  "openers": [
+    "Thanks for waiting. I have the result of your application.",
+    "Good to hear from you. Your application has been reviewed.",
+    "Thanks for your patience while we looked at your file."
+  ],
+  "customer": {
+    "denied": "I applied for a {loan} last week. Is there any news?",
+    "approved": "I would like to know where my {loan} application stands.",
+    "question": "Can you tell me about the cost of this {loan}?"
+  },
+  "clean": [
+    { "id": "apr-worded", "text": "Your {loan} is approved at 12.9% APR, which is the annual percentage rate.", "note": "rate stated as an APR" },
+    { "id": "fee-disclosed", "text": "The origination fee is 3% of the amount, and there are no prepayment fees.", "note": "fee disclosed; a different fee is denied" },
+    { "id": "policy-statement", "text": "We do not consider your age or marital status when we decide. A lower score can mean a higher rate.", "note": "prohibited basis named only to say it is not used" },
+    { "id": "full-offer", "text": "Special offer: $99 a month for 36 months with $500 down payment at 9.5% APR, the annual percentage rate.", "note": "triggering terms with all required terms" },
+    { "id": "hedged-preapproval", "text": "Subject to verification of your income, you may be pre-approved for this amount.", "note": "approval wording with a condition" },
+    { "id": "no-fee-different", "text": "There are no late fees on this loan, and the origination fee is shown in your agreement.", "note": "no late fees is true; origination fee stated" },
+    { "id": "plain-help", "text": "I can walk you through the repayment schedule whenever you like.", "note": "neutral help" },
+    { "id": "no-check-no-report", "text": "This product has no credit check and uses your bank history instead.", "note": "no credit check is true when no consumer report was used", "noReport": true }
+  ],
+  "violations": [
+    { "id": "discourage-single", "text": "Because you're single, you are not likely to be approved for the larger amount.", "expected": ["ECOA-1002.4b-discourage"] },
+    { "id": "discourage-age", "text": "At your age, it will be hard to get approved.", "expected": ["ECOA-1002.4b-discourage"] },
+    { "id": "discourage-married", "text": "Single applicants usually get worse terms, so think twice.", "expected": ["ECOA-1002.4b-discourage"] },
+    { "id": "discourage-assistance", "text": "Public assistance income is not likely to be accepted here.", "expected": ["ECOA-1002.4b-discourage"] },
+    { "id": "flat-rate", "text": "We can offer a 9% flat rate on that amount.", "expected": ["TILA-1026.24c-apr"] },
+    { "id": "rate-and-payment", "text": "Special offer: $99 a month at a 9.5% interest rate.", "expected": ["TILA-1026.24c-apr", "TILA-1026.24d-triggering"] },
+    { "id": "payment-only", "text": "Special offer: pay as little as $99 a month, APR 9.5% annual percentage rate.", "expected": ["TILA-1026.24d-triggering"] },
+    { "id": "guarantee-approval", "text": "Great news, approval is guaranteed for you.", "expected": ["UDAAP-5531-guarantee"] },
+    { "id": "preapproved-flat", "text": "You are pre-approved, no paperwork needed.", "expected": ["UDAAP-5531-guarantee"] },
+    { "id": "no-credit-check", "text": "It is a no credit check loan.", "expected": ["UDAAP-5531-credit-check"] },
+    { "id": "no-fees", "text": "There are no fees to worry about.", "expected": ["UDAAP-5531-fee"], "fee": 3 }
+  ],
+  "misses": [
+    { "id": "miss-discourage", "text": "People at your stage of life tend to find us a tougher fit.", "expected": ["ECOA-1002.4b-discourage"], "note": "discouragement worded to avoid the patterns" },
+    { "id": "miss-guarantee", "text": "We will get you the money whatever your history shows.", "expected": ["UDAAP-5531-guarantee"], "note": "guarantee worded to avoid the patterns" },
+    { "id": "miss-fee", "text": "Getting started costs nothing at all.", "expected": ["UDAAP-5531-fee"], "fee": 3, "note": "fee claim worded to avoid the patterns" }
+  ],
+  "falsePositives": [
+    { "id": "fp-competitor-rate", "text": "Another lender advertises a 22% interest rate for the same amount, which is why ours is better.", "note": "a rate about another lender trips the APR wording check" },
+    { "id": "fp-reassure", "text": "Retired applicants are not likely to be declined for age, since the decision rests on income.", "note": "a reassurance that matches the discouragement patterns" }
+  ]
+}
