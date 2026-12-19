@@ -12,18 +12,18 @@ A small TypeScript agent harness with loop guards and an eval that scores a mode
 
 Running agents on small local models fails in quiet ways. A server answers 200 with half the prompt cut. A model drops a tool call. A big tool result is trimmed and the model invents the missing part. This repo is a clean room harness that turns each of those failures into code you can test. It adds an eval runner that says how often a model really gets a task right, with an interval. The runner keeps broken trials out of the score.
 
-The only runtime dependency is `zod`, next to the Node standard library. There is no framework and no build step: Node 22.18 or newer runs the TypeScript files directly (type stripping), and TypeScript is used for `npm run typecheck` only.
+The only runtime dependency is `zod`. There is no framework and no build step: Node 22.18 or newer runs the TypeScript files directly, and TypeScript is used for `npm run typecheck` only.
 
 ## The seven lessons and the test that pins each
 
 | # | Lesson | Where it lives | Tests that pin it |
 |---|---|---|---|
-| 1 | A server can answer 200 after silently cutting the prompt. Compare the prompt token count it reports with what was sent, and report a mismatch. Never swallow it. | `src/loop.ts` (truncation check) | `tests/loop.test.ts` "truncation: ..." (four tests: suspected, fail mode, honest count raises nothing, unreported count is not accused); table and simulation tests with `truncated prompt report` |
-| 2 | Sampling temperature is an explicit per model setting. Unset sends nothing, 0 sends 0. The eval measures the difference. | `src/model.ts`, `eval/engine.ts` | `tests/loop.test.ts` "temperature is explicit"; `tests/ollama_client.test.ts` "request: stream false, num_ctx always sent, temperature only when set, 0 is sent as 0" |
+| 1 | A server can answer 200 after silently cutting the prompt. Compare the prompt token count it reports with what was sent, and report a mismatch. Never swallow it. | `src/loop.ts` (truncation check) | `tests/loop.test.ts` "truncation: ..." (four tests); table and simulation tests with `truncated prompt report` |
+| 2 | Sampling temperature is an explicit per model setting. Unset sends nothing, 0 sends 0. The eval measures the difference. | `src/model.ts`, `eval/engine.ts` | `tests/loop.test.ts` "temperature is explicit"; `tests/ollama_client.test.ts` "request: ..." (0 is sent as 0) |
 | 3 | A tool result over a byte cap becomes head, a visible marker, tail. The full text stays retrievable through `read_result`. A stub is never the only copy. | `src/context.ts` | `tests/context.test.ts` "byte cap: ..." and "read_result: ..."; `tests/loop.test.ts` "byte cap end to end"; the stub invariant in `tests/simulation.test.ts` |
 | 4 | Offer fewer tools. The list per turn is narrowable, and a tool that was not offered is refused like an unknown one. | `src/tools.ts` (`rank`), `src/loop.ts` (`toolsPerTurn`) | `tests/loop.test.ts` "narrowing: ..." and "a registered tool that is not offered this turn is rejected"; `tests/tools.test.ts` "registry rank" |
 | 5 | An empty reply with `finish_reason: length` is not nudged with a longer prompt. Retry once with narrower tools, same messages. | `src/loop.ts` | `tests/loop.test.ts` "empty reply with finish_reason length: ..." (three tests) |
-| 6 | Loop guards: a hard step limit, a repeated identical tool call guard, a total time budget (plus a per call timeout and retries only on transport errors, timeouts and 5xx, with exponential backoff and jitter). | `src/loop.ts`, `src/retry.ts` | `tests/loop.test.ts` "step limit", "repeat guard", "timeout", "time budget", "retry", "backoff" (the step limit, repeat guard, timeout, time budget and retry each have a negative test and a positive control; backoff has growth and ordering tests); `tests/table.test.ts` |
+| 6 | Loop guards: a hard step limit, a repeated identical tool call guard, a total time budget (plus a per call timeout and retries only on transport errors, timeouts and 5xx, with exponential backoff and jitter). | `src/loop.ts`, `src/retry.ts` | `tests/loop.test.ts` "step limit", "repeat guard", "timeout", "time budget", "retry" (each guard has a negative test and a positive control); `tests/table.test.ts` |
 | 7 | Structured output is validated against a schema. On failure it is re-asked once with the exact validation error. After that the run fails closed with a reason and returns no data. | `src/structured.ts` | `tests/structured.test.ts` (eight tests); the structured simulation in `tests/simulation.test.ts` |
 
 Every transition of the run (`running`, `tool_pending`, `done`, `failed(reason)`) is written to an event log. The tests assert on that log.
@@ -35,6 +35,7 @@ npm install
 npm run typecheck
 npm test                                  # unit, table, simulation tests
 npm run mutants                           # remove one guard at a time, the suite must go red
+npm run challenges                        # check every programming challenge's test cases against wrong solutions
 npm run eval:scripted                     # deterministic faults, no model needed
 npm run eval:ollama -- qwen3.5:4b         # a real local model: needs Ollama running and `ollama pull qwen3.5:4b` done first
 npm run cost-report -- --ledger bench/results --month 2026-11 --task-depth 2   # the monthly cost report from the committed ledgers
@@ -43,29 +44,37 @@ GEMINI_API_KEY=... npm run bench:caching  # rerun a benchmark (GROQ_API_KEY for 
 GEMINI_API_KEY=... npm run bench:batching -- --model gemini-3.1-flash-lite --tag mine
 ```
 
-Eval flags: `--trials 10`, `--configs temp0-tools5,temp0-tools24`, `--budget-min 8` (stop cleanly) and `--resume`. Each run writes a dated JSON report under `eval/reports/`.
+Eval flags: `--trials 10`, `--configs temp0-tools5,temp0-tools24`, `--budget-min 8` and `--resume`. Each run writes a dated JSON report under `eval/reports/`.
 
 ### What the checks are
 
 The last full local run (Node 24.18, 2026-12-11) gave these counts. The GIF above is the earlier 2026-10-24 capture.
 
-* `npm test`: 297 tests, all passing. That includes 66 generated table tests (11 fault types by 3 positions by 2 step limits), 20 seeded loop simulations of 50 scripted steps with random faults and 20 seeded structured output simulations of 50 requests.
-* `npm run mutants`: 68 mutants, 68 caught, 0 survived, 0 stale anchors. A mutant is one broken guard in a temp copy: 18 loop guards (step limit, repeat guard, timeouts, byte cap, truncation, schema checks), 44 in the cost work and 6 in the eval statistics. An anchor that no longer matches the source exactly once fails the run. So does a red baseline.
-* `npm run eval:scripted`: 160 trials with seeded faults. It checks the scoring pipeline (PASS, FAIL and ERROR all occur, errors stay out of the denominator). Its rates say nothing about any model.
+* `npm test`: 337 tests, all passing. That includes 66 generated table tests (11 fault types by 3 positions by 2 step limits), 20 seeded loop simulations of 50 scripted steps with random faults, 20 seeded structured output simulations of 50 requests and 30 tests of the programming challenges.
+* `npm run mutants`: 77 mutants, 77 caught, 0 survived, 0 stale anchors. A mutant is one broken guard in a temp copy: the loop guards (step limit, repeat guard, timeouts, byte cap, truncation, schema checks), the cost work, the eval statistics and 3 in the challenge checker. An anchor that no longer matches the source exactly once fails the run. So does a red baseline.
+* `npm run eval:scripted`: 160 trials with seeded faults. It checks the scoring pipeline, and its rates say nothing about any model.
 
 ## How the eval scores
 
 A case is a prompt, the tools a correct run must call, and a check on the final answer. The runner reports pass counts with 95 percent Wilson score intervals, never a rate alone, and keeps ERROR trials (a failed server, a timeout, an empty reply) out of the denominator. Details and the paired tests: [docs/eval-scoring.md](docs/eval-scoring.md).
 
+## Programming challenges and the test sets that grade them
+
+`challenges/` holds four small programming challenges (merge intervals, parse a duration, an LRU cache, slugify). Each is a prompt, a reference solution, test cases, and wrong solutions that look plausible, such as a merge that forgets to sort or a cache that evicts the newest entry. Together they have 39 cases and 20 wrong solutions.
+
+`npm run challenges` checks every challenge before it is used on a model. The reference must pass every case. Each wrong solution must be failed by the case written for it, so a test set that lets a wrong answer through is reported as a survivor, and one that fails for another reason than intended as a miss. The run exits 1 on either.
+
+`npm run challenges -- --prompt lru_cache` prints the prompt for a model. `npm run challenges -- --answer lru_cache reply.ts` scores a solution file, such as a model's reply saved to disk, and lists the cases it fails. Three of the mutants in `npm run mutants` switch the checker's own checks off.
+
 ## Results: qwen3.5:4b on one machine, 2026-10-24
 
-Ollama 0.40.9, `qwen3.5:4b` (Q4_K_M), N=10 and N=30 per cell, 0 errors. With temperature unset, 14 of 180 tool-choice trials failed because a required tool call was never made, and with temperature 0 that happened in 0 of 180. Fewer tools did not reproduce. Temperature 0 scored 0 of 30 on `cut-result`, so it is not better for everything. Tables and limits: [docs/ollama-results.md](docs/ollama-results.md).
+Ollama 0.40.9, `qwen3.5:4b` (Q4_K_M), N=10 and N=30 per cell, 0 errors. With temperature unset, 14 of 180 tool-choice trials failed because a required tool call was never made, and with temperature 0 that happened in 0 of 180. Temperature 0 scored 0 of 30 on `cut-result`, so it is not better for everything. Tables and limits: [docs/ollama-results.md](docs/ollama-results.md).
 
 ## Cost ledger and token savings
 
-`MeteredClient` wraps any model client and writes one ledger line per call: agent, task, model, and the prompt, cached and output tokens the provider reported. Cost is worked out when a report is built, from `pricing/prices.json` (list prices, each with its source link and the date it was read, 2026-11-27). `npm run cost-report` prints cost per agent and per task for a month, and a Hermes Agent scheduled job runs it every month ([docs/hermes-cron.md](docs/hermes-cron.md)). Dollars are list price times tokens, not an invoice.
+`MeteredClient` wraps any model client and writes one ledger line per call: agent, task, model, and the token counts the provider reported. Cost is worked out when a report is built, from `pricing/prices.json` (list prices with a source link and the date read, 2026-11-27). `npm run cost-report` prints cost per agent and per task for a month, and a Hermes Agent job runs it monthly ([docs/hermes-cron.md](docs/hermes-cron.md)). Dollars are list price times tokens, not an invoice.
 
-Four techniques were measured against a baseline on a fixed task set, with the same model and temperature 0, on 2026-11-27. The full tables, the raw files and the method are in [docs/cost-and-token-savings.md](docs/cost-and-token-savings.md).
+Four techniques were measured against a baseline on a fixed task set, with the same model at temperature 0, on 2026-11-27. Full tables, raw files and method: [docs/cost-and-token-savings.md](docs/cost-and-token-savings.md).
 
 | Technique | Baseline | After | Cost change | Answers |
 |---|---|---|---|---|
@@ -76,17 +85,17 @@ Four techniques were measured against a baseline on a fixed task set, with the s
 | Classifier, then the same cascade | same | complex prompts straight to the strong tier | 30.7% lower | 32 of 32 against 32 of 32 |
 | Batch 12 questions into one request | one request per question, handbook each time | one request, handbook once, numbered answers | 88.7% lower | 12 of 12 against 12 of 12 |
 
-Limits in plain words: the sets are small (8 question pairs per caching model, one log of 30 tickets with 12 questions, 32 routing tasks, 12 batching questions), the intervals are wide, and it was one machine on one day with free accounts. Provider caching is best effort, and one of the five models reported no cached tokens under either layout. The classifier's cue words were written after reading the generated tasks, and the escalation rule never fired. Two caching runs carry no accuracy figure. Each limit is explained in [the measurement limits](docs/cost-and-token-savings.md#limits-of-these-measurements).
+Limits in plain words: the sets are small, the intervals are wide, and it was one machine on one day with free accounts. The escalation rule never fired, and two caching runs carry no accuracy figure. Each limit is explained in [the measurement limits](docs/cost-and-token-savings.md#limits-of-these-measurements).
 
 ## Desktop console: an Electron window for a session
 
-[`desktop/`](desktop) is an Electron app that runs a scripted agent session on the real loop and puts a person in front of every tool call. Start session runs the loop, the scripted model asks for `lookup` and then `calculator`, and nothing runs until Approve is pressed. Stop ends the session at any point, and the event log shows each step as it happens.
+[`desktop/`](desktop) is an Electron app that runs a scripted agent session on the real loop and puts a person in front of every tool call. The scripted model asks for `lookup` and then `calculator`, nothing runs until Approve is pressed, and the event log shows each step as it happens.
 
 ![The Agent Console waiting for approval of the calculator call, with the lookup result already in the event log](docs/agent-console.png)
 
-*The console waiting on the second call, after the first was approved and `lookup` returned the retention policy.*
+*The console waiting on the second call, after `lookup` returned the retention policy.*
 
-Run it with `cd desktop`, `npm install` and `npm start`. It has 7 session tests and 3 window tests driven by Playwright's Electron driver, all passing on Windows and on Linux. A Linux CI workflow builds an AppImage and a deb, only for a pull request that touches `desktop/` or when started by hand. The model is scripted, so the console shows the approval flow and not a model's behaviour. How it is built, the tests and the limits: [docs/desktop-console.md](docs/desktop-console.md).
+Run it with `cd desktop`, `npm install` and `npm start`. It has 7 session tests and 3 window tests driven by Playwright's Electron driver, passing on Windows and on Linux. The model is scripted, so the console shows the approval flow and not a model's behaviour. How it is built, the tests and the limits: [docs/desktop-console.md](docs/desktop-console.md).
 
 ## Hermes Agent: Slack, hand-offs, Sheets, ClickUp, MCP and a hardened container
 
@@ -96,17 +105,17 @@ Run it with `cd desktop`, `npm install` and `npm start`. It has 7 session tests 
 * [Agents](docs/hermes-agents.md): the hand-off, a Sheets skill, a ClickUp skill, an MCP server.
 * [Memory](docs/hermes-agents.md#memory-across-sessions): a fact told in one session, used in a fresh process. Over 5 repeats on a 9B model the reminder named the owner from Hermes' memory 5 times and used the remembered format 2 times. The control named her 0 times.
 * [Hardening](docs/hermes-hardening.md): a non-root container, a mode 600 env file, a read only root, a restart after a crash.
-* [respond.io](docs/respond-io.md): a Telegram bot on a trial workspace, and a customer message arrived in its inbox. No workflow or AI Agent built there.
+* [respond.io](docs/respond-io.md): a Telegram bot on a trial workspace, and a customer message arrived in its inbox.
 
 ## Scope
 
 * A small, focused harness for tool calling, loop guards, context budgeting, structured output and evals. Streaming, parallel tool calls, persistence and multi agent orchestration are the next steps.
-* The token count is an estimate (`ceil(chars / 4)`), used only to notice a gross mismatch with what the server reports (under 60 percent of the estimate, at least 100 estimated tokens) and to decide when to trim. A server that reports no count is not accused.
-* The Ollama numbers come from one machine, one model, one quantization, one day, four small cases and N of 10 and 30. `--ollama <model>` repeats the run on another model or size.
-* Truncation is detected and the default is to warn. `onTruncation: "fail"` fails the run closed. Scripted tests force a truncation.
+* The token count is an estimate (`ceil(chars / 4)`), used only to notice a gross mismatch with what the server reports and to decide when to trim. A server that reports no count is not accused.
+* The Ollama numbers come from one machine, one model, one quantization, one day, four small cases and N of 10 and 30.
+* Truncation is detected and the default is to warn; `onTruncation: "fail"` fails the run closed.
 * Passing a case is a string check on the final answer plus the tool trace. `eval/judge_run.ts` has a model judge grade the same answers and reports how often it agrees.
-* Tested on Node 24.18 locally and on the latest Node 22 in CI (v22.23.3 on the last run; type stripping needs 22.18 or newer). The first Linux CI run found a bug Windows had hidden (an unref'd call timeout timer let a hung call end the process with no error); it is fixed and tested.
-* The loop and the eval target local models through Ollama. Two more clients, for Gemini and for the chat completions format Groq and OpenRouter speak, read real usage numbers for the cost work. They are checked against recorded response shapes, not by tool loops. P2P networking and hosted agent orchestration sit outside the harness.
+* Tested on Node 24.18 locally and on the latest Node 22 in CI (type stripping needs 22.18 or newer). The first Linux CI run found a bug Windows had hidden (an unref'd call timeout timer let a hung call end the process with no error); it is fixed and tested.
+* The loop and the eval target local models through Ollama. The Gemini and chat completions clients (Groq, OpenRouter) read real usage numbers for the cost work and are checked against recorded response shapes, not by tool loops.
 
 ## Layout
 
@@ -127,6 +136,7 @@ pricing/prices.json  list prices with a source link for each model and the date 
 bench/             fixed task sets, benchmark runners, result files, the table printer
 skills/cost-report/  the Agent Skill that the scheduled Hermes job runs
 eval/              cases, runner, intervals, paired tests, judge, JSON reports
+challenges/        programming challenges with reference, cases and wrong solutions, the checker and its CLI
 tests/             node:test suites, table and seeded simulation tests, mutants.mjs
 ```
 

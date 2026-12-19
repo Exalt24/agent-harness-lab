@@ -34,6 +34,9 @@ export const GUARD_MUTANTS = [
   { name: "truncation-detection", guard: "suspected truncation detection", edits: [{ file: "src/loop.ts", anchor: "reported < cfg.truncationRatio * estimated", to: "false" }] },
   { name: "empty-length-narrowing", guard: "empty reply with length retries narrower once", edits: [{ file: "src/loop.ts", anchor: 'reply.finishReason === "length" && !narrowed', to: "false" }] },
   { name: "unknown-tool-executes", guard: "unknown or unoffered tool never executes", edits: [{ file: "src/loop.ts", anchor: "if (!tool || !offered.includes(tc.name)) {", to: "if (!tool) {" }] },
+  { name: "challenge-survivor-check", guard: "a wrong solution every case accepts is reported", edits: [{ file: "challenges/harness.ts", anchor: "if (failed.length === 0) survivors.push(name);", to: "if (false) survivors.push(name);" }] },
+  { name: "challenge-miss-check", guard: "a wrong solution caught by the wrong case is reported", edits: [{ file: "challenges/harness.ts", anchor: "else if (!failed.includes(w.caughtBy))", to: "else if (false)" }] },
+  { name: "challenge-reference-check", guard: "a reference that fails its own cases is reported", edits: [{ file: "challenges/harness.ts", anchor: "const referenceFailures = failing(c, c.reference);", to: "const referenceFailures: string[] = [];" }] },
   { name: "schema-validation", guard: "structured output schema check", edits: [{ file: "src/structured.ts", anchor: "const parsed = schema.safeParse(json.value);", to: "const parsed = { success: true, data: json.value };" }] },
   { name: "fail-closed", guard: "structured output fails closed", edits: [{ file: "src/structured.ts", anchor: "return { ok: false, reason: lastKind, detail: lastError, attempts: 2 };", to: "return { ok: true, data: {}, attempts: 2 };" }] },
   { name: "reask-once", guard: "structured output re-asks once", edits: [{ file: "src/structured.ts", anchor: "attempt <= 2", to: "attempt <= 1" }] },
@@ -81,7 +84,7 @@ function copyProject(dest) {
   rmSync(dest, { recursive: true, force: true });
   mkdirSync(dest, { recursive: true });
   const skipReports = (from) => !from.includes(join("eval", "reports")) && !from.includes(join("bench", "results"));
-  for (const part of ["src", "tests", "eval", "bench", "pricing", "skills", "hermes", "package.json", "tsconfig.json"]) {
+  for (const part of ["src", "tests", "eval", "bench", "challenges", "pricing", "skills", "hermes", "package.json", "tsconfig.json"]) {
     cpSync(join(root, part), join(dest, part), { recursive: true, filter: skipReports });
   }
 }

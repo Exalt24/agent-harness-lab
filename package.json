@@ -14,6 +14,7 @@
     "eval:scripted": "node eval/run.ts --scripted",
     "eval:ollama": "node eval/run.ts --ollama",
     "mutants": "node tests/mutants.mjs",
+    "challenges": "node challenges/run.ts",
     "cost-report": "node src/cost/cli.ts report",
     "bench:caching": "node bench/run.ts caching",
     "bench:trimming": "node bench/run.ts trimming",
