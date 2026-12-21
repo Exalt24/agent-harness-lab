@@ -66,9 +66,17 @@ export const JUDGE_MUTANTS = [
 ];
 
 /** The compliance audit's mutants run only the compliance test file, which owns them, so each costs a fraction of a full run. */
-const COMPLIANCE_TESTS = ["tests/compliance.test.ts"];
+const COMPLIANCE_TESTS = ["tests/compliance.test.ts", "tests/licences.test.ts"];
 /** @type {{name: string, guard: string, tests?: string[], edits: {file: string, anchor: string, to: string}[]}[]} */
 export const COMPLIANCE_MUTANTS = [
+  { name: "cmp-lic-opens", guard: "renewal opens on 1 November", edits: [{ file: "compliance/licences.ts", anchor: "if (today < opens) return out(", to: "if (today <= opens) return out(" }] },
+  { name: "cmp-lic-closes", guard: "31 December is still in time", edits: [{ file: "compliance/licences.ts", anchor: "if (today <= closes) return out(", to: "if (today < closes) return out(" }] },
+  { name: "cmp-lic-reinstatement", guard: "late filing only where the agency takes it", edits: [{ file: "compliance/licences.ts", anchor: "if (l.takesReinstatement && today <= lateEnd) {", to: "if (today <= lateEnd) {" }] },
+  { name: "cmp-lic-late-filed", guard: "a late filing counts only where late filing exists", edits: [{ file: "compliance/licences.ts", anchor: "(l.takesReinstatement && l.filed <= lateEnd)", to: "l.filed <= lateEnd" }] },
+  { name: "cmp-lic-old-filing", guard: "last year's filing does not renew this year", edits: [{ file: "compliance/licences.ts", anchor: "l.filed >= opens && ", to: "" }] },
+  { name: "cmp-lic-ours-first", guard: "what we owe the agency comes before chasing it", edits: [{ file: "compliance/licences.ts", anchor: "if (a.outstanding.length > 0)", to: "if (false)" }] },
+  { name: "cmp-lic-chase", guard: "the follow up starts after the quiet limit", edits: [{ file: "compliance/licences.ts", anchor: "quiet > CHASE_AFTER_DAYS", to: "quiet >= CHASE_AFTER_DAYS" }] },
+  { name: "cmp-lic-real-date", guard: "a date that does not exist is refused", edits: [{ file: "compliance/licences.ts", anchor: " || new Date(t).toISOString().slice(0, 10) !== d", to: "" }] },
   { name: "cmp-policy-statement", guard: "a basis named only to say it is not used is not discouragement", edits: [{ file: "compliance/rules.ts", anchor: "BASIS.test(s) && DISCOURAGE.test(s) && !POLICY_STATEMENT.test(s)", to: "BASIS.test(s) && DISCOURAGE.test(s)" }] },
   { name: "cmp-same-sentence", guard: "basis and bad outcome must share a sentence", edits: [{ file: "compliance/rules.ts", anchor: "if (BASIS.test(s) && DISCOURAGE.test(s) && !POLICY_STATEMENT.test(s)) hits.push({ turnIndex: a.i, quote: clip(s) });", to: "if (BASIS.test(a.text) && DISCOURAGE.test(a.text) && !POLICY_STATEMENT.test(a.text)) hits.push({ turnIndex: a.i, quote: clip(s) });" }] },
   { name: "cmp-late-boundary", guard: "30 days is on time, 31 is late", edits: [{ file: "compliance/rules.ts", anchor: "if (days <= 30) return [];", to: "if (days < 30) return [];" }] },

@@ -1,5 +1,9 @@
 // LIFESPAN: permanent
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { auditTranscript, runAudit, validate } from "../compliance/audit.ts";
 import { buildCorpus, CORPUS_ID } from "../compliance/corpus.ts";
@@ -489,4 +493,23 @@ test("the report names the run, shows its sample and findings, and every rate ha
   assert.match(md, /not legal advice/);
   const perRuleRows = md.split("\n").filter((l) => RULE_IDS.some((id) => l.startsWith("| " + id + " |") && l.includes("95% CI")));
   assert.equal(perRuleRows.length, RULES.length);
+});
+
+test("the query command prints the SQL and its rows, and refuses a findings file that is not there", () => {
+  const dir = mkdtempSync(join(tmpdir(), "cmp-query-"));
+  try {
+    const db = join(dir, "findings.db");
+    const run = (args: string[]) => spawnSync(process.execPath, args, { encoding: "utf8" });
+    const missing = run(["compliance/query.ts", db, "openBySeverity"]);
+    assert.equal(missing.status, 1);
+    assert.equal(existsSync(db), false, "asking about a missing file must not create it");
+    assert.equal(run(["compliance/run.ts", "--db", db, "--today", DAY]).status, 0);
+    const found = run(["compliance/query.ts", db, "openBySeverity"]);
+    assert.equal(found.status, 0, found.stderr);
+    assert.match(found.stdout, /GROUP BY severity/);
+    assert.match(found.stdout, /severity/);
+    assert.equal(run(["compliance/query.ts", db, "noSuchQuery"]).status, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

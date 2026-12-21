@@ -50,8 +50,8 @@ Eval flags: `--trials 10`, `--configs temp0-tools5,temp0-tools24`, `--budget-min
 
 The last full local run (Node 24.18, 2026-12-11) gave these counts. The GIF above is the earlier 2026-10-24 capture.
 
-* `npm test`: 375 tests, all passing. That includes 66 generated table tests (11 fault types by 3 positions by 2 step limits), 20 seeded loop simulations of 50 scripted steps with random faults, 20 seeded structured output simulations of 50 requests, 30 tests of the programming challenges and 38 tests of the compliance audit.
-* `npm run mutants`: 110 mutants, 110 caught, 0 survived, 0 stale anchors. A mutant is one broken guard in a temp copy: the loop guards (step limit, repeat guard, timeouts, byte cap, truncation, schema checks), the cost work, the eval statistics, 3 in the challenge checker and 33 in the compliance audit. An anchor that no longer matches the source exactly once fails the run. So does a red baseline.
+* `npm test`: 388 tests, all passing. That includes 66 generated table tests (11 fault types by 3 positions by 2 step limits), 20 seeded loop simulations of 50 scripted steps with random faults, 20 seeded structured output simulations of 50 requests, 30 tests of the programming challenges and 51 tests of the compliance audit and licence watch.
+* `npm run mutants`: 123 mutants, 123 caught, 0 survived, 0 stale anchors. A mutant is one broken guard in a temp copy: the loop guards (step limit, repeat guard, timeouts, byte cap, truncation, schema checks), the cost work, the eval statistics, 3 in the challenge checker and 46 in the compliance audit and licence watch. An anchor that no longer matches the source exactly once fails the run. So does a red baseline.
 * `npm run eval:scripted`: 160 trials with seeded faults. It checks the scoring pipeline, and its rates say nothing about any model.
 
 ## How the eval scores
@@ -68,7 +68,7 @@ A case is a prompt, the tools a correct run must call, and a check on the final 
 
 ## Compliance audit of agent conversations
 
-[`compliance/`](compliance) audits what an agent says to a customer against US consumer lending rules. 18 rules, each written from a named paragraph of UDAAP, ECOA / Reg B, FCRA and TILA / Reg Z (closed-end and home equity advertising), a seeded sampler, a findings store in SQLite where a fix is verified only by re-running the rule on a retest, and a report with recall and precision. On 109 labelled synthetic conversations the rules catch 72 of 82 planted violations (95% CI 79% to 93%), and the misses are wordings built to avoid them. Run `node compliance/run.ts`. Sources, method and limits: [docs/compliance-audit.md](docs/compliance-audit.md).
+[`compliance/`](compliance) audits what an agent says to a customer against US consumer lending rules. 18 rules, each written from a named paragraph of UDAAP, ECOA / Reg B, FCRA and TILA / Reg Z (closed-end and home equity advertising), a seeded sampler, a findings store in SQLite where a fix is verified only by re-running the rule on a retest, and a report with recall and precision. On 109 labelled synthetic conversations the rules catch 72 of 82 planted violations (95% CI 79% to 93%), and the misses are wordings built to avoid them. Run `node compliance/run.ts`. A second tool, `node compliance/licences.ts`, watches state licence renewals and applications against the NMLS calendar. Sources, method and limits: [docs/compliance-audit.md](docs/compliance-audit.md).
 ## Results: qwen3.5:4b on one machine, 2026-10-24
 
 Ollama 0.40.9, `qwen3.5:4b` (Q4_K_M), N=10 and N=30 per cell, 0 errors. With temperature unset, 14 of 180 tool-choice trials failed because a required tool call was never made, and with temperature 0 that happened in 0 of 180. Temperature 0 scored 0 of 30 on `cut-result`, so it is not better for everything. Tables and limits: [docs/ollama-results.md](docs/ollama-results.md).

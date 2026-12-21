@@ -43,6 +43,11 @@ Each rule was written from the regulation text, read on 2026-12-19 (the home equ
 
 The eCFR pages were current as of 17 December 2026 when read. A rule is a reading of the regulation by someone who is not a lawyer, and the report says so. The 1026.24 checks cover closed-end loans and skip a home equity line, which is open-end credit under 1026.16.
 
+The named queries also run from the command line, for example `node compliance/query.ts findings.db openBySeverity`, which prints the SQL above its rows.
+
+## Licence renewal watch
+
+`node compliance/licences.ts` reads a register of state licences and license applications and lists what needs doing, most urgent first. The calendar is the NMLS one, read on 22 December 2026 from the [annual renewal overview](https://mortgage.nationwidelicensingsystem.org/knowledge/Products/nmls/pubs/ugCompState/licensing/company/topics/licComp_renew_nmlsAnnualRenewalOverviewForCompanies.html): renewal runs from 1 November to 31 December, and a late request can go in from 1 January to the end of February only where the state agency takes reinstatements. An application with items we owe comes before one to chase, and one with no movement for more than 30 days gets a follow-up. The register is invented sample data, the 30 day limit is my choice, and each real state's checklist decides its own deadlines, fees and whether it reinstates.
 ## How it was checked
 
 - **A label before a rule.** The corpus is built in `compliance/corpus.ts` from scenarios that plant one violation, two violations or none, and the expected rules are written down by the scenario, never by running a rule. Wording lives in `compliance/text.json`.
@@ -50,7 +55,7 @@ The eCFR pages were current as of 17 December 2026 when read. A rule is a readin
 - **Pinned numbers.** On the corpus the rules catch 72 of 82 planted violations (88%, 95% CI 79% to 93%) with 6 wrongly flagged (precision 92%, 95% CI 84% to 96%), and 93 of 109 conversations come out with exactly the planted set. The weakest rules are the ones that depend on wording: fee claims, free money claims and teaser rates each catch 2 of 4, approval guarantees 4 of 6, discouragement 8 of 10.
 - **Boundaries.** The 30 day rule is tested at 30 and 31, the score check at 612 inside 6120, the agency address check with another address earlier in the notice, and a retest that fails a different element of the same rule than the one the finding was about.
 - **Properties.** 200 seeds over the sampler (no repeats, quotas respected, every stratum bounded), and 600 random moves over five findings (status always on the map, the event log always chains, verified only through a retest).
-- **Mutants.** `npm run mutants` breaks 38 of these guards one at a time in a temporary copy, and the compliance tests must fail each time.
+- **Mutants.** `npm run mutants` breaks 46 of these guards one at a time in a temporary copy, and the compliance tests must fail each time.
 
 ## What it does not do
 

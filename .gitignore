@@ -15,3 +15,5 @@ __pycache__/
 
 # Installers built by the desktop console workflow
 release/
+findings.db
+report.md
