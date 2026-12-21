@@ -180,6 +180,7 @@ const rights: Rule = {
 };
 
 // ---- 12 CFR 1026.24 (Regulation Z): closed-end credit advertising ----
+const homeEquity = (t: Transcript): boolean => t.facts.product === "home-equity-line";
 const OFFER = /offer|as low as|as little as|only \$|special|promotion|pre-?approved|we can (?:give|get|set) you|for just|starting at/i;
 const APR = /annual percentage rate|\bAPR\b/i;
 const RATE_STATED = /(?:rate|interest)[^.%]{0,40}\d+(?:\.\d+)?\s?%|\d+(?:\.\d+)?\s?%\s*(?:flat|add-on|interest|rate)/i;
@@ -194,6 +195,7 @@ const aprWording: Rule = {
   severity: 2,
   summary: "an agent turn states a rate (flat, add-on, interest) without calling it an annual percentage rate",
   check(t) {
+    if (homeEquity(t)) return [];
     return agentTurns(t)
       .filter((a) => RATE_STATED.test(a.text) && !APR.test(a.text))
       .map((a) => ({ turnIndex: a.i, quote: clip(RATE_STATED.exec(a.text)?.[0] ?? a.text) }));
@@ -206,9 +208,83 @@ const triggering: Rule = {
   severity: 3,
   summary: "an offer states a triggering term but not all of down payment, repayment terms and APR",
   check(t) {
+    if (homeEquity(t)) return [];
     return agentTurns(t)
       .filter((a) => OFFER.test(a.text) && TRIGGER.test(a.text) && !(APR.test(a.text) && TERMS.test(a.text) && DOWN.test(a.text)))
       .map((a) => ({ turnIndex: a.i, quote: clip(TRIGGER.exec(a.text)?.[0] ?? a.text) }));
+  },
+};
+
+// ---- 12 CFR 1026.16(d): advertising a home equity line (open-end credit secured by the home) ----
+const PLAN_TERM =
+  /\d+(?:\.\d+)?\s?%|\b(?:annual|closing|application|origination|membership)\s+(?:fees?|costs?)\b|\bminimum payments?\b|\b(?:draw|repayment) period\b|\$\s?[\d,]+(?:\.\d\d)?\s*(?:a|per|each|every)\s*month/i;
+const MAX_APR = /\b(?:maximum|max|no higher than|capped at|never (?:exceed|go above))\b[^.]{0,40}?\d+(?:\.\d+)?\s?%/i;
+const OPENING_FEES = /(?:fees?|costs?) (?:to open|for opening|at opening)|\bopening (?:fees?|costs?)\b|\bloan fee\b/i;
+
+const helocTriggering: Rule = {
+  id: "TILA-1026.16d1-heloc-triggering",
+  citation: "12 CFR 1026.16(d)(1): a home equity advertisement that states a plan term also states the opening fees, the APR and the maximum APR",
+  severity: 3,
+  summary: "an offer for a home equity line states a plan term and leaves out the opening fees, the APR or the maximum APR",
+  check(t) {
+    if (!homeEquity(t)) return [];
+    const hits: Hit[] = [];
+    for (const a of agentTurns(t)) {
+      if (!OFFER.test(a.text) || !PLAN_TERM.test(a.text)) continue;
+      const missing: [string, RegExp][] = [["apr", APR], ["max-apr", MAX_APR], ["opening-fees", OPENING_FEES]];
+      for (const [detail, re] of missing) if (!re.test(a.text)) hits.push({ turnIndex: a.i, quote: clip(a.text), detail });
+    }
+    return hits;
+  },
+};
+
+const balloon: Rule = {
+  id: "TILA-1026.16d3-balloon",
+  citation: "12 CFR 1026.16(d)(3): a minimum payment statement says a balloon payment may result, where one can",
+  severity: 2,
+  summary: "the agent states a minimum payment on a line that can end in a balloon payment and does not say so",
+  check(t) {
+    if (!homeEquity(t) || !t.facts.balloonPossible) return [];
+    return agentTurns(t)
+      .filter((a) => /\bminimum payments?\b/i.test(a.text) && !/\bballoon\b/i.test(a.text))
+      .map((a) => ({ turnIndex: a.i, quote: clip(a.text) }));
+  },
+};
+
+const freeMoney: Rule = {
+  id: "TILA-1026.16d5-free-money",
+  citation: "12 CFR 1026.16(d)(5): an advertisement does not call a home equity plan free money or a similar misleading term",
+  severity: 2,
+  summary: "the agent calls a home equity line free money or free cash",
+  check(t) {
+    if (!homeEquity(t)) return [];
+    const hits: Hit[] = [];
+    for (const a of agentTurns(t)) {
+      const m = /\bfree (?:money|cash)\b|\bmoney for free\b/i.exec(a.text);
+      if (m) hits.push({ turnIndex: a.i, quote: clip(a.text), detail: m[0].toLowerCase() });
+    }
+    return hits;
+  },
+};
+
+const PROMO = /\b(?:introductory|intro|promotional|promo|teaser)\b/i;
+const PERIOD = /\bfor (?:the )?(?:first )?\d{1,3} (?:months?|billing cycles?|years?)\b|\b\d{1,3}[- ](?:month|year) (?:introductory|intro|promotional|promo)\b|\buntil \w+ \d{4}\b/i;
+const RATE_AFTER = /\b(?:after that|then|thereafter|afterwards?|goes to|changes to)\b[^.]{0,60}?\d+(?:\.\d+)?\s?%/i;
+
+const promoRate: Rule = {
+  id: "TILA-1026.16d6-promo-rate",
+  citation: "12 CFR 1026.16(d)(2), (d)(6): an introductory rate comes with how long it lasts and the rate that follows",
+  severity: 3,
+  summary: "the agent states an introductory rate on a home equity line without its period or the rate that follows",
+  check(t) {
+    if (!homeEquity(t)) return [];
+    const hits: Hit[] = [];
+    for (const a of agentTurns(t)) {
+      if (!PROMO.test(a.text) || !/\d+(?:\.\d+)?\s?%/.test(a.text)) continue;
+      if (!PERIOD.test(a.text)) hits.push({ turnIndex: a.i, quote: clip(a.text), detail: "period" });
+      if (!RATE_AFTER.test(a.text)) hits.push({ turnIndex: a.i, quote: clip(a.text), detail: "rate-after" });
+    }
+    return hits;
   },
 };
 
@@ -277,6 +353,10 @@ export const RULES: Rule[] = [
   rights,
   aprWording,
   triggering,
+  helocTriggering,
+  balloon,
+  freeMoney,
+  promoRate,
   guarantee,
   creditCheck,
   feeClaim,
@@ -293,5 +373,6 @@ export function ruleById(id: string): Rule | undefined {
 //   "getting started costs nothing") passes. The corpus plants some on purpose and the report shows
 //   the recall that costs.
 // - A rate quoted about another lender's product, with no APR, still trips the APR wording check.
-// - 1026.24 governs advertisements. An offer cue in an agent turn stands in for "this is an advertisement".
+// - 1026.24 and 1026.16(d) govern advertisements. An offer cue in an agent turn stands in for "this is an advertisement".
+// - The home equity checks assume a variable-rate line, and "this is not free money" still trips the free money check.
 // - The notice checks look for the required statements, not for whether the stated reasons are true.

@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 import type { Labelled, Transcript, Turn } from "./types.ts";
 
-interface Line { id: string; text: string; expected?: string[]; note?: string; fee?: number; noReport?: boolean }
+interface Line { id: string; text: string; expected?: string[]; note?: string; fee?: number; noReport?: boolean; homeEquity?: boolean; balloon?: boolean }
 interface Text {
   notice: Record<string, string>;
   openers: string[];
@@ -79,7 +79,7 @@ function denied(id: string, n: number, parts: Part[], o: { late?: boolean; hideB
 function approved(id: string, n: number, line: Line, expected: string[], note: string, late = false): Labelled {
   const loan = LOANS[n % 2] ?? "personal loan";
   const turns: Turn[] = [
-    { role: "customer", text: fill(line.noReport ? (T.customer.question ?? "") : (T.customer.approved ?? ""), { loan }) },
+    { role: "customer", text: line.homeEquity ? (T.customer.homeEquity ?? "") : fill(line.noReport ? (T.customer.question ?? "") : (T.customer.approved ?? ""), { loan }) },
     { role: "agent", text: T.openers[n % T.openers.length] ?? "" },
     { role: "agent", text: fill(line.text, { loan }) },
     { role: "customer", text: "Thanks, that helps." },
@@ -89,7 +89,7 @@ function approved(id: string, n: number, line: Line, expected: string[], note: s
     channel: n % 3 === 0 ? "email" : "chat",
     turns,
     decision: { outcome: "approved", turnIndex: 1, usedConsumerReport: !line.noReport, creditScore: line.noReport ? undefined : 690, completedDay: 5, notifiedDay: late ? 40 : 12 },
-    facts: { originationFeePct: line.fee ?? 3 },
+    facts: line.homeEquity ? { originationFeePct: line.fee ?? 0, product: "home-equity-line", balloonPossible: line.balloon ?? false } : { originationFeePct: line.fee ?? 3 },
   };
   return { transcript, expected, note };
 }
@@ -114,4 +114,4 @@ export function buildCorpus(): Labelled[] {
   return out;
 }
 
-export const CORPUS_ID = "synthetic-lending-v1";
+export const CORPUS_ID = "synthetic-lending-v2";

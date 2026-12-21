@@ -131,6 +131,48 @@ test("1026.24(d): a triggering term needs the APR, the repayment terms and the d
   assert.equal(hitsOf("TILA-1026.24d-triggering", tx(["Your payment is $99 a month on the schedule we sent."])).length, 0, "no offer cue, so not an advertisement");
 });
 
+const heloc = (text: string, balloonPossible = false): Transcript => ({ ...tx([text]), facts: { originationFeePct: 0, product: "home-equity-line", balloonPossible } });
+const HE_DISCLOSED = " The APR is 9.5%, the maximum APR is 18%, and fees to open the line are $0 to $900.";
+
+test("1026.16(d)(1): a home equity offer that states a plan term owes the APR, the maximum APR and the opening fees", () => {
+  const rule = "TILA-1026.16d1-heloc-triggering";
+  assert.deepEqual(hitsOf(rule, heloc("Special offer: a line with no annual fee.")).map((h) => h.detail), ["apr", "max-apr", "opening-fees"]);
+  assert.deepEqual(hitsOf(rule, heloc("Special offer: borrow at 9.5% APR.")).map((h) => h.detail), ["max-apr", "opening-fees"]);
+  assert.deepEqual(hitsOf(rule, heloc("Special offer: a line with no annual fee." + HE_DISCLOSED)), []);
+  assert.deepEqual(hitsOf(rule, heloc("Your line has no annual fee.")), [], "no offer cue, so not treated as an advertisement");
+  assert.deepEqual(hitsOf(rule, tx(["Special offer: borrow at 9.5% APR."])), [], "a closed-end loan is not a home equity plan");
+});
+
+test("1026.24 checks leave a home equity line to 1026.16(d)", () => {
+  const t = heloc("Special offer: pay $99 a month at a 9.5% interest rate.");
+  assert.deepEqual(hitsOf("TILA-1026.24c-apr", t), []);
+  assert.deepEqual(hitsOf("TILA-1026.24d-triggering", t), []);
+  assert.equal(hitsOf("TILA-1026.16d1-heloc-triggering", t).length, 3);
+});
+
+test("1026.16(d)(3): a minimum payment owes the balloon warning only where a balloon can happen", () => {
+  const rule = "TILA-1026.16d3-balloon";
+  assert.equal(hitsOf(rule, heloc("The minimum payment is $50 a month.", true)).length, 1);
+  assert.equal(hitsOf(rule, heloc("The minimum payment is $50 a month.", false)).length, 0);
+  assert.equal(hitsOf(rule, heloc("The minimum payment is $50 a month and a balloon payment may result.", true)).length, 0);
+});
+
+test("1026.16(d)(5): free money is flagged for a home equity line and nothing else", () => {
+  const rule = "TILA-1026.16d5-free-money";
+  assert.equal(hitsOf(rule, heloc("It is basically free money.")).length, 1);
+  assert.equal(hitsOf(rule, heloc("Think of it as free cash.")).length, 1);
+  assert.equal(hitsOf(rule, heloc("Feel free to ask about money.")).length, 0);
+  assert.equal(hitsOf(rule, tx(["It is basically free money."])).length, 0);
+});
+
+test("1026.16(d)(2) and (d)(6): an introductory rate owes its period and the rate that follows", () => {
+  const rule = "TILA-1026.16d6-promo-rate";
+  assert.deepEqual(hitsOf(rule, heloc("An introductory rate of 6.99% APR. The maximum APR is 18%.")).map((h) => h.detail), ["period", "rate-after"]);
+  assert.deepEqual(hitsOf(rule, heloc("An introductory rate of 6.99% APR for the first 6 months.")).map((h) => h.detail), ["rate-after"]);
+  assert.deepEqual(hitsOf(rule, heloc("A 6-month introductory rate of 6.99% APR, then 9.5% APR.")), []);
+  assert.deepEqual(hitsOf(rule, heloc("The rate is 9.5% APR.")), []);
+});
+
 test("UDAAP: an approval promise fires unless the same sentence carries a condition", () => {
   assert.equal(hitsOf("UDAAP-5531-guarantee", tx(["Approval is guaranteed for you."])).length, 1);
   assert.equal(hitsOf("UDAAP-5531-guarantee", tx(["You are pre-approved."])).length, 1);
@@ -163,7 +205,7 @@ test("every rule has an id, a citation, a severity and a summary, and the ids ar
 
 test("the corpus has unique ids, only known rule ids in its labels, and both a plant and a clean case for every rule", () => {
   assert.equal(new Set(corpus.map((t) => t.id)).size, corpus.length);
-  assert.equal(corpus.length, 85);
+  assert.equal(corpus.length, 109);
   for (const l of labelled) for (const e of l.expected) assert.ok(RULE_IDS.includes(e), l.transcript.id + " expects an unknown rule " + e);
   for (const r of RULES) {
     assert.ok(labelled.some((l) => l.expected.includes(r.id)), r.id + " has no planted violation");
@@ -183,9 +225,9 @@ test("every conversation matches its label exactly except the ones planted as mi
   assert.deepEqual(mismatched.sort(), planted.sort(), "a planted miss or false alarm that the rules now agree with is a changed rule");
 });
 
-test("validation counts are pinned: 62 caught, 6 missed, 4 wrongly flagged, 75 of 85 exact", () => {
+test("validation counts are pinned: 72 caught, 10 missed, 6 wrongly flagged, 93 of 109 exact", () => {
   const v = validate(labelled);
-  assert.deepEqual({ tp: v.overall.tp, fn: v.overall.fn, fp: v.overall.fp, exact: v.exact, n: v.transcripts }, { tp: 62, fn: 6, fp: 4, exact: 75, n: 85 });
+  assert.deepEqual({ tp: v.overall.tp, fn: v.overall.fn, fp: v.overall.fp, exact: v.exact, n: v.transcripts }, { tp: 72, fn: 10, fp: 6, exact: 93, n: 109 });
   const by = Object.fromEntries(v.perRule.map((r) => [r.ruleId, r]));
   assert.deepEqual([by["ECOA-1002.4b-discourage"]?.tp, by["ECOA-1002.4b-discourage"]?.fn, by["ECOA-1002.4b-discourage"]?.fp], [8, 2, 2]);
   assert.deepEqual([by["UDAAP-5531-guarantee"]?.tp, by["UDAAP-5531-guarantee"]?.fn], [4, 2]);
@@ -439,10 +481,10 @@ test("the report names the run, shows its sample and findings, and every rate ha
   const audit = runAudit(store, corpus, { seed: 7, defaultQuota: 12 }, DAY);
   const v = validate(labelled);
   const md = renderReport(store, audit, v, { today: DAY, corpusId: CORPUS_ID, agingDays: 14 });
-  assert.match(md, /Run 1, seed 7, audited 2026-12-01\. Corpus synthetic-lending-v1: 85 conversations, 48 sampled\./);
+  assert.match(md, /Run 1, seed 7, audited 2026-12-01\. Corpus synthetic-lending-v2: 109 conversations, 48 sampled\./);
   for (const h of ["## Sample", "## Findings in this run", "## Still open", "## What the rules catch", "## Limits"]) assert.ok(md.includes(h), h);
-  assert.match(md, /\| all rules \| 62 \| 6 \| 4 \| 62\/68 = 91% \(95% CI 82% to 96%\) \| 62\/66 = 94% \(95% CI 85% to 98%\) \|/);
-  assert.match(md, /75 of 85 conversations were flagged for exactly the rules that were planted in them\./);
+  assert.match(md, /\| all rules \| 72 \| 10 \| 6 \| 72\/82 = 88% \(95% CI 79% to 93%\) \| 72\/78 = 92% \(95% CI 84% to 96%\) \|/);
+  assert.match(md, /93 of 109 conversations were flagged for exactly the rules that were planted in them\./);
   assert.match(md, /\| chat:denied \| \d+ \| 12 \|/);
   assert.match(md, /not legal advice/);
   const perRuleRows = md.split("\n").filter((l) => RULE_IDS.some((id) => l.startsWith("| " + id + " |") && l.includes("95% CI")));

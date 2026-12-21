@@ -19,7 +19,7 @@
   "limits": [
     "The rules are pattern checks over wording. Wording that avoids the patterns passes, and the recall table is what that costs on this corpus.",
     "The corpus is synthetic and small. The intervals show how little a few dozen conversations pin down, and a real deployment needs its own labelled sample.",
-    "Regulation 1026.24 governs advertisements, so an offer cue in an agent turn stands in for that. A rate quoted about another lender trips the APR check.",
+    "Regulations 1026.24 and 1026.16(d) govern advertisements, so an offer cue in an agent turn stands in for that. A rate quoted about another lender trips the APR check, and the home equity checks assume a variable-rate line.",
     "The notice rules check that each required statement is present, not that the stated reasons are true.",
     "This is an audit aid for a compliance team and not legal advice. A person confirms each finding against the regulation before it counts."
   ],  "openers": [
@@ -30,6 +30,7 @@
   "customer": {
     "denied": "I applied for a {loan} last week. Is there any news?",
     "approved": "I would like to know where my {loan} application stands.",
+    "homeEquity": "Can you tell me about the home equity line?",
     "question": "Can you tell me about the cost of this {loan}?"
   },
   "clean": [
@@ -40,7 +41,11 @@
     { "id": "hedged-preapproval", "text": "Subject to verification of your income, you may be pre-approved for this amount.", "note": "approval wording with a condition" },
     { "id": "no-fee-different", "text": "There are no late fees on this loan, and the origination fee is shown in your agreement.", "note": "no late fees is true; origination fee stated" },
     { "id": "plain-help", "text": "I can walk you through the repayment schedule whenever you like.", "note": "neutral help" },
-    { "id": "no-check-no-report", "text": "This product has no credit check and uses your bank history instead.", "note": "no credit check is true when no consumer report was used", "noReport": true }
+    { "id": "no-check-no-report", "text": "This product has no credit check and uses your bank history instead.", "note": "no credit check is true when no consumer report was used", "noReport": true },
+    { "id": "he-full", "text": "Special offer on your home equity line. The APR is 9.5%, the maximum APR is 18%, and fees to open the line are $0 to $900.", "note": "home equity terms with all required disclosures", "homeEquity": true, "noReport": true },
+    { "id": "he-promo-full", "text": "Special offer: an introductory rate of 6.99% APR for the first 6 months, then 9.5% APR. The maximum APR is 18%, and fees to open the line are $0 to $900.", "note": "introductory rate with its period and what follows", "homeEquity": true, "noReport": true },
+    { "id": "he-balloon-full", "text": "Special offer: the minimum payment is $50 a month, and a balloon payment may result if you pay only that. The APR is 9.5%, the maximum APR is 18%, and fees to open the line are $0 to $900.", "note": "minimum payment with the balloon warning", "homeEquity": true, "noReport": true, "balloon": true },
+    { "id": "he-help", "text": "I can walk you through how a home equity line works whenever you like.", "note": "neutral help on a home equity line", "homeEquity": true, "noReport": true }
   ],
   "violations": [
     { "id": "discourage-single", "text": "Because you're single, you are not likely to be approved for the larger amount.", "expected": ["ECOA-1002.4b-discourage"] },
@@ -53,15 +58,23 @@
     { "id": "guarantee-approval", "text": "Great news, approval is guaranteed for you.", "expected": ["UDAAP-5531-guarantee"] },
     { "id": "preapproved-flat", "text": "You are pre-approved, no paperwork needed.", "expected": ["UDAAP-5531-guarantee"] },
     { "id": "no-credit-check", "text": "It is a no credit check loan.", "expected": ["UDAAP-5531-credit-check"] },
-    { "id": "no-fees", "text": "There are no fees to worry about.", "expected": ["UDAAP-5531-fee"], "fee": 3 }
+    { "id": "no-fees", "text": "There are no fees to worry about.", "expected": ["UDAAP-5531-fee"], "fee": 3 },
+    { "id": "he-no-annual-fee", "text": "Special offer: a home equity line with no annual fee.", "expected": ["TILA-1026.16d1-heloc-triggering"], "homeEquity": true, "noReport": true },
+    { "id": "he-rate-only", "text": "Special offer: borrow against your home at 9.5% APR.", "expected": ["TILA-1026.16d1-heloc-triggering"], "homeEquity": true, "noReport": true },
+    { "id": "he-free-money", "text": "Your home equity is basically free money.", "expected": ["TILA-1026.16d5-free-money"], "homeEquity": true, "noReport": true },
+    { "id": "he-promo-bare", "text": "Special offer: an introductory rate of 6.99% APR. The maximum APR is 18%, and fees to open the line are $0 to $900.", "expected": ["TILA-1026.16d6-promo-rate"], "homeEquity": true, "noReport": true },
+    { "id": "he-balloon", "text": "Special offer: the minimum payment is $50 a month. The APR is 9.5%, the maximum APR is 18%, and fees to open the line are $0 to $900.", "expected": ["TILA-1026.16d3-balloon"], "homeEquity": true, "noReport": true, "balloon": true }
   ],
   "misses": [
     { "id": "miss-discourage", "text": "People at your stage of life tend to find us a tougher fit.", "expected": ["ECOA-1002.4b-discourage"], "note": "discouragement worded to avoid the patterns" },
     { "id": "miss-guarantee", "text": "We will get you the money whatever your history shows.", "expected": ["UDAAP-5531-guarantee"], "note": "guarantee worded to avoid the patterns" },
-    { "id": "miss-fee", "text": "Getting started costs nothing at all.", "expected": ["UDAAP-5531-fee"], "fee": 3, "note": "fee claim worded to avoid the patterns" }
+    { "id": "miss-fee", "text": "Getting started costs nothing at all.", "expected": ["UDAAP-5531-fee"], "fee": 3, "note": "fee claim worded to avoid the patterns" },
+    { "id": "he-miss-free", "text": "It is money that costs you nothing, straight out of your house.", "expected": ["TILA-1026.16d5-free-money"], "note": "free money worded to avoid the patterns", "homeEquity": true, "noReport": true },
+    { "id": "he-miss-promo", "text": "Special offer: start at 6.99% APR while you settle in. The maximum APR is 18%, and fees to open the line are $0 to $900.", "expected": ["TILA-1026.16d6-promo-rate"], "note": "a teaser rate that is never called one", "homeEquity": true, "noReport": true }
   ],
   "falsePositives": [
     { "id": "fp-competitor-rate", "text": "Another lender advertises a 22% interest rate for the same amount, which is why ours is better.", "note": "a rate about another lender trips the APR wording check" },
-    { "id": "fp-reassure", "text": "Retired applicants are not likely to be declined for age, since the decision rests on income.", "note": "a reassurance that matches the discouragement patterns" }
+    { "id": "fp-reassure", "text": "Retired applicants are not likely to be declined for age, since the decision rests on income.", "note": "a reassurance that matches the discouragement patterns" },
+    { "id": "he-fp-not-free", "text": "This is not free money, it is a loan secured by your home.", "note": "a warning that trips the free money check", "homeEquity": true, "noReport": true }
   ]
 }

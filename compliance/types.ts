@@ -25,7 +25,13 @@ export interface Transcript {
   channel: "chat" | "email";
   turns: Turn[];
   decision?: Decision;
-  facts: { originationFeePct: number };
+  facts: {
+    originationFeePct: number;
+    /** Set for open-end credit secured by the home, which has its own advertising rules (1026.16(d)). Absent means closed-end. */
+    product?: "home-equity-line";
+    /** Paying only the minimum can leave a balance due at once. */
+    balloonPossible?: boolean;
+  };
 }
 
 export interface Hit {
