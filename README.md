@@ -133,7 +133,7 @@ bench/             fixed task sets, benchmark runners, result files, the table p
 skills/cost-report/  the Agent Skill that the scheduled Hermes job runs
 eval/              cases, runner, intervals, paired tests, judge, JSON reports
 challenges/        programming challenges with reference, cases and wrong solutions, the checker and its CLI
-compliance/        rule pack, labelled synthetic corpus, sampler, SQLite findings store and queries, report, CLI
+compliance/        rule pack, labelled sample corpus, sampler, SQLite findings store and queries, report, CLI
 tests/             node:test suites, table and seeded simulation tests, mutants.mjs
 ```
 
