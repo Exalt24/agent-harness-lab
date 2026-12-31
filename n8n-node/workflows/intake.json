@@ -1,0 +1,156 @@
+{
+  "id": "statement-intake",
+  "name": "Statement intake",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "statement-errors"
+  },
+  "nodes": [
+    {
+      "id": "upload",
+      "name": "Upload",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "statements",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "statement-upload"
+    },
+    {
+      "id": "read-statement",
+      "name": "Read statement",
+      "type": "CUSTOM.statementExtract",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "binaryProperty": "data",
+        "model": "gemini-2.5-flash",
+        "maxAttempts": 3
+      },
+      "credentials": {
+        "geminiKey": {
+          "id": "gemini-key",
+          "name": "Gemini"
+        }
+      }
+    },
+    {
+      "id": "tidy-payees",
+      "name": "Tidy payees",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "// Payee names arrive with mixed spacing and case, which would hide a repeat charge from the report.\nfor (const item of $input.all()) {\n  for (const row of item.json.statement.transactions) {\n    row.description = row.description.replace(/\\s+/g, ' ').trim().toUpperCase();\n  }\n}\nreturn $input.all();"
+      }
+    },
+    {
+      "id": "load-statement",
+      "name": "Load statement",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        -100
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "with s as (\n  insert into statements (account_last4, bank_name, period_start, period_end, opening, closing, file_name)\n  values ($1, $2, $3::date, $4::date, $5, $6, $7)\n  on conflict (account_last4, period_start, period_end) do nothing\n  returning id\n), t as (\n  insert into transactions (statement_id, line_no, posted_on, description, amount)\n  select s.id, x.line_no, (x.value->>'date')::date, x.value->>'description', (x.value->>'amount')::numeric\n  from s, jsonb_array_elements($8::jsonb) with ordinality as x(value, line_no)\n  returning 1\n)\nselect $7 as file_name, (select count(*) from s) as statements_added, (select count(*) from t) as lines_added",
+        "options": {
+          "queryReplacement": "={{ [$json.statement.account_last4, $json.statement.bank_name, $json.statement.period_start, $json.statement.period_end, $json.statement.opening_balance, $json.statement.closing_balance, $json.file_name, JSON.stringify($json.statement.transactions)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "stmt-db",
+          "name": "Statements DB"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "queue-for-review",
+      "name": "Queue for review",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        440,
+        120
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "insert into review_queue (file_name, problems) values ($1, $2::jsonb) returning file_name, problems",
+        "options": {
+          "queryReplacement": "={{ [$json.file_name, JSON.stringify($json.problems)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "stmt-db",
+          "name": "Statements DB"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Upload": {
+      "main": [
+        [
+          {
+            "node": "Read statement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read statement": {
+      "main": [
+        [
+          {
+            "node": "Tidy payees",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Queue for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tidy payees": {
+      "main": [
+        [
+          {
+            "node": "Load statement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

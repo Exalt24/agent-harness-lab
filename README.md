@@ -69,6 +69,10 @@ A case is a prompt, the tools a correct run must call, and a check on the final 
 ## Compliance audit of agent conversations
 
 [`compliance/`](compliance) audits what an agent says to a customer against US consumer lending rules. 18 rules, each written from a named paragraph of UDAAP, ECOA / Reg B, FCRA and TILA / Reg Z (closed-end and home equity advertising), a seeded sampler, a findings store in SQLite where a fix is verified only by re-running the rule on a retest, and a report with recall and precision. On 109 labelled synthetic conversations the rules catch 72 of 82 planted violations (95% CI 79% to 93%), and the misses are wordings built to avoid them. Run `node compliance/run.ts`. A second tool, `node compliance/licences.ts`, watches state licence renewals and applications against the NMLS calendar. Sources, method and limits: [docs/compliance-audit.md](docs/compliance-audit.md).
+## n8n custom node: statement extraction with Gemini
+
+[`n8n-node/`](n8n-node) is an n8n community node in TypeScript. It reads a bank statement (PDF or scanned image) through one forced Gemini tool call, checks in code that the lines add up to the closing balance, and sends anything that fails to a review output. A workflow around it loads Postgres once per statement, records failures through an error workflow and reports with CTEs and window functions. Run in n8n 2.49.8 on made-up statements, all 315 fields of the five loaded statements matched the answer key: [run record](n8n-node/docs/live_run.txt).
+
 ## Results: qwen3.5:4b on one machine, 2026-10-24
 
 Ollama 0.40.9, `qwen3.5:4b` (Q4_K_M), N=10 and N=30 per cell, 0 errors. With temperature unset, 14 of 180 tool-choice trials failed because a required tool call was never made, and with temperature 0 that happened in 0 of 180. Temperature 0 scored 0 of 30 on `cut-result`, so it is not better for everything. Tables and limits: [docs/ollama-results.md](docs/ollama-results.md).
@@ -125,6 +129,7 @@ src/tools.ts       calculator (no eval), lookup, decoys, registry with ranking a
 src/gemini.ts      GeminiClient: reads cachedContentTokenCount and counts thinking tokens as output
 src/openai_compat.ts  chat completions client for Groq and OpenRouter, reads cached_tokens
 desktop/           Electron console: main and preload, renderer, session.ts, window tests, installer config
+n8n-node/          n8n community node for statement extraction, its workflows, SQL and live run record
 hermes/            Hermes skills, tools, stand-ins, an MCP server, the container
 src/cost/          price table loader, usage ledger, monthly report CLI, Hermes session import
 src/techniques/    prompt layout, history trimming and summary, model router, batching

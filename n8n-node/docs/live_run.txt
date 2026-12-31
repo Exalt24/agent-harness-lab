@@ -1,0 +1,25 @@
+upload july_scan.png: {"file_name": "july_scan.png", "statements_added": "1", "lines_added": "16"}
+upload may_scan.png: {"file_name": "may_scan.png", "statements_added": "1", "lines_added": "24"}
+upload april.pdf: {"file_name": "april.pdf", "statements_added": "1", "lines_added": "18"}
+upload august.pdf: {"file_name": "august.pdf", "problems": ["balances do not reconcile: off by 250.00"]}
+upload july.pdf: {"file_name": "july.pdf", "statements_added": "0", "lines_added": "0"}
+upload june.pdf: {"file_name": "june.pdf", "statements_added": "1", "lines_added": "30"}
+upload march.pdf: {"file_name": "march.pdf", "statements_added": "1", "lines_added": "12"}
+upload may.pdf: {"file_name": "may.pdf", "statements_added": "0", "lines_added": "0"}
+april.pdf: 57 of 57 fields match, 18 of 18 lines
+july_scan.png: 51 of 51 fields match, 16 of 16 lines
+june.pdf: 93 of 93 fields match, 30 of 30 lines
+march.pdf: 39 of 39 fields match, 12 of 12 lines
+may_scan.png: 75 of 75 fields match, 24 of 24 lines
+fields matching the answer key: 315 of 315
+statements loaded: 5
+held for review: august.pdf ["balances do not reconcile: off by 250.00"]
+workflow errors: 0
+upload with the table missing: HTTPError
+failure recorded by the error workflow: Statement intake | Load statement | relation "transactions" does not exist
+report:
+1384|2026-05-01|24|6971.79|2639.96|9768.59|0|0
+2532|2026-06-01|30|9745.56|2974.02|7170.71|0|0
+3580|2026-03-01|12|4930.45|1417.03|8199.24|0|0
+4539|2026-04-01|18|4096.62|2252.35|5674.33|0|0
+6444|2026-07-01|16|5110.71|1333.30|9644.91|0|1
